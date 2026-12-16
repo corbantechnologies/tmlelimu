@@ -179,10 +179,10 @@ export default function BadgesView({
   }
 
   return (
-    <div className="p-6 md:p-8 w-full space-y-8">
+    <div className="w-full space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
           <h1 className="text-xl font-semibold text-stone-900">
             {isHR ? "Badges" : "My badges"}
           </h1>
@@ -201,14 +201,14 @@ export default function BadgesView({
               className="border-stone-200 text-stone-700 hover:text-brand-700"
             >
               <PlusCircle className="w-4 h-4 mr-2" />
-              Create Custom Badge
+              New badge
             </Button>
             <Button
               onClick={() => setIsAwardOpen(true)}
               className="bg-brand-700 hover:bg-brand-800 text-white"
             >
               <Gift className="w-4 h-4 mr-2" />
-              Award Badge
+              Award badge
             </Button>
           </div>
         )}

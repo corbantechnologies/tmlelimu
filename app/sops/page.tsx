@@ -32,7 +32,7 @@ export default function SOpsPortal() {
         <div className="bg-brand-700 text-white pt-24 pb-16 px-6 md:px-12 relative overflow-hidden">
           {/* Abstract Background Design */}
           <div className="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none">
-            <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[150%] bg-amber-500 rounded blur-[100px]" />
+            <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[150%] bg-accent-red rounded blur-[100px]" />
             <div className="absolute bottom-[-20%] left-[-10%] w-[40%] h-[100%] bg-brand-400 rounded blur-[120px]" />
           </div>
 
@@ -57,7 +57,7 @@ export default function SOpsPortal() {
                   placeholder="Search SOPs..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 h-12 bg-white text-stone-900 border-none rounded shadow-sm placeholder:text-stone-500 focus-visible:ring-2 focus-visible:ring-amber-500"
+                  className="w-full pl-10 h-12 bg-white text-stone-900 border-none rounded shadow-sm placeholder:text-stone-500 focus-visible:ring-2 focus-visible:ring-brand-300"
                 />
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function SOpsPortal() {
                   className="bg-white rounded p-6 shadow-md border border-stone-100 hover:shadow-sm transition-all duration-300 flex flex-col"
                 >
                   <div className="flex-grow">
-                    <div className="w-12 h-12 bg-amber-50 rounded flex items-center justify-center text-amber-600 mb-5 relative transition-transform">
+                    <div className="w-12 h-12 bg-brand-50 rounded flex items-center justify-center text-brand-700 mb-5 relative transition-transform">
                       <FileText className="w-6 h-6" />
                     </div>
                     <h3 className="text-xl font-semibold text-stone-900 mb-3 line-clamp-2">

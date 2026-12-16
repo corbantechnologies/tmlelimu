@@ -269,7 +269,7 @@ export default function SOPViewerShell({
     activeAsset?.asset_type === "pdf" ? activeAsset.file : sop.file;
 
   return (
-    <div className="p-3 md:p-4 mx-auto space-y-3 h-[calc(100vh-7rem)] flex flex-col">
+    <div className="w-full space-y-3 h-[calc(100vh-7rem)] flex flex-col">
       {/* Header */}
       <div className="flex flex-wrap justify-between items-end gap-3 flex-shrink-0">
         <div>
