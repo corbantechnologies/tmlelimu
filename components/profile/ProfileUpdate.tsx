@@ -68,7 +68,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
           </div>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
+              <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wide text-[11px] px-2 py-0.5 rounded">
                 Personal Identity
               </Badge>
               <span className="text-stone-300">•</span>
@@ -87,7 +87,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Profile Form */}
         <div className="lg:col-span-2 space-y-6">
-          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
             <CardHeader className="border-b border-stone-50 bg-stone-50/30">
               <CardTitle className="text-lg font-semibold text-brand-700 flex items-center gap-2">
                 <UserIcon className="w-5 h-5" />
@@ -95,7 +95,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
               </CardTitle>
               <CardDescription className="text-xs font-medium">Update your name as it appears in company records.</CardDescription>
             </CardHeader>
-            <CardContent className="pt-8 px-8 pb-8">
+            <CardContent className="px-5 py-5">
               <Formik
                 initialValues={initialValues}
                 validationSchema={ProfileSchema}
@@ -105,7 +105,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                   <Form className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <Label htmlFor="first_name" className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide">First Name</Label>
+                        <Label htmlFor="first_name" className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">First Name</Label>
                         <Input
                           id="first_name"
                           name="first_name"
@@ -117,12 +117,12 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                           }`}
                         />
                         {errors.first_name && touched.first_name && (
-                          <p className="text-[10px] text-red-500 font-semibold uppercase tracking-wider">{errors.first_name}</p>
+                          <p className="text-[11px] text-red-500 font-semibold uppercase tracking-wide">{errors.first_name}</p>
                         )}
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="last_name" className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Last Name</Label>
+                        <Label htmlFor="last_name" className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Last Name</Label>
                         <Input
                           id="last_name"
                           name="last_name"
@@ -134,7 +134,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                           }`}
                         />
                         {errors.last_name && touched.last_name && (
-                          <p className="text-[10px] text-red-500 font-semibold uppercase tracking-wider">{errors.last_name}</p>
+                          <p className="text-[11px] text-red-500 font-semibold uppercase tracking-wide">{errors.last_name}</p>
                         )}
                       </div>
                     </div>
@@ -143,7 +143,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                       <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="bg-brand-700 hover:bg-brand-800 text-white px-8 h-11 rounded shadow-sm gap-2 font-semibold text-xs uppercase tracking-wider"
+                        className="bg-brand-700 hover:bg-brand-800 text-white px-8 h-11 rounded shadow-sm gap-2 font-semibold text-xs uppercase tracking-wide"
                       >
                         <Save className="w-4 h-4" />
                         {isSubmitting ? "Updating..." : "Save Changes"}
@@ -156,7 +156,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
           </Card>
 
           {/* Department Access (Read Only) */}
-          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
             <CardHeader className="border-b border-stone-50 bg-stone-50/30">
               <CardTitle className="text-lg font-semibold text-stone-900 flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-amber-600" />
@@ -173,10 +173,10 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                       </div>
                       <div>
                         <h4 className="text-sm font-semibold text-stone-900">{dept.name}</h4>
-                        <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide mt-0.5">{dept.code}</p>
+                        <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide mt-0.5">{dept.code}</p>
                       </div>
                     </div>
-                    <Badge className="bg-stone-100 text-stone-500 border-none font-semibold text-[9px] uppercase tracking-wider rounded">
+                    <Badge className="bg-stone-100 text-stone-500 border-none font-semibold text-[11px] uppercase tracking-wide rounded">
                       Primary Member
                     </Badge>
                   </div>
@@ -204,7 +204,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                     <Mail className="w-4 h-4 text-brand-300" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[9px] font-semibold text-stone-500 uppercase tracking-wide">Email Address</span>
+                    <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wide">Email Address</span>
                     <span className="text-xs font-semibold truncate opacity-90">{user.email}</span>
                   </div>
                 </div>
@@ -214,7 +214,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                     <Fingerprint className="w-4 h-4 text-amber-300" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[9px] font-semibold text-stone-500 uppercase tracking-wide">Employee Payroll</span>
+                    <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wide">Employee Payroll</span>
                     <span className="text-xs font-semibold truncate opacity-90">{user.payroll_no}</span>
                   </div>
                 </div>
@@ -224,7 +224,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                     <BadgeCheck className="w-4 h-4 text-blue-300" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[9px] font-semibold text-stone-500 uppercase tracking-wide">System Reference</span>
+                    <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wide">System Reference</span>
                     <span className="text-xs font-mono font-semibold truncate opacity-60">{user.reference}</span>
                   </div>
                 </div>
@@ -232,7 +232,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
 
               <div className="pt-6 border-t border-white/10">
                 <div className="bg-brand-500/10 border border-brand-500/20 rounded p-4">
-                  <p className="text-[10px] text-brand-100/70 leading-relaxed">
+                  <p className="text-[11px] text-brand-100/70 leading-relaxed">
                     Institutional data is managed by HR. Contact your administrator to update restricted fields.
                   </p>
                 </div>
@@ -242,7 +242,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
 
           {/* Quick Stats or Footer */}
           <div className="bg-stone-50 rounded border border-dashed border-stone-200 p-6 text-center">
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-[0.2em] mb-2">Member Since</p>
+            <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-[0.2em] mb-2">Member Since</p>
             <p className="text-sm font-semibold text-stone-900">
               {new Date(user.created_at).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
             </p>

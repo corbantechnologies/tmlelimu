@@ -67,7 +67,7 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
         </div>
       </div>
       <div>
-        <Badge variant="outline" className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-stone-50 text-stone-500 border-stone-200">
+        <Badge variant="outline" className="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide bg-stone-50 text-stone-500 border-stone-200">
           Unread
         </Badge>
       </div>
@@ -96,7 +96,7 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
             </div>
           </div>
           <div>
-            <Badge variant="outline" className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+            <Badge variant="outline" className={`px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
               isCompleted ? "bg-brand-50 text-brand-700 border-brand-200" : "bg-brand-100 text-brand-700 border-brand-200"
             }`}>
               {isCompleted ? "Completed" : "Reading"}
@@ -107,7 +107,7 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
         {/* Progress Bar for In-Progress Status */}
         {!isCompleted && (
           <div className="w-full">
-            <div className="flex justify-between text-[10px] text-stone-500 font-semibold uppercase tracking-wider mb-1.5">
+            <div className="flex justify-between text-[11px] text-stone-500 font-semibold uppercase tracking-wide mb-1.5">
               <span>
                 {prog.completion_percent ?? prog.max_scroll_percent}% Complete
               </span>
@@ -159,18 +159,18 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
           <Tabs defaultValue="in-progress" className="flex flex-col flex-1 overflow-hidden">
             <div className="px-6 pt-4 pb-2 bg-stone-50/50">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="completed" className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                <TabsTrigger value="completed" className="text-xs font-semibold uppercase tracking-wide flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Completed ({completed.length})
                 </TabsTrigger>
-                <TabsTrigger value="in-progress" className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                <TabsTrigger value="in-progress" className="text-xs font-semibold uppercase tracking-wide flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5" />
                   In Progress ({inProgress.length})
                 </TabsTrigger>
                 <TabsTrigger 
                   value="unread" 
                   disabled={!departmentStaff}
-                  className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5"
+                  className="text-xs font-semibold uppercase tracking-wide flex items-center gap-1.5"
                 >
                   <Clock className="w-3.5 h-3.5" />
                   Unread {departmentStaff ? `(${unreadStaff.length})` : ''}

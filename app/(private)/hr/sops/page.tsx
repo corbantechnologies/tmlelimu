@@ -123,16 +123,16 @@ export default function HRSopsPage() {
     <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-stone-900">SOP & Category Management</h1>
-          <p className="text-stone-500">Manage Standard Operating Procedures and Categories for Tamarind Group</p>
+          <h1 className="text-xl font-semibold text-stone-900">SOPs</h1>
+          <p className="mt-1 text-sm text-stone-600">Procedures and categories published across Tamarind Group</p>
         </div>
 
         <div className="flex items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="bg-brand-700 hover:bg-brand-800 text-white rounded px-6 shadow-md transition-all gap-2">
+              <Button className="gap-2">
                 <PlusCircle className="w-4 h-4" />
-                Management Actions
+                New
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -155,7 +155,7 @@ export default function HRSopsPage() {
         <div className="lg:col-span-3 space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <Files className="w-5 h-5 text-brand-700" />
-            <h2 className="text-xl font-semibold text-brand-700">All SOPs</h2>
+            <h2 className="text-base font-semibold text-brand-700">All SOPs</h2>
           </div>
 
           <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden">
@@ -185,7 +185,7 @@ export default function HRSopsPage() {
         <div className="lg:col-span-1 space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <PlusCircle className="w-5 h-5 text-amber-600" />
-            <h2 className="text-xl font-semibold text-brand-700">Categories</h2>
+            <h2 className="text-base font-semibold text-brand-700">Categories</h2>
           </div>
 
           <div className="space-y-3">
@@ -195,7 +195,7 @@ export default function HRSopsPage() {
               ))
             ) : categoriesData && categoriesData.length > 0 ? (
               categoriesData.map((category: Category) => (
-                <Card key={category.id} className="border-stone-200 overflow-hidden hover:shadow-md transition-shadow">
+                <Card key={category.id} className="border-stone-200 overflow-hidden transition-shadow">
                   <div className="p-3">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <div className="flex items-center gap-2 min-w-0">
@@ -207,7 +207,7 @@ export default function HRSopsPage() {
                         </Link>
                         <Badge
                           variant="outline"
-                          className={category.is_active ? "text-[9px] px-1.5 py-0 bg-brand-50 text-brand-700 border-brand-200" : "text-[9px] px-1.5 py-0 bg-red-50 text-red-700 border-red-200"}
+                          className={category.is_active ? "text-[11px] px-1.5 py-0 bg-brand-50 text-brand-700 border-brand-200" : "text-[11px] px-1.5 py-0 bg-red-50 text-red-700 border-red-200"}
                         >
                           {category.is_active ? "Active" : "Inactive"}
                         </Badge>
@@ -234,7 +234,7 @@ export default function HRSopsPage() {
                     {category.description && (
                       <p className="text-[11px] text-stone-500 truncate mb-1 leading-tight">{category.description}</p>
                     )}
-                    <p className="text-[9px] text-stone-400 font-medium">Ref: {category.reference}</p>
+                    <p className="text-[11px] text-stone-400 font-medium">Ref: {category.reference}</p>
                   </div>
                 </Card>
               ))

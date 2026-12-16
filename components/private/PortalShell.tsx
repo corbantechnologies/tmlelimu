@@ -140,7 +140,7 @@ function QuickJump({ items }: { items: NavItem[] }) {
       >
         <Search className="h-4 w-4" aria-hidden />
         <span>Jump to…</span>
-        <kbd className="ml-4 rounded border border-stone-200 bg-white px-1.5 text-[10px] font-medium text-stone-400">Ctrl K</kbd>
+        <kbd className="ml-4 rounded border border-stone-200 bg-white px-1.5 text-[11px] font-medium text-stone-400">Ctrl K</kbd>
       </button>
       <button
         type="button"
@@ -325,7 +325,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
             <Image src="/logo2.png" alt="Tamarind" width={36} height={23} className="h-6 w-auto object-contain" />
             <span className="hidden leading-none sm:block">
               <span className="block text-sm font-semibold tracking-tight text-brand-700">TAMARIND</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-stone-500">Elimu</span>
+              <span className="block text-[11px] font-semibold uppercase tracking-wide text-stone-500">Elimu</span>
             </span>
           </Link>
           <div className="ml-1 sm:ml-3">

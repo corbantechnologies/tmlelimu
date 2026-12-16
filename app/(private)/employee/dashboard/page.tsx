@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHeader } from "@/components/private/PageHeader";
+import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { useState } from "react";
 import { useFetchAccount } from "@/hooks/accounts/actions";
 import { 
@@ -92,57 +92,24 @@ export default function EmployeeDashboard() {
         description={department ? `${department.name} · payroll no. ${employee?.payroll_no ?? ""}` : "You haven't been added to a department yet. Ask HR to add you."}
       />
 
-      {/* Performance Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        
-        {/* Assigned Department */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-brand-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-brand-50 text-brand-700 group-hover:scale-105 transition-transform duration-300">
-            <Building2 className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Assigned Department</p>
-            <h3 className="text-xl font-semibold text-stone-800 mt-1 truncate max-w-[200px]" title={department?.name}>
-              {department?.name || "N/A"}
-            </h3>
-          </div>
-        </div>
-
-        {/* Available SOPs */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-teal-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-teal-50 text-teal-600 group-hover:scale-105 transition-transform duration-300">
-            <FileText className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Available SOPs</p>
-            <h3 className="text-xl font-semibold text-stone-800 mt-1">{sops.length}</h3>
-          </div>
-        </div>
-
-        {/* Collaborators */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-amber-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-amber-50 text-amber-600 group-hover:scale-105 transition-transform duration-300">
-            <Users className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Collaborators</p>
-            <h3 className="text-xl font-semibold text-stone-800 mt-1">{team.length}</h3>
-          </div>
-        </div>
-
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <StatCard label="Department" icon={Building2} value={<span className="text-lg">{department?.name || "Not assigned"}</span>} />
+        <StatCard label="Assigned SOPs" icon={FileText} value={sops.length} />
+        <StatCard label="Completed" icon={ShieldCheck} tone="green" value={`${sops.filter((s: any) => s.has_read).length} of ${sops.length}`} />
+        <StatCard label="Team members" icon={Users} tone="amber" value={team.length} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* SOP Oversight Section */}
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-brand-700" />
               Departmental Procedures
             </h2>
           </div>
 
-          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+          <Card className="gap-0 overflow-hidden rounded-lg border-stone-200 bg-white py-0 shadow-sm">
             <SOPSTable
               data={paginatedSops}
               isLoading={false}
@@ -166,8 +133,8 @@ export default function EmployeeDashboard() {
         {/* Sidebar Sections */}
         <div className="space-y-8">
           {/* Department Profile */}
-          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
-            <CardHeader className="bg-brand-700 text-white pt-8 pb-8 px-8">
+          <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
+            <CardHeader className="bg-brand-700 text-white px-5 py-5">
               <div className="w-12 h-12 bg-white/10 rounded flex items-center justify-center mb-4 backdrop-blur-md border border-white/10">
                 <Building2 className="w-6 h-6 text-brand-100" />
               </div>
@@ -178,9 +145,9 @@ export default function EmployeeDashboard() {
                 Your primary operational base
               </CardDescription>
             </CardHeader>
-            <CardContent className="pt-8 px-8 pb-8 space-y-6">
+            <CardContent className="px-5 py-5 space-y-6">
               <div className="space-y-2">
-                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Mission Statement</p>
+                <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Mission Statement</p>
                 <p className="text-sm text-stone-600 leading-relaxed italic">
                   &quot;{department?.description || "Dedicated to operational excellence and organizational growth."}&quot;
                 </p>
@@ -192,7 +159,7 @@ export default function EmployeeDashboard() {
                     <Mail className="w-4 h-4 text-stone-400" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Support Contact</span>
+                    <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Support Contact</span>
                     <span className="text-stone-900 font-medium truncate max-w-[150px]">{department?.email || "N/A"}</span>
                   </div>
                 </div>
@@ -202,7 +169,7 @@ export default function EmployeeDashboard() {
                     <UserIcon className="w-4 h-4 text-amber-600" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Department Head</span>
+                    <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Department Head</span>
                     <span className="text-stone-900 font-semibold">{department?.head || "N/A"}</span>
                   </div>
                 </div>
@@ -213,11 +180,11 @@ export default function EmployeeDashboard() {
           {/* Team Members List */}
           <div className="space-y-4">
             <div className="flex items-center justify-between px-1">
-              <h3 className="text-sm font-semibold text-stone-900 flex items-center gap-2 uppercase tracking-wider">
+              <h3 className="text-sm font-semibold text-stone-900 flex items-center gap-2 uppercase tracking-wide">
                 <Users className="w-4 h-4 text-amber-600" />
                 Team Members
               </h3>
-              <Badge className="bg-stone-100 text-stone-500 border-none font-semibold text-[10px] rounded">
+              <Badge className="bg-stone-100 text-stone-500 border-none font-semibold text-[11px] rounded">
                 {team.length}
               </Badge>
             </div>
@@ -225,7 +192,7 @@ export default function EmployeeDashboard() {
               {team.slice(0, 8).map((member: any) => (
                 <div 
                   key={member.reference} 
-                  className="flex items-center gap-3 p-3 bg-white border border-stone-100 rounded hover:border-brand-100 hover:shadow-md transition-all group"
+                  className="flex items-center gap-3 p-3 bg-white border border-stone-100 rounded hover:border-brand-100 transition-all group"
                 >
                   <div className="w-9 h-9 bg-stone-50 text-stone-500 group-hover:bg-brand-700 group-hover:text-white rounded flex items-center justify-center font-semibold text-xs transition-all border border-stone-100">
                     {member.first_name?.[0] || "U"}
@@ -234,14 +201,14 @@ export default function EmployeeDashboard() {
                     <span className="text-xs font-semibold text-stone-900 truncate group-hover:text-brand-700 transition-colors">
                       {member.first_name} {member.last_name}
                     </span>
-                    <span className="text-[10px] font-medium text-stone-400 truncate mt-0.5 uppercase tracking-tighter">
+                    <span className="text-[11px] font-medium text-stone-400 truncate mt-0.5 uppercase tracking-tighter">
                       {member.reference}
                     </span>
                   </div>
                 </div>
               ))}
               {team.length > 8 && (
-                <p className="text-[10px] text-center text-stone-400 font-semibold uppercase tracking-wide pt-2">
+                <p className="text-[11px] text-center text-stone-400 font-semibold uppercase tracking-wide pt-2">
                   + {team.length - 8} more members
                 </p>
               )}

@@ -70,7 +70,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
         {/* Profile Identity Section */}
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 relative">
           <div className="relative group">
-            <div className="w-12 h-12 bg-gradient-to-br from-brand-700 to-brand-950 text-white rounded flex items-center justify-center border-4 border-white transform transition-transform group-hover:scale-105 duration-300">
+            <div className="w-12 h-12 bg-gradient-to-br from-brand-700 to-brand-950 text-white rounded flex items-center justify-center border-4 border-white transform transition-transform duration-300">
               {initials || <UserIcon className="w-6 h-6" />}
             </div>
             {employee.is_active && (
@@ -80,13 +80,13 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
           
           <div className="flex-1 text-center md:text-left space-y-2 pt-2">
             <div>
-              <h2 className="text-xl font-semibold text-brand-700 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <h2 className="text-base font-semibold text-brand-700 flex flex-wrap items-center justify-center md:justify-start gap-3">
                 {employee.first_name} {employee.last_name}
-                <Badge variant={employee.is_active ? "outline" : "destructive"} className={employee.is_active ? "bg-brand-50 text-brand-700 border-brand-100 rounded px-3 py-0.5 text-[10px] font-semibold  " : "rounded text-[10px] font-semibold"}>
+                <Badge variant={employee.is_active ? "outline" : "destructive"} className={employee.is_active ? "bg-brand-50 text-brand-700 border-brand-100 rounded px-3 py-0.5 text-[11px] font-semibold  " : "rounded text-[11px] font-semibold"}>
                   {employee.is_active ? "ACTIVE" : "INACTIVE"}
                 </Badge>
               </h2>
-              <p className="text-stone-400 font-semibold   text-[10px] mt-1.5 flex items-center justify-center md:justify-start gap-2">
+              <p className="text-stone-400 font-semibold   text-[11px] mt-1.5 flex items-center justify-center md:justify-start gap-2">
                 <Hash className="w-3 h-3" />
                 REF: {employee.reference}
               </p>
@@ -108,11 +108,11 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
             </div>
 
             <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-2">
-              {employee.is_manager && <Badge className="bg-brand-700 text-white rounded-sm font-semibold text-[9px] px-2 py-0.5">MANAGER</Badge>}
-              {employee.is_hr && <Badge className="bg-amber-600 text-white rounded-sm font-semibold text-[9px] px-2 py-0.5">HR</Badge>}
-              {employee.is_hod && <Badge className="bg-blue-600 text-white rounded-sm font-semibold text-[9px] px-2 py-0.5">HOD</Badge>}
-              {employee.is_trainer && <Badge className="bg-purple-600 text-white rounded-sm font-semibold text-[9px] px-2 py-0.5">TRAINER</Badge>}
-              {employee.is_employee && <Badge className="bg-stone-600 text-white rounded-sm font-semibold text-[9px] px-2 py-0.5">EMPLOYEE</Badge>}
+              {employee.is_manager && <Badge className="bg-brand-700 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">MANAGER</Badge>}
+              {employee.is_hr && <Badge className="bg-amber-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">HR</Badge>}
+              {employee.is_hod && <Badge className="bg-blue-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">HOD</Badge>}
+              {employee.is_trainer && <Badge className="bg-purple-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">TRAINER</Badge>}
+              {employee.is_employee && <Badge className="bg-stone-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">EMPLOYEE</Badge>}
             </div>
           </div>
         </div>
@@ -133,9 +133,9 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5">
                         <p className="text-sm font-semibold text-stone-900 group-hover:text-brand-700 transition-colors">{dept.name}</p>
-                        <p className="text-[10px] font-semibold text-stone-400">{dept.code}</p>
+                        <p className="text-[11px] font-semibold text-stone-400">{dept.code}</p>
                       </div>
-                      <Badge variant="secondary" className="bg-stone-50 text-stone-500 border-none text-[9px] font-semibold px-2 py-0 rounded">MEMBER</Badge>
+                      <Badge variant="secondary" className="bg-stone-50 text-stone-500 border-none text-[11px] font-semibold px-2 py-0 rounded">MEMBER</Badge>
                     </div>
                   </Card>
                 ))
@@ -158,7 +158,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
                   <Calendar className="w-5 h-5 text-stone-400" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-semibold text-stone-400   leading-none mb-1">Joined Organizational Portal</p>
+                  <p className="text-[11px] font-semibold text-stone-400   leading-none mb-1">Joined Organizational Portal</p>
                   <p className="text-sm font-semibold text-stone-800">
                     {new Date(employee.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}
                   </p>
@@ -170,7 +170,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
                   <FileText className="w-5 h-5 text-stone-400" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-semibold text-stone-400   leading-none mb-1">Last Profile Sync</p>
+                  <p className="text-[11px] font-semibold text-stone-400   leading-none mb-1">Last Profile Sync</p>
                   <p className="text-sm font-semibold text-stone-800">
                     {new Date(employee.updated_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                   </p>
@@ -187,7 +187,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
               <ShieldCheck className="w-16 h-16 text-white" />
             </div>
             <div className="space-y-1 text-center md:text-left relative z-10">
-              <p className="text-brand-300/60 text-[9px] font-semibold">Institutional Verification</p>
+              <p className="text-brand-300/60 text-[11px] font-semibold">Institutional Verification</p>
               <h4 className="text-xl font-semibold text-white">Verified Staff Identity</h4>
               <p className="text-xs text-brand-100/60 font-medium">This profile is authorized and synchronized within the Elimu operational database.</p>
             </div>
@@ -220,7 +220,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
               <UserIcon className="w-5 h-5 text-white opacity-80" />
             </div>
             <div>
-              <span className="text-[10px] font-semibold text-brand-200/60 block leading-none mb-1">Institutional Profile</span>
+              <span className="text-[11px] font-semibold text-brand-200/60 block leading-none mb-1">Institutional Profile</span>
               <span className="text-lg font-semibold text-white">Employee Insight</span>
             </div>
           </div>

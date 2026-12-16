@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -106,7 +107,7 @@ export default function HRDashboard() {
                   Add people
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64 p-1.5 rounded shadow-sm border-stone-150">
+              <DropdownMenuContent align="end" className="w-64 p-1.5 rounded shadow-sm border-stone-200">
                 <DropdownMenuLabel className="font-semibold text-stone-700 text-xs px-2.5 py-2">Create Users</DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-stone-100" />
                 <DropdownMenuItem onSelect={() => setIsCreateEmployeeOpen(true)} className="cursor-pointer font-semibold text-stone-600 hover:text-stone-900 rounded py-2">
@@ -133,68 +134,11 @@ export default function HRDashboard() {
         </div>
       </div>
 
-      {/* 4-Grid Stats Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        {/* Total Employees */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-brand-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-brand-50 text-brand-700 group-hover:scale-105 transition-transform duration-300">
-            <Users className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Employees</p>
-            {isEmployeesLoading ? (
-              <Skeleton className="h-6 w-12 mt-1" />
-            ) : (
-              <h3 className="text-xl font-semibold text-stone-800 mt-1">{employeesData?.length || 0}</h3>
-            )}
-          </div>
-        </div>
-
-        {/* Total Departments */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-amber-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-amber-50 text-amber-600 group-hover:scale-105 transition-transform duration-300">
-            <Building2 className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Departments</p>
-            {isDepartmentsLoading ? (
-              <Skeleton className="h-6 w-12 mt-1" />
-            ) : (
-              <h3 className="text-xl font-semibold text-stone-800 mt-1">{departmentsData?.length || 0}</h3>
-            )}
-          </div>
-        </div>
-
-        {/* Active SOPs */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-teal-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-teal-50 text-teal-600 group-hover:scale-105 transition-transform duration-300">
-            <FileText className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Active SOPs</p>
-            {isSopsLoading ? (
-              <Skeleton className="h-6 w-12 mt-1" />
-            ) : (
-              <h3 className="text-xl font-semibold text-stone-800 mt-1">{activeSops}</h3>
-            )}
-          </div>
-        </div>
-
-        {/* HR Dept SOPs */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-indigo-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-indigo-50 text-indigo-600 group-hover:scale-105 transition-transform duration-300">
-            <ListTodo className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Dept SOPs</p>
-            {isLoadingHr ? (
-              <Skeleton className="h-6 w-12 mt-1" />
-            ) : (
-              <h3 className="text-xl font-semibold text-stone-800 mt-1">{hrSops.length}</h3>
-            )}
-          </div>
-        </div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <StatCard label="Employees" icon={Users} value={isEmployeesLoading ? "…" : employeesData?.length ?? 0} />
+        <StatCard label="Departments" icon={Building2} value={isDepartmentsLoading ? "…" : departmentsData?.length ?? 0} />
+        <StatCard label="Active SOPs" icon={FileText} tone="green" value={isSopsLoading ? "…" : activeSops} />
+        <StatCard label="Your department's SOPs" icon={FileText} tone="amber" value={isLoadingHr ? "…" : hrSops.length} hint={hrDept?.name} />
       </div>
 
       {/* Main split-layout section */}
@@ -203,7 +147,7 @@ export default function HRDashboard() {
           <div className="w-16 h-16 bg-white rounded shadow-md flex items-center justify-center text-brand-700 mb-5 border border-stone-100">
             <Building2 className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-semibold text-stone-900 mb-2">Welcome to Tamarind Elimu</h2>
+          <h2 className="text-base font-semibold text-stone-900 mb-2">Welcome to Tamarind Elimu</h2>
           <p className="text-stone-500 max-w-md mx-auto text-sm leading-relaxed">
             This is your central hub for managing Tamarind Group&apos;s learning courses, SOPs, and employee certifications.
           </p>
@@ -215,7 +159,7 @@ export default function HRDashboard() {
           <div className="lg:col-span-2 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-semibold text-stone-850 flex items-center gap-2">
+                <h2 className="text-base font-semibold text-stone-850 flex items-center gap-2">
                   My Department Documents
                 </h2>
                 <p className="text-xs text-stone-400 font-semibold mt-1">
@@ -224,7 +168,7 @@ export default function HRDashboard() {
               </div>
             </div>
 
-            <Card className="border-stone-200 shadow-md rounded overflow-hidden bg-white">
+            <Card className="gap-0 overflow-hidden rounded-lg border-stone-200 bg-white py-0 shadow-sm">
               <SOPSTable
                 data={paginatedHrSops}
                 isLoading={isLoadingHr}
@@ -248,7 +192,7 @@ export default function HRDashboard() {
           <div className="space-y-8">
             
             {/* Recent Staff list */}
-            <Card className="border-stone-200/80 shadow-md rounded overflow-hidden bg-white">
+            <Card className="border-stone-200/80 shadow-md rounded-lg overflow-hidden bg-white">
               <CardHeader className="pb-4 border-b border-stone-100 flex flex-row items-center justify-between">
                 <div>
                   <CardTitle className="text-base font-semibold text-stone-800">Recent Staff</CardTitle>
@@ -294,12 +238,12 @@ export default function HRDashboard() {
                               <span className="text-xs font-semibold text-stone-700 leading-none group-hover/emp:text-brand-700 transition-colors">
                                 {employee.first_name} {employee.last_name || ""}
                               </span>
-                              <span className="text-[10px] text-stone-400 mt-1 font-semibold leading-none">
+                              <span className="text-[11px] text-stone-400 mt-1 font-semibold leading-none">
                                 {deptName}
                               </span>
                             </div>
                           </div>
-                          <span className="text-[9px] bg-stone-100 border border-stone-150 rounded px-2.5 py-0.5 text-stone-550 font-semibold uppercase tracking-wider">
+                          <span className="text-[11px] bg-stone-100 border border-stone-200 rounded px-2.5 py-0.5 text-stone-550 font-semibold uppercase tracking-wide">
                             Staff
                           </span>
                         </div>
@@ -314,7 +258,7 @@ export default function HRDashboard() {
             </Card>
 
             {/* Departments Progress Overview */}
-            <Card className="border-stone-200/80 shadow-md rounded overflow-hidden bg-white">
+            <Card className="border-stone-200/80 shadow-md rounded-lg overflow-hidden bg-white">
               <CardHeader className="pb-4 border-b border-stone-100">
                 <CardTitle className="text-base font-semibold text-stone-800">Departments</CardTitle>
                 <p className="text-xs text-stone-400 font-medium">Compliance & training coverage</p>
@@ -343,7 +287,7 @@ export default function HRDashboard() {
                               {dept.name}
                             </span>
                           </div>
-                          <span className="text-[10px] text-stone-400 font-semibold bg-stone-50 border border-stone-100 rounded px-1.5 py-0.5">
+                          <span className="text-[11px] text-stone-400 font-semibold bg-stone-50 border border-stone-100 rounded px-1.5 py-0.5">
                             {sopsCount} SOP{sopsCount !== 1 ? 's' : ''}
                           </span>
                         </div>

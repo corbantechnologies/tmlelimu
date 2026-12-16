@@ -83,7 +83,7 @@ export default function AssistantPage() {
                     <Bot size={28} />
                 </div>
                 <div>
-                    <h1 className="text-2xl font-bold text-stone-900">Elimu AI</h1>
+                    <h1 className="text-2xl font-semibold text-stone-900">Elimu AI</h1>
                     <p className="text-stone-500">Your intelligent knowledge base for SOPs</p>
                 </div>
             </div>

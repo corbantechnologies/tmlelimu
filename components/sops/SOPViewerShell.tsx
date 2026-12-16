@@ -276,7 +276,7 @@ export default function SOPViewerShell({
           <div className="flex items-center gap-3 mb-1.5">
             <button
               onClick={() => router.back()}
-              className="text-stone-400 hover:text-brand-700 flex items-center text-[10px] font-semibold uppercase tracking-wide transition-colors group"
+              className="text-stone-400 hover:text-brand-700 flex items-center text-[11px] font-semibold uppercase tracking-wide transition-colors group"
             >
               <div className="w-5 h-5 rounded bg-stone-100 flex items-center justify-center mr-1.5 group-hover:bg-brand-50 group-hover:text-brand-700 transition-colors">
                 <ArrowLeft className="h-3 w-3" />
@@ -284,10 +284,10 @@ export default function SOPViewerShell({
               Back
             </button>
             <div className="h-3 w-px bg-stone-200" />
-            <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-bold uppercase tracking-wider text-[9px] px-1.5 py-0 rounded">
+            <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wide text-[11px] px-1.5 py-0 rounded">
               {activeAsset ? activeAsset.asset_type.toUpperCase() : "PDF"} Viewer
             </Badge>
-            <span className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide">
+            <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">
               {sop.code}
             </span>
           </div>
@@ -316,11 +316,11 @@ export default function SOPViewerShell({
               {activeAsset ? getAssetIcon(activeAsset.asset_type) : <FileText className="w-4 h-4" />}
             </div>
             <div className="flex flex-col">
-              <span className="text-[9px] uppercase font-bold text-stone-400 tracking-wider mb-0.5 leading-none">
+              <span className="text-[11px] uppercase font-semibold text-stone-400 tracking-wider mb-0.5 leading-none">
                 Progress
               </span>
               <div className="flex items-center gap-1.5">
-                <span className="text-sm font-bold text-brand-700 leading-none">
+                <span className="text-sm font-semibold text-brand-700 leading-none">
                   {displayPercent}%
                 </span>
                 {(isCompleted || displayPercent === 100) && (
@@ -362,7 +362,7 @@ export default function SOPViewerShell({
                 </span>
                 {assetPct > 0 && (
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded ${
+                    className={`text-[11px] px-1.5 py-0.2 rounded ${
                       isSelected
                         ? "bg-white/20 text-white"
                         : "bg-brand-50 text-brand-700"
@@ -381,10 +381,10 @@ export default function SOPViewerShell({
       <div className="bg-white rounded border border-stone-100 shadow-sm overflow-hidden flex flex-col flex-1 relative">
         <div className="bg-stone-50/80 border-b border-stone-100 p-3 flex-shrink-0">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">
+            <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">
               Completion Tracker
             </span>
-            <span className="text-[9px] font-bold text-brand-700">
+            <span className="text-[11px] font-semibold text-brand-700">
               {displayPercent}%
             </span>
           </div>

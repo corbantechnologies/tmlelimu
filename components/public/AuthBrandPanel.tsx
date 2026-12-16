@@ -9,7 +9,7 @@ export default function AuthBrandPanel() {
           <Image src="/logo2.png" alt="Tamarind" width={44} height={28} className="h-8 w-auto object-contain brightness-0 invert" />
           <div>
             <span className="block text-xl font-semibold leading-none tracking-tight">TAMARIND</span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-white/70">Elimu</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-white/70">Elimu</span>
           </div>
         </div>
         <h2 className="mb-3 text-2xl font-semibold leading-snug">Every procedure, one place to learn it.</h2>
@@ -17,7 +17,7 @@ export default function AuthBrandPanel() {
           The learning platform for Tamarind Group staff. Read your department&apos;s SOPs, pick up where you left off and earn badges as you complete them.
         </p>
         <div className="space-y-3 border-t border-white/10 pt-4">
-          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-white/60">Inside Elimu</h4>
+          <h4 className="text-[11px] font-semibold uppercase tracking-wide text-white/60">Inside Elimu</h4>
           <div className="grid grid-cols-2 gap-2 text-xs">
             {[
               { title: "Employees", body: "Read SOPs and track progress", tone: "text-brand-200" },

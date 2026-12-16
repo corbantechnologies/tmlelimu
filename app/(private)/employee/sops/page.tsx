@@ -79,12 +79,12 @@ export default function EmployeeSopsPage() {
             <Files className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-stone-900">My Department Documents</h2>
+            <h2 className="text-base font-semibold text-stone-900">My Department Documents</h2>
             <p className="text-xs text-stone-400 font-semibold uppercase tracking-wide">Core Procedures</p>
           </div>
         </div>
 
-        <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+        <Card className="gap-0 overflow-hidden rounded-lg border-stone-200 bg-white py-0 shadow-sm">
           <SOPSTable
             data={paginatedDeptSops}
             isLoading={isUserLoading}
@@ -123,12 +123,12 @@ export default function EmployeeSopsPage() {
             <BookOpen className="w-5 h-5 text-stone-400" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-stone-900">Explore Organizational Library</h2>
+            <h2 className="text-base font-semibold text-stone-900">Explore Organizational Library</h2>
             <p className="text-xs text-stone-400 font-semibold uppercase tracking-wide">Global References</p>
           </div>
         </div>
 
-        <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+        <Card className="gap-0 overflow-hidden rounded-lg border-stone-200 bg-white py-0 shadow-sm">
           <SOPSTable
             data={exploreData?.results}
             isLoading={isExploreLoading}
@@ -149,7 +149,7 @@ export default function EmployeeSopsPage() {
 
       {/* Institutional Footer */}
       <div className="pt-8 text-center border-t border-stone-100">
-        <p className="text-[10px] font-semibold text-stone-300 uppercase tracking-[0.3em]">
+        <p className="text-[11px] font-semibold text-stone-300 uppercase tracking-[0.3em]">
           Elimu Operational Intelligence • Secured Library
         </p>
       </div>

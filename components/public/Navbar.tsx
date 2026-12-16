@@ -25,10 +25,10 @@ export default function Navbar() {
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-stone-950/80 backdrop-blur-xl border-b border-white/5 py-4' : 'bg-transparent py-6'}`}>
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="bg-white/5 p-2 rounded border border-white/10 backdrop-blur-md transition-all duration-500 group-hover:bg-white/10 group-hover:scale-105 shadow-inner">
+          <div className="bg-white/5 p-2 rounded border border-white/10 backdrop-blur-md transition-all duration-500 group-hover:bg-white/10 shadow-inner">
             <Image src="/logo2.png" alt="Tamarind Group Logo" width={36} height={36} className="object-contain brightness-0 invert" priority />
           </div>
-          <span className="text-xl font-bold tracking-tight text-white">
+          <span className="text-xl font-semibold tracking-tight text-white">
             Tamarind <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600">Elimu</span>
           </span>
         </Link>
@@ -44,7 +44,7 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <Link href="/login" className="px-6 py-2.5 text-sm font-bold text-stone-950 bg-white rounded-full hover:bg-stone-200 transition-all hover:scale-105 shadow-[0_0_20px_-5px_rgba(255,255,255,0.3)]">
+          <Link href="/login" className="px-6 py-2.5 text-sm font-semibold text-stone-950 bg-white rounded-full hover:bg-stone-200 transition-all hover:scale-105 shadow-[0_0_20px_-5px_rgba(255,255,255,0.3)]">
             Log In
           </Link>
         </div>
@@ -78,7 +78,7 @@ export default function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-center w-full px-5 py-4 text-base font-bold text-stone-950 bg-gradient-to-r from-brand-400 to-brand-600 rounded shadow-[0_0_20px_-5px_rgba(16,185,129,0.4)]"
+                className="flex items-center justify-center w-full px-5 py-4 text-base font-semibold text-stone-950 bg-gradient-to-r from-brand-400 to-brand-600 rounded shadow-[0_0_20px_-5px_rgba(16,185,129,0.4)]"
               >
                 Log In Securely
               </Link>

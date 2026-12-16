@@ -186,7 +186,7 @@ export default function BadgesView({
           <h1 className="text-xl font-semibold text-stone-900">
             {isHR ? "Badges" : "My badges"}
           </h1>
-          <p className="text-sm text-stone-500 font-medium max-w-2xl mt-1">
+          <p className="mt-1 text-sm text-stone-600">
             {isHR
               ? "Review SOP completion badges across staff, create custom recognition badges, and reward team contributions."
               : "Badges earned automatically by completing assigned SOPs as well as custom recognition badges awarded by HR."}
@@ -221,7 +221,7 @@ export default function BadgesView({
             <Award className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
+            <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
               SOP Completions
             </p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">
@@ -235,7 +235,7 @@ export default function BadgesView({
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
+            <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
               Custom Recognition
             </p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">
@@ -249,7 +249,7 @@ export default function BadgesView({
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
+            <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
               Latest Awarded
             </p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">
@@ -283,7 +283,7 @@ export default function BadgesView({
               <button
                 key={opt.id}
                 onClick={() => setFilterType(opt.id)}
-                className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
+                className={`px-3 py-1.5 rounded text-[11px] font-semibold uppercase tracking-wide transition-all ${
                   filterType === opt.id
                     ? "bg-white text-stone-900 shadow-sm"
                     : "text-stone-500 hover:text-stone-700"
@@ -305,7 +305,7 @@ export default function BadgesView({
                 return (
                   <Card
                     key={item.id}
-                    className={`border border-stone-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden bg-white rounded ${style.borderHover}`}
+                    className={`border border-stone-200 shadow-sm transition-all duration-300 flex flex-col justify-between overflow-hidden bg-white rounded ${style.borderHover}`}
                   >
                     <div className="p-5 flex-1 flex flex-col gap-4">
                       <div className="flex items-start justify-between gap-3">
@@ -315,7 +315,7 @@ export default function BadgesView({
                         <div className="flex items-center gap-1.5">
                           <Badge
                             variant="outline"
-                            className={`px-2 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider ${style.pill}`}
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wide ${style.pill}`}
                           >
                             {isCustom ? "Custom Recognition" : "SOP Completed"}
                           </Badge>
@@ -355,7 +355,7 @@ export default function BadgesView({
                           "Awarded for SOP mastery."}
                       </p>
 
-                      <div className="pt-3 border-t border-stone-100 flex flex-col gap-1 text-[10px] text-stone-400 font-semibold uppercase tracking-wider">
+                      <div className="pt-3 border-t border-stone-100 flex flex-col gap-1 text-[11px] text-stone-400 font-semibold uppercase tracking-wide">
                         <div className="flex justify-between items-center">
                           <span>Awarded</span>
                           <span className="text-stone-600 font-medium">
@@ -416,7 +416,7 @@ export default function BadgesView({
                         <div className="flex items-center gap-2">
                           <Badge
                             variant="outline"
-                            className="text-[9px] uppercase tracking-wider"
+                            className="text-[11px] uppercase tracking-wide"
                           >
                             {b.badge_type === "sop_completion"
                               ? "System"
@@ -445,7 +445,7 @@ export default function BadgesView({
                           {b.description || "No description"}
                         </p>
                       </div>
-                      <p className="text-[10px] font-mono text-stone-400 uppercase">
+                      <p className="text-[11px] font-mono text-stone-400 uppercase">
                         {b.code}
                       </p>
                     </Card>

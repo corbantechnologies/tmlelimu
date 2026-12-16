@@ -167,10 +167,10 @@ export default function TeamSopsPage() {
         <div className="lg:col-span-3 space-y-6">
           <div className="flex items-center gap-2 mb-2">
             <Files className="w-5 h-5 text-brand-700" />
-            <h2 className="text-xl font-semibold text-brand-700">Operational Documents</h2>
+            <h2 className="text-base font-semibold text-brand-700">Operational Documents</h2>
           </div>
 
-          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+          <Card className="gap-0 overflow-hidden rounded-lg border-stone-200 bg-white py-0 shadow-sm">
             <SOPSTable
               data={paginatedSops}
               isLoading={isLoading}
@@ -199,7 +199,7 @@ export default function TeamSopsPage() {
         <div className="lg:col-span-1 space-y-6">
           <div className="flex items-center gap-2 mb-2">
             <PlusCircle className="w-5 h-5 text-amber-600" />
-            <h2 className="text-xl font-semibold text-brand-700">Categories</h2>
+            <h2 className="text-base font-semibold text-brand-700">Categories</h2>
           </div>
 
           <div className="space-y-4">
@@ -219,8 +219,8 @@ export default function TeamSopsPage() {
                         <Badge
                           variant="outline"
                           className={category.is_active 
-                            ? "text-[9px] px-1.5 py-0 bg-brand-50 text-brand-700 border-brand-100 font-semibold rounded" 
-                            : "text-[9px] px-1.5 py-0 bg-red-50 text-red-700 border-red-100 font-semibold rounded"}
+                            ? "text-[11px] px-1.5 py-0 bg-brand-50 text-brand-700 border-brand-100 font-semibold rounded" 
+                            : "text-[11px] px-1.5 py-0 bg-red-50 text-red-700 border-red-100 font-semibold rounded"}
                         >
                           {category.is_active ? "Active" : "Inactive"}
                         </Badge>
@@ -247,7 +247,7 @@ export default function TeamSopsPage() {
                     {category.description && (
                       <p className="text-[11px] text-stone-500 line-clamp-2 mb-2 leading-relaxed italic">{category.description}</p>
                     )}
-                    <p className="text-[9px] text-stone-400 font-semibold tracking-wide uppercase opacity-60">REF: {category.reference.slice(0, 8)}</p>
+                    <p className="text-[11px] text-stone-400 font-semibold tracking-wide uppercase opacity-60">REF: {category.reference.slice(0, 8)}</p>
                   </div>
                 </Card>
               ))

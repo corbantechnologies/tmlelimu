@@ -72,7 +72,7 @@ export default function PDFViewer({
           </button>
           
           <div className="flex items-center gap-2 px-2">
-            <span className="text-xs font-bold text-stone-600 uppercase tracking-wide">
+            <span className="text-xs font-semibold text-stone-600 uppercase tracking-wide">
               Page {pageNumber} of {numPages || '-'}
             </span>
             {isUpdatingProgress && <Loader2 className="w-3 h-3 animate-spin text-brand-700" />}

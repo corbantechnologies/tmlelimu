@@ -130,7 +130,7 @@ export default function EmployeeManagementPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-xl font-semibold text-stone-900">Employee Management</h1>
-          <p className="text-stone-500">View and manage roles for Tamarind Group employees</p>
+          <p className="mt-1 text-sm text-stone-600">View and manage roles for Tamarind Group employees</p>
         </div>
 
         <div className="flex items-center gap-4 w-full md:w-auto">
@@ -153,7 +153,7 @@ export default function EmployeeManagementPage() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-64">
-                      <DropdownMenuLabel>Management Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onSelect={() => setIsCreateEmployeeOpen(true)} className="cursor-pointer">
                         Create Single Employee

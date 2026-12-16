@@ -141,7 +141,7 @@ export default function MediaPlayer({
               <Headphones className="w-10 h-10" />
             </div>
             <div className="text-center space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-wide text-stone-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-400">
                 Audio SOP
               </p>
               <h3 className="text-base font-semibold text-stone-900">{title}</h3>

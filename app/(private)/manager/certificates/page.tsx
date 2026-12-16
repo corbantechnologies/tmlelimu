@@ -61,7 +61,7 @@ export default function SOPCertificatesPage() {
       {/* Header */}
       <div className="space-y-2">
         <div className="flex items-center gap-2 mb-1">
-          <Badge className="bg-amber-50 text-amber-700 border border-amber-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
+          <Badge className="bg-amber-50 text-amber-700 border border-amber-100 font-semibold uppercase tracking-wide text-[11px] px-2 py-0.5 rounded">
             Credentials
           </Badge>
           <span className="text-stone-300">•</span>
@@ -70,7 +70,7 @@ export default function SOPCertificatesPage() {
           </span>
         </div>
         <h1 className="text-xl font-semibold text-stone-900">My Certificates</h1>
-        <p className="text-sm text-stone-500 font-medium max-w-2xl mt-1">
+        <p className="mt-1 text-sm text-stone-600">
           View and download dynamic high-fidelity certificates representing your standard operating procedure completions and compliance clearances.
         </p>
       </div>
@@ -78,23 +78,23 @@ export default function SOPCertificatesPage() {
       {/* Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Total Earned */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-amber-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-amber-50 text-amber-600 group-hover:scale-105 transition-transform duration-300">
+        <div className="bg-white border border-stone-200 rounded p-4 shadow-sm hover:border-amber-100 transition-all duration-300 flex items-center gap-3.5 group">
+          <div className="p-2.5 rounded bg-amber-50 text-amber-600 transition-transform duration-300">
             <Award className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Total Certificates</p>
+            <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Total Certificates</p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">{certList.length} Earned</h3>
           </div>
         </div>
 
         {/* Latest Completed */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-brand-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-brand-50 text-brand-700 group-hover:scale-105 transition-transform duration-300">
+        <div className="bg-white border border-stone-200 rounded p-4 shadow-sm hover:border-brand-100 transition-all duration-300 flex items-center gap-3.5 group">
+          <div className="p-2.5 rounded bg-brand-50 text-brand-700 transition-transform duration-300">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Latest Issuance</p>
+            <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Latest Issuance</p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">{latestCertDate}</h3>
           </div>
         </div>
@@ -104,13 +104,13 @@ export default function SOPCertificatesPage() {
       {certList.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {certList.map((cert) => (
-            <Card key={cert.id} className="border border-stone-150 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden bg-white group hover:border-amber-100 rounded">
+            <Card key={cert.id} className="border border-stone-200 shadow-sm transition-all duration-300 flex flex-col justify-between overflow-hidden bg-white group hover:border-amber-100 rounded">
               <div className="p-5 flex-1 flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="p-2.5 bg-amber-50 rounded text-amber-600 border border-amber-100 group-hover:bg-amber-100 transition-colors">
                     <Award className="w-6 h-6" />
                   </div>
-                  <Badge variant="outline" className="bg-brand-50 text-brand-700 border-brand-100 px-2 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider">
+                  <Badge variant="outline" className="bg-brand-50 text-brand-700 border-brand-100 px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wide">
                     Verified
                   </Badge>
                 </div>
@@ -119,7 +119,7 @@ export default function SOPCertificatesPage() {
                   <h3 className="text-sm font-semibold text-stone-900 line-clamp-1 group-hover:text-brand-700 transition-colors" title={cert.sop.title}>
                     {cert.sop.title}
                   </h3>
-                  <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
+                  <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
                     Code: {cert.sop.code}
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export default function SOPCertificatesPage() {
                   {cert.sop.description || "No description provided for this SOP document."}
                 </p>
 
-                <div className="pt-3 border-t border-stone-100 flex flex-col gap-1 text-[10px] text-stone-400 font-semibold uppercase tracking-wider">
+                <div className="pt-3 border-t border-stone-100 flex flex-col gap-1 text-[11px] text-stone-400 font-semibold uppercase tracking-wide">
                   <div className="flex justify-between items-center">
                     <span>Issued Date</span>
                     <span className="text-stone-600 font-medium">

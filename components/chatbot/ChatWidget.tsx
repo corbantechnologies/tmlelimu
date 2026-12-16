@@ -86,7 +86,7 @@ export const ChatWidget = () => {
                         <div className="flex items-center gap-2">
                             <Bot size={24} className="text-white" />
                             <div>
-                                <h3 className="font-bold text-sm tracking-wide">Elimu AI</h3>
+                                <h3 className="font-semibold text-sm tracking-wide">Elimu AI</h3>
                                 <p className="text-xs text-brand-100 opacity-90">SOP Knowledge Base</p>
                             </div>
                         </div>

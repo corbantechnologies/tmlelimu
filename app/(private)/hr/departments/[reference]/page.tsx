@@ -293,7 +293,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <h1 className="text-xl font-semibold text-stone-900">{department.name}</h1>
-            <Badge variant="outline" className={department.is_active ? 'bg-brand-50 text-brand-700 border-brand-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded' : 'bg-red-50 text-red-700 border-red-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded'}>
+            <Badge variant="outline" className={department.is_active ? 'bg-brand-50 text-brand-700 border-brand-200 uppercase text-[11px] font-semibold px-2.5 py-0.5 rounded' : 'bg-red-50 text-red-700 border-red-200 uppercase text-[11px] font-semibold px-2.5 py-0.5 rounded'}>
               {department.is_active ? 'Active' : 'Inactive'}
             </Badge>
           </div>
@@ -329,7 +329,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         <div className="lg:col-span-2 space-y-8">
           {/* Department Information */}
           <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
-            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Building2 className="h-5 w-5 text-brand-700" />
               Department Information
             </h2>
@@ -355,7 +355,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
           {/* Staff Allocation */}
           <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+              <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <Users className="h-5 w-5 text-brand-700" />
                 Staff Members ({department.staff?.length || 0})
               </h2>
@@ -409,7 +409,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
           {/* Associated SOPs Table Card */}
           <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden min-h-[400px]">
             <div className="p-6 border-b border-stone-100 flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+              <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <Files className="h-5 w-5 text-brand-700" />
                 Associated SOPs ({(department.sops_detail || []).length})
               </h2>
@@ -445,7 +445,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         <div className="space-y-8">
           {/* Department Head Assignment */}
           <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
-            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Shield className="h-5 w-5 text-amber-600" />
               Department Head
             </h2>
@@ -538,7 +538,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             <div className="max-h-80 overflow-y-auto space-y-2 border border-stone-100 rounded p-4 bg-stone-50/50">
               {availableSops.length > 0 ? (
                 availableSops.map((sop) => (
-                  <div key={sop.id} className="flex items-center space-x-3 p-3 hover:bg-white rounded transition-all border border-transparent hover:border-stone-100 group shadow-sm hover:shadow-md">
+                  <div key={sop.id} className="flex items-center space-x-3 p-3 hover:bg-white rounded transition-all border border-transparent hover:border-stone-100 group shadow-sm">
                     <Checkbox
                       id={`sop-${sop.id}`}
                       checked={selectedSops.includes(sop.title)}
@@ -608,7 +608,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             <div className="max-h-[300px] overflow-y-auto space-y-1 border border-stone-100 rounded p-2 bg-stone-50/50">
               {availableStaffToAdd.length > 0 ? (
                 availableStaffToAdd.map(user => (
-                  <label key={user.reference} className="flex items-center gap-3 p-3 rounded hover:bg-white cursor-pointer transition-all border border-transparent hover:border-stone-100 group shadow-sm hover:shadow-md">
+                  <label key={user.reference} className="flex items-center gap-3 p-3 rounded hover:bg-white cursor-pointer transition-all border border-transparent hover:border-stone-100 group shadow-sm">
                     <Checkbox
                       checked={selectedStaff.includes(user.email)}
                       onCheckedChange={() => toggleStaff(user.email)}

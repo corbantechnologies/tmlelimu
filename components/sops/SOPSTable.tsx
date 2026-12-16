@@ -116,7 +116,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 onReadFilterChange("all");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1.5 rounded text-[11px] font-semibold uppercase tracking-wide transition-all ${
                 readFilter === "all"
                   ? "bg-white text-stone-900 shadow-sm"
                   : "text-stone-500 hover:text-stone-700"
@@ -129,7 +129,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 onReadFilterChange("unread");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1.5 rounded text-[11px] font-semibold uppercase tracking-wide transition-all ${
                 readFilter === "unread"
                   ? "bg-white text-amber-700 shadow-sm"
                   : "text-stone-500 hover:text-stone-700"
@@ -142,7 +142,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 onReadFilterChange("read");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1.5 rounded text-[11px] font-semibold uppercase tracking-wide transition-all ${
                 readFilter === "read"
                   ? "bg-white text-brand-700 shadow-sm"
                   : "text-stone-500 hover:text-stone-700"
@@ -215,13 +215,13 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[10px] text-stone-400 font-semibold uppercase tracking-wider bg-stone-50 px-1.5 py-0.5 rounded border border-stone-100 inline-block">
+                          <span className="text-[11px] text-stone-400 font-semibold uppercase tracking-wide bg-stone-50 px-1.5 py-0.5 rounded border border-stone-100 inline-block">
                             {sop.code}
                           </span>
                           {formats.map((fmt) => (
                             <span
                               key={fmt}
-                              className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border bg-white text-stone-600 border-stone-200"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded border bg-white text-stone-600 border-stone-200"
                             >
                               {fmt === "video" ? (
                                 <Video className="w-3 h-3 text-blue-600" />
@@ -254,14 +254,14 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               title="View Readers"
                             >
                               {sop.read_by.length === 0 && (
-                                <div className="text-[9px] text-stone-400 font-semibold uppercase tracking-wide px-1">
+                                <div className="text-[11px] text-stone-400 font-semibold uppercase tracking-wide px-1">
                                   0 Reads
                                 </div>
                               )}
                               {sop.read_by.slice(0, 3).map((staff, i) => (
                                 <div
                                   key={staff.reference}
-                                  className="w-5 h-5 rounded-full bg-brand-100 text-brand-700 border border-white flex items-center justify-center text-[8px] font-bold z-10 relative shadow-sm"
+                                  className="w-5 h-5 rounded-full bg-brand-100 text-brand-700 border border-white flex items-center justify-center text-[8px] font-semibold z-10 relative shadow-sm"
                                   style={{ zIndex: 10 - i }}
                                   title={`${staff.first_name} ${staff.last_name}`}
                                 >
@@ -269,7 +269,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                                 </div>
                               ))}
                               {sop.read_by.length > 3 && (
-                                <div className="w-5 h-5 rounded-full bg-stone-200 text-stone-600 border border-white flex items-center justify-center text-[8px] font-bold z-0 relative shadow-sm">
+                                <div className="w-5 h-5 rounded-full bg-stone-200 text-stone-600 border border-white flex items-center justify-center text-[8px] font-semibold z-0 relative shadow-sm">
                                   +{sop.read_by.length - 3}
                                 </div>
                               )}
@@ -283,7 +283,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                             (sop.progress?.status === "Completed" ? (
                               <div className="flex items-center gap-2">
                                 <div className="w-28 flex flex-col gap-1 justify-center select-none text-left">
-                                  <div className="flex justify-between items-center text-[10px] text-brand-700 font-semibold leading-none mb-0.5">
+                                  <div className="flex justify-between items-center text-[11px] text-brand-700 font-semibold leading-none mb-0.5">
                                     <span>Completed</span>
                                     <span>100%</span>
                                   </div>
@@ -309,7 +309,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               </div>
                             ) : sop.progress?.status === "Reading" ? (
                               <div className="w-28 flex flex-col gap-1 justify-center select-none text-left">
-                                <div className="flex justify-between items-center text-[10px] text-brand-700 font-semibold leading-none mb-0.5">
+                                <div className="flex justify-between items-center text-[11px] text-brand-700 font-semibold leading-none mb-0.5">
                                   <span>In Progress</span>
                                   <span>{pct}%</span>
                                 </div>
@@ -324,7 +324,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               </div>
                             ) : (
                               <div className="w-28 flex flex-col gap-1 justify-center select-none text-left">
-                                <div className="flex justify-between items-center text-[10px] text-amber-700 font-semibold leading-none mb-0.5">
+                                <div className="flex justify-between items-center text-[11px] text-amber-700 font-semibold leading-none mb-0.5">
                                   <span>Pending</span>
                                   <span>0%</span>
                                 </div>

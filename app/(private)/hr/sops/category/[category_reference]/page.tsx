@@ -152,7 +152,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <h1 className="text-xl font-semibold text-stone-900">{category.name}</h1>
-            <Badge variant="outline" className={category.is_active ? 'bg-brand-50 text-brand-700 border-brand-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded' : 'bg-red-50 text-red-700 border-red-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded'}>
+            <Badge variant="outline" className={category.is_active ? 'bg-brand-50 text-brand-700 border-brand-200 uppercase text-[11px] font-semibold px-2.5 py-0.5 rounded' : 'bg-red-50 text-red-700 border-red-200 uppercase text-[11px] font-semibold px-2.5 py-0.5 rounded'}>
               {category.is_active ? 'Active' : 'Inactive'}
             </Badge>
           </div>
@@ -173,7 +173,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
         <div className="lg:col-span-2 space-y-8">
           {/* Category Information */}
           <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
-            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Building2 className="h-5 w-5 text-brand-700" />
               Category Information
             </h2>
@@ -209,7 +209,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
           {/* Associated SOPs Table Card */}
           <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden min-h-[400px]">
             <div className="p-6 border-b border-stone-100">
-              <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+              <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <Files className="h-5 w-5 text-brand-700" />
                 Associated SOPs ({(category.sops_detail || []).length})
               </h2>
@@ -233,7 +233,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
         {/* Sidebar */}
         <div className="space-y-8">
           <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
-            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Settings2 className="h-5 w-5 text-amber-600" />
               Management
             </h2>
@@ -286,7 +286,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
             <div className="max-h-80 overflow-y-auto space-y-2 border border-stone-100 rounded p-4 bg-stone-50/50">
               {availableSops.length > 0 ? (
                 availableSops.map((sop) => (
-                  <div key={sop.id} className="flex items-center space-x-3 p-3 hover:bg-white rounded transition-all border border-transparent hover:border-stone-100 group shadow-sm hover:shadow-md">
+                  <div key={sop.id} className="flex items-center space-x-3 p-3 hover:bg-white rounded transition-all border border-transparent hover:border-stone-100 group shadow-sm">
                     <Checkbox
                       id={`sop-${sop.id}`}
                       checked={selectedSops.includes(sop.title)}

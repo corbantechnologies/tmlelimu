@@ -41,7 +41,7 @@ export default function SOpsPortal() {
               <div className="inline-flex items-center rounded px-3 py-1 text-sm font-medium bg-white/10 text-brand-100 border border-white/20 mb-6 backdrop-blur-sm">
                 Tamarind Group Official Docs
               </div>
-              <h1 className="text-xl md:text-xl font-bold tracking-tight mb-4">
+              <h1 className="text-xl md:text-xl font-semibold tracking-tight mb-4">
                 Standard Operating Procedures
               </h1>
               <p className="text-lg text-brand-100 font-medium">
@@ -85,10 +85,10 @@ export default function SOpsPortal() {
               {filteredSops.map((sop: Sops) => (
                 <div
                   key={sop.id}
-                  className="bg-white rounded p-6 shadow-md border border-stone-100 hover:shadow-sm hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                  className="bg-white rounded p-6 shadow-md border border-stone-100 hover:shadow-sm transition-all duration-300 flex flex-col"
                 >
                   <div className="flex-grow">
-                    <div className="w-12 h-12 bg-amber-50 rounded flex items-center justify-center text-amber-600 mb-5 relative group-hover:scale-110 transition-transform">
+                    <div className="w-12 h-12 bg-amber-50 rounded flex items-center justify-center text-amber-600 mb-5 relative transition-transform">
                       <FileText className="w-6 h-6" />
                     </div>
                     <h3 className="text-xl font-semibold text-stone-900 mb-3 line-clamp-2">

@@ -225,7 +225,7 @@ export default function UpdateSop({
 
           {existingAssets.length > 0 && (
             <div className="space-y-2">
-              <Label className="text-stone-700 text-xs uppercase tracking-wider font-semibold">
+              <Label className="text-stone-700 text-xs uppercase tracking-wide font-semibold">
                 Attached Formats ({existingAssets.length})
               </Label>
               <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
@@ -240,7 +240,7 @@ export default function UpdateSop({
                         <p className="text-xs font-semibold text-stone-800 truncate">
                           {asset.title || asset.code}
                         </p>
-                        <p className="text-[10px] text-stone-500 uppercase tracking-wider">
+                        <p className="text-[11px] text-stone-500 uppercase tracking-wide">
                           {asset.asset_type}
                           {asset.asset_type === "pdf" && asset.total_pages > 0
                             ? ` • ${asset.total_pages} pages`
@@ -255,7 +255,7 @@ export default function UpdateSop({
                     <div className="flex items-center gap-2 shrink-0">
                       <Badge
                         variant="outline"
-                        className="text-[10px] uppercase bg-white"
+                        className="text-[11px] uppercase bg-white"
                       >
                         {asset.asset_type}
                       </Badge>

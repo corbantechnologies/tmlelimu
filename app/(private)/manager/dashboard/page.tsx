@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHeader } from "@/components/private/PageHeader";
+import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useFetchAccount } from "@/hooks/accounts/actions";
@@ -175,51 +175,18 @@ export default function ManagerDashboard() {
         description={managedDept ? `Overview of ${managedDept.name}: your team's SOPs and reading progress.` : "You don't head a department yet. Ask HR to assign one."}
       />
 
-      {/* Performance Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        
-        {/* Managed Department */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-brand-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-brand-50 text-brand-700 group-hover:scale-105 transition-transform duration-300">
-            <Building2 className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Managed Department</p>
-            <h3 className="text-xl font-semibold text-stone-800 mt-1 truncate max-w-[200px]" title={managedDept?.name}>
-              {managedDept?.name || "N/A"}
-            </h3>
-          </div>
-        </div>
-
-        {/* Department Staff */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-amber-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-amber-50 text-amber-600 group-hover:scale-105 transition-transform duration-300">
-            <Users className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Department Staff</p>
-            <h3 className="text-xl font-semibold text-stone-800 mt-1">{staff.length}</h3>
-          </div>
-        </div>
-
-        {/* Oversight SOPs */}
-        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-teal-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-teal-50 text-teal-600 group-hover:scale-105 transition-transform duration-300">
-            <FileText className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Oversight SOPs</p>
-            <h3 className="text-xl font-semibold text-stone-800 mt-1">{sops.length}</h3>
-          </div>
-        </div>
-
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <StatCard label="Department" icon={Building2} value={<span className="text-lg">{managedDept?.name || "Not assigned"}</span>} />
+        <StatCard label="Team members" icon={Users} value={staff.length} />
+        <StatCard label="Department SOPs" icon={FileText} tone="amber" value={sops.length} />
+        <StatCard label="SOPs you've completed" icon={CheckCircle2} tone="green" value={`${sops.filter((s: any) => s.has_read).length} of ${sops.length}`} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Team Management Section */}
         <div className="lg:col-span-3 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-brand-700" />
               Team Management
             </h2>
@@ -234,14 +201,14 @@ export default function ManagerDashboard() {
             </div>
           </div>
 
-          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-stone-50/50 border-b border-stone-100">
-                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Member</th>
-                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Contact</th>
-                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
+                    <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Member</th>
+                    <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Contact</th>
+                    <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-50">
@@ -257,7 +224,7 @@ export default function ManagerDashboard() {
                               <span className="text-sm font-semibold text-stone-900 leading-tight">
                                 {member.first_name} {member.last_name}
                               </span>
-                              <span className="text-[10px] font-semibold text-stone-400 uppercase tracking-wider mt-0.5">
+                              <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide mt-0.5">
                                 {member.reference}
                               </span>
                             </div>
@@ -276,7 +243,7 @@ export default function ManagerDashboard() {
                             onClick={() => setSelectedStaffReference(member.reference)}
                             variant="ghost" 
                             size="sm" 
-                            className="h-8 rounded text-[10px] font-semibold uppercase tracking-wide text-stone-400 hover:text-brand-700 hover:bg-brand-50"
+                            className="h-8 rounded text-[11px] font-semibold uppercase tracking-wide text-stone-400 hover:text-brand-700 hover:bg-brand-50"
                           >
                             View Profile
                             <ChevronRight className="w-3 h-3 ml-1" />
@@ -300,7 +267,7 @@ export default function ManagerDashboard() {
         {/* Sidebar Sections */}
         <div className="space-y-4">
           {/* Department Profile */}
-          <Card className="border-stone-100 shadow rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow rounded-lg overflow-hidden bg-white">
             <CardHeader className="bg-brand-700 text-white pt-4 pb-4 px-4">
               <CardTitle className="text-xl font-semibold leading-tight">
                 {managedDept?.name || "Department Profile"}
@@ -313,7 +280,7 @@ export default function ManagerDashboard() {
                     <Mail className="w-4 h-4 text-stone-400" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Dept. Email</span>
+                    <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Dept. Email</span>
                     <span className="text-stone-900 font-medium truncate max-w-[150px]">{managedDept?.email || "N/A"}</span>
                   </div>
                 </div>
@@ -323,7 +290,7 @@ export default function ManagerDashboard() {
                     <ShieldCheck className="w-4 h-4 text-amber-600" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Head Status</span>
+                    <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Head Status</span>
                     <span className="text-stone-900 font-semibold">Verified Head</span>
                   </div>
                 </div>
@@ -339,7 +306,7 @@ export default function ManagerDashboard() {
       {/* SOP Oversight Section */}
           <div className="space-y-4 pt-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+              <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-amber-600" />
                 Department SOPs
               </h2>
@@ -347,19 +314,19 @@ export default function ManagerDashboard() {
                 <div className="flex bg-stone-100/80 p-0.5 rounded border border-stone-200/60 shadow-sm">
                   <button
                     onClick={() => setSopReadFilter('all')}
-                    className={`px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider rounded transition-all ${sopReadFilter === 'all' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}
+                    className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide rounded transition-all ${sopReadFilter === 'all' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}
                   >
                     All
                   </button>
                   <button
                     onClick={() => setSopReadFilter('unread')}
-                    className={`px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider rounded transition-all ${sopReadFilter === 'unread' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}
+                    className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide rounded transition-all ${sopReadFilter === 'unread' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}
                   >
                     Unread
                   </button>
                   <button
                     onClick={() => setSopReadFilter('read')}
-                    className={`px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider rounded transition-all ${sopReadFilter === 'read' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}
+                    className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide rounded transition-all ${sopReadFilter === 'read' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}
                   >
                     Read
                   </button>
@@ -376,7 +343,7 @@ export default function ManagerDashboard() {
                 <Button 
                   onClick={() => setIsCreateOpen(true)}
                   size="sm" 
-                  className="bg-brand-700 hover:bg-brand-800 text-white h-10 px-4 rounded shadow-md gap-2 font-semibold text-[10px] uppercase tracking-wider"
+                  className="bg-brand-700 hover:bg-brand-800 text-white h-10 px-4 rounded shadow-md gap-2 font-semibold text-[11px] uppercase tracking-wide"
                 >
                   <PlusCircle className="w-4 h-4" />
                   New SOP
@@ -384,15 +351,15 @@ export default function ManagerDashboard() {
               </div>
             </div>
             
-            <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
+            <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-stone-50/50 border-b border-stone-100">
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Document</th>
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Code</th>
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Status</th>
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
+                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Document</th>
+                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Code</th>
+                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Status</th>
+                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-stone-50">
@@ -410,14 +377,14 @@ export default function ManagerDashboard() {
                                     {sop.title}
                                   </span>
                                 </Link>
-                                <span className="text-[10px] font-medium text-stone-400 mt-0.5">
+                                <span className="text-[11px] font-medium text-stone-400 mt-0.5">
                                   {new Date(sop.created_at).toLocaleDateString()}
                                 </span>
                               </div>
                             </div>
                           </td>
                           <td className="px-6 py-4">
-                            <Badge variant="outline" className="bg-stone-50 text-stone-500 border-stone-200 text-[10px] font-semibold py-0.5 rounded px-2">
+                            <Badge variant="outline" className="bg-stone-50 text-stone-500 border-stone-200 text-[11px] font-semibold py-0.5 rounded px-2">
                               {sop.code}
                             </Badge>
                           </td>
@@ -426,8 +393,8 @@ export default function ManagerDashboard() {
                               <Badge
                                 variant="outline"
                                 className={sop.is_active 
-                                  ? "bg-brand-50 text-brand-700 border-brand-100 px-2 py-0.5 rounded text-[10px] font-semibold" 
-                                  : "bg-red-50 text-red-700 border-red-100 px-2 py-0.5 rounded text-[10px] font-semibold"}
+                                  ? "bg-brand-50 text-brand-700 border-brand-100 px-2 py-0.5 rounded text-[11px] font-semibold" 
+                                  : "bg-red-50 text-red-700 border-red-100 px-2 py-0.5 rounded text-[11px] font-semibold"}
                               >
                                 {sop.is_active ? "ACTIVE" : "INACTIVE"}
                               </Badge>
@@ -438,12 +405,12 @@ export default function ManagerDashboard() {
                                   title="View Readers"
                                 >
                                   {sop.read_by.length === 0 && (
-                                    <div className="text-[9px] text-stone-400 font-semibold uppercase tracking-wide px-1">0 Reads</div>
+                                    <div className="text-[11px] text-stone-400 font-semibold uppercase tracking-wide px-1">0 Reads</div>
                                   )}
                                   {sop.read_by.slice(0, 3).map((staff: any, i: number) => (
                                     <div 
                                       key={staff.reference} 
-                                      className="w-5 h-5 rounded-full bg-brand-100 text-brand-700 border border-white flex items-center justify-center text-[8px] font-bold z-10 relative shadow-sm"
+                                      className="w-5 h-5 rounded-full bg-brand-100 text-brand-700 border border-white flex items-center justify-center text-[8px] font-semibold z-10 relative shadow-sm"
                                       style={{ zIndex: 10 - i }}
                                       title={`${staff.first_name} ${staff.last_name}`}
                                     >
@@ -451,7 +418,7 @@ export default function ManagerDashboard() {
                                     </div>
                                   ))}
                                   {sop.read_by.length > 3 && (
-                                    <div className="w-5 h-5 rounded-full bg-stone-200 text-stone-600 border border-white flex items-center justify-center text-[8px] font-bold z-0 relative shadow-sm">
+                                    <div className="w-5 h-5 rounded-full bg-stone-200 text-stone-600 border border-white flex items-center justify-center text-[8px] font-semibold z-0 relative shadow-sm">
                                       +{sop.read_by.length - 3}
                                     </div>
                                   )}
@@ -462,7 +429,7 @@ export default function ManagerDashboard() {
                           <td className="px-6 py-4 text-right">
                             <div className="flex items-center justify-end gap-1">
                               <Link href={`/manager/sops/${sop.reference}`}>
-                                <Button variant="ghost" size="sm" className="h-8 px-2 rounded text-stone-400 hover:text-brand-700 hover:bg-brand-50 text-[10px] uppercase font-semibold">
+                                <Button variant="ghost" size="sm" className="h-8 px-2 rounded text-stone-400 hover:text-brand-700 hover:bg-brand-50 text-[11px] uppercase font-semibold">
                                   <Eye className="w-4 h-4 mr-1.5" /> View
                                 </Button>
                               </Link>
@@ -472,7 +439,7 @@ export default function ManagerDashboard() {
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className={`h-8 px-2 rounded font-semibold text-[10px] uppercase tracking-wider transition-colors ${
+                                  className={`h-8 px-2 rounded font-semibold text-[11px] uppercase tracking-wide transition-colors ${
                                     viewedSops.has(sop.reference)
                                       ? "border-brand-600 text-brand-700 hover:bg-brand-50"
                                       : "border-stone-200 text-stone-400"
@@ -489,7 +456,7 @@ export default function ManagerDashboard() {
                                 </Button>
                               ) : (
                                 <div className="flex items-center gap-1.5 justify-end">
-                                  <Badge className="h-8 px-2 bg-brand-50 text-brand-700 border-brand-200 pointer-events-none text-[10px] uppercase tracking-wider font-semibold rounded flex items-center justify-center">
+                                  <Badge className="h-8 px-2 bg-brand-50 text-brand-700 border-brand-200 pointer-events-none text-[11px] uppercase tracking-wide font-semibold rounded flex items-center justify-center">
                                     <CheckCircle2 className="w-3 h-3 mr-1" /> Read
                                   </Badge>
                                   {sop.progress?.badge_reference && (
