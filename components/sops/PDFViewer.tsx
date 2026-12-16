@@ -27,7 +27,7 @@ export default function PDFViewer({
   handlePageChange
 }: PDFViewerProps) {
   return (
-    <div className="flex-1 bg-gray-50 rounded-2xl shadow-inner border border-gray-200 overflow-hidden flex flex-col relative">
+    <div className="flex-1 bg-stone-50 rounded-lg shadow-inner border border-stone-200 overflow-hidden flex flex-col relative">
       <div className="flex-1 overflow-auto flex justify-center p-4">
         <Document
           file={
@@ -38,7 +38,7 @@ export default function PDFViewer({
           }
           onLoadSuccess={onDocumentLoadSuccess}
           loading={
-            <div className="flex items-center justify-center h-full text-gray-400">
+            <div className="flex items-center justify-center h-full text-stone-400">
               <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading Document...
             </div>
           }
@@ -51,7 +51,7 @@ export default function PDFViewer({
           {numPages > 0 && (
             <Page 
               pageNumber={pageNumber} 
-              className="shadow-xl rounded-lg overflow-hidden bg-white"
+              className="shadow-sm rounded-lg overflow-hidden bg-white"
               renderTextLayer={true}
               renderAnnotationLayer={true}
               width={windowWidth}
@@ -61,27 +61,27 @@ export default function PDFViewer({
       </div>
 
       {/* Pagination Controls */}
-      <div className="bg-white border-t border-gray-200 p-3 flex items-center justify-center z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
-        <div className="flex items-center gap-4 bg-zinc-50 border border-zinc-100 p-1.5 rounded shadow-sm">
+      <div className="bg-white border-t border-stone-200 p-3 flex items-center justify-center z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div className="flex items-center gap-4 bg-stone-50 border border-stone-100 p-1.5 rounded shadow-sm">
           <button
             onClick={() => handlePageChange(pageNumber - 1)}
             disabled={pageNumber <= 1}
-            className="flex items-center px-3 py-1.5 bg-white hover:bg-gray-100 text-gray-700 rounded-lg disabled:opacity-50 disabled:hover:bg-white transition-colors shadow-sm text-sm font-semibold border border-zinc-100"
+            className="flex items-center px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 rounded-lg disabled:opacity-50 disabled:hover:bg-white transition-colors shadow-sm text-sm font-semibold border border-stone-100"
           >
             <ChevronLeft className="w-4 h-4 mr-1" /> Prev
           </button>
           
           <div className="flex items-center gap-2 px-2">
-            <span className="text-xs font-bold text-gray-600 uppercase tracking-widest">
+            <span className="text-xs font-semibold text-stone-600 uppercase tracking-wide">
               Page {pageNumber} of {numPages || '-'}
             </span>
-            {isUpdatingProgress && <Loader2 className="w-3 h-3 animate-spin text-[#004d40]" />}
+            {isUpdatingProgress && <Loader2 className="w-3 h-3 animate-spin text-brand-700" />}
           </div>
 
           <button
             onClick={() => handlePageChange(pageNumber + 1)}
             disabled={pageNumber >= numPages || numPages === 0}
-            className="flex items-center px-3 py-1.5 bg-[#004d40] hover:bg-[#00332b] text-white rounded-lg disabled:opacity-50 disabled:hover:bg-[#004d40] transition-colors shadow-sm text-sm font-semibold"
+            className="flex items-center px-3 py-1.5 bg-brand-700 hover:bg-brand-800 text-white rounded-lg disabled:opacity-50 disabled:hover:bg-brand-700 transition-colors shadow-sm text-sm font-semibold"
           >
             Next <ChevronRight className="w-4 h-4 ml-1" />
           </button>

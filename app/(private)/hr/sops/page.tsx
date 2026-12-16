@@ -120,19 +120,19 @@ export default function HRSopsPage() {
   };
 
   return (
-    <div className="p-8 mx-auto space-y-8">
+    <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-[#004d40]">SOP & Category Management</h1>
-          <p className="text-zinc-500">Manage Standard Operating Procedures and Categories for Tamarind Group</p>
+          <h1 className="text-xl font-semibold text-stone-900">SOPs</h1>
+          <p className="mt-1 text-sm text-stone-600">Procedures and categories published across Tamarind Group</p>
         </div>
 
         <div className="flex items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="bg-[#004d40] hover:bg-[#00332b] text-white rounded px-6 shadow-md transition-all gap-2">
+              <Button className="gap-2">
                 <PlusCircle className="w-4 h-4" />
-                Management Actions
+                New
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -154,11 +154,11 @@ export default function HRSopsPage() {
         {/* SOPs Section - 3/4 Width */}
         <div className="lg:col-span-3 space-y-4">
           <div className="flex items-center gap-2 mb-2">
-            <Files className="w-5 h-5 text-[#004d40]" />
-            <h2 className="text-xl font-semibold text-[#004d40]">All SOPs</h2>
+            <Files className="w-5 h-5 text-brand-700" />
+            <h2 className="text-base font-semibold text-brand-700">All SOPs</h2>
           </div>
 
-          <div className="bg-white rounded border border-zinc-200 shadow-sm overflow-hidden">
+          <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden">
             <SOPSTable
               data={sopsData?.results}
               isLoading={isLoading}
@@ -185,7 +185,7 @@ export default function HRSopsPage() {
         <div className="lg:col-span-1 space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <PlusCircle className="w-5 h-5 text-amber-600" />
-            <h2 className="text-xl font-semibold text-[#004d40]">Categories</h2>
+            <h2 className="text-base font-semibold text-brand-700">Categories</h2>
           </div>
 
           <div className="space-y-3">
@@ -195,19 +195,19 @@ export default function HRSopsPage() {
               ))
             ) : categoriesData && categoriesData.length > 0 ? (
               categoriesData.map((category: Category) => (
-                <Card key={category.id} className="border-zinc-200 overflow-hidden hover:shadow-md transition-shadow">
+                <Card key={category.id} className="border-stone-200 overflow-hidden transition-shadow">
                   <div className="p-3">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <div className="flex items-center gap-2 min-w-0">
                         <Link
                           href={`/hr/sops/category/${category.reference}`}
-                          className="text-sm text-[#004d40] hover:underline truncate uppercase tracking-tight"
+                          className="text-sm text-brand-700 hover:underline truncate uppercase tracking-tight"
                         >
                           {category.name}
                         </Link>
                         <Badge
                           variant="outline"
-                          className={category.is_active ? "text-[9px] px-1.5 py-0 bg-emerald-50 text-emerald-700 border-emerald-200" : "text-[9px] px-1.5 py-0 bg-red-50 text-red-700 border-red-200"}
+                          className={category.is_active ? "text-[11px] px-1.5 py-0 bg-brand-50 text-brand-700 border-brand-200" : "text-[11px] px-1.5 py-0 bg-red-50 text-red-700 border-red-200"}
                         >
                           {category.is_active ? "Active" : "Inactive"}
                         </Badge>
@@ -217,7 +217,7 @@ export default function HRSopsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => setEditingCategory(category)}
-                          className="h-6 w-6 text-zinc-400 hover:text-emerald-600"
+                          className="h-6 w-6 text-stone-400 hover:text-brand-600"
                         >
                           <Pencil className="h-3 w-3" />
                         </Button>
@@ -225,22 +225,22 @@ export default function HRSopsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => setTogglingCategory(category)}
-                          className={`h-6 w-6 ${category.is_active ? 'text-zinc-400 hover:text-amber-600' : 'text-zinc-400 hover:text-emerald-600'}`}
+                          className={`h-6 w-6 ${category.is_active ? 'text-stone-400 hover:text-amber-600' : 'text-stone-400 hover:text-brand-600'}`}
                         >
                           {category.is_active ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
                         </Button>
                       </div>
                     </div>
                     {category.description && (
-                      <p className="text-[11px] text-zinc-500 truncate mb-1 leading-tight">{category.description}</p>
+                      <p className="text-[11px] text-stone-500 truncate mb-1 leading-tight">{category.description}</p>
                     )}
-                    <p className="text-[9px] text-zinc-400 font-medium">Ref: {category.reference}</p>
+                    <p className="text-[11px] text-stone-400 font-medium">Ref: {category.reference}</p>
                   </div>
                 </Card>
               ))
             ) : (
-              <div className="bg-zinc-50 border border-dashed border-zinc-200 rounded p-8 text-center">
-                <p className="text-xs text-zinc-500">No categories created yet.</p>
+              <div className="bg-stone-50 border border-dashed border-stone-200 rounded p-8 text-center">
+                <p className="text-xs text-stone-500">No categories created yet.</p>
               </div>
             )}
           </div>
@@ -253,7 +253,7 @@ export default function HRSopsPage() {
       <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
         <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40]">New SOP Document</DialogTitle>
+            <DialogTitle className="text-xl text-brand-700">New SOP Document</DialogTitle>
             <DialogDescription>
               Upload a new Standard Operating Procedure to the Elimu system.
             </DialogDescription>
@@ -271,7 +271,7 @@ export default function HRSopsPage() {
       <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
         <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40]">Edit SOP</DialogTitle>
+            <DialogTitle className="text-xl text-brand-700">Edit SOP</DialogTitle>
             <DialogDescription>
               Update the details or replace the document for this SOP.
             </DialogDescription>
@@ -292,7 +292,7 @@ export default function HRSopsPage() {
       <Dialog open={isCreateCategoryOpen} onOpenChange={setIsCreateCategoryOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40]">New Category</DialogTitle>
+            <DialogTitle className="text-xl text-brand-700">New Category</DialogTitle>
             <DialogDescription>
               Create a new category for grouping your Standard Operating Procedures.
             </DialogDescription>
@@ -310,7 +310,7 @@ export default function HRSopsPage() {
       <Dialog open={!!editingCategory} onOpenChange={(open) => !open && setEditingCategory(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40]">Edit Category</DialogTitle>
+            <DialogTitle className="text-xl text-brand-700">Edit Category</DialogTitle>
             <DialogDescription>
               Update the name or description of this category.
             </DialogDescription>
@@ -347,7 +347,7 @@ export default function HRSopsPage() {
             <AlertDialogAction
               onClick={handleToggleActive}
               disabled={isToggling}
-              className={togglingSop?.is_active ? "bg-amber-600 hover:bg-amber-700 text-white" : "bg-emerald-600 hover:bg-emerald-700 text-white"}
+              className={togglingSop?.is_active ? "bg-amber-600 hover:bg-amber-700 text-white" : "bg-brand-600 hover:bg-brand-700 text-white"}
             >
               {isToggling ? "Updating..." : "Confirm"}
             </AlertDialogAction>
@@ -375,7 +375,7 @@ export default function HRSopsPage() {
             <AlertDialogAction
               onClick={handleToggleCategory}
               disabled={isToggling}
-              className={togglingCategory?.is_active ? "bg-amber-600 hover:bg-amber-700 text-white" : "bg-emerald-600 hover:bg-emerald-700 text-white"}
+              className={togglingCategory?.is_active ? "bg-amber-600 hover:bg-amber-700 text-white" : "bg-brand-600 hover:bg-brand-700 text-white"}
             >
               {isToggling ? "Updating..." : "Confirm"}
             </AlertDialogAction>

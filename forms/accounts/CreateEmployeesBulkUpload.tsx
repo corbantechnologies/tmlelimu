@@ -129,7 +129,7 @@ export default function CreateEmployeeBulkUpload({ onSuccess, onCancel }: Create
             size="sm"
             onClick={handleDownloadTemplate}
             disabled={isDownloading || isPending}
-            className="text-[#004d40] border-[#004d40]/20 hover:bg-emerald-50 h-8 text-xs"
+            className="text-brand-700 border-brand-700/20 hover:bg-brand-50 h-8 text-xs"
           >
             {isDownloading ? (
               <Loader2 className="w-3 h-3 mr-2 animate-spin" />
@@ -142,7 +142,7 @@ export default function CreateEmployeeBulkUpload({ onSuccess, onCancel }: Create
 
         {!formik.values.file ? (
           <div
-            className={`relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded transition-colors ${dragActive ? "border-[#004d40] bg-emerald-50/50" : "border-zinc-300 bg-zinc-50 hover:bg-zinc-100"
+            className={`relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded transition-colors ${dragActive ? "border-brand-700 bg-brand-50/50" : "border-stone-300 bg-stone-50 hover:bg-stone-100"
               } ${isPending ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
@@ -150,12 +150,12 @@ export default function CreateEmployeeBulkUpload({ onSuccess, onCancel }: Create
             onDrop={handleDrop}
             onClick={() => !isPending && fileInputRef.current?.click()}
           >
-            <div className="flex flex-col items-center justify-center pt-5 pb-6 text-zinc-500">
-              <UploadCloud className={`w-10 h-10 mb-3 ${dragActive ? "text-[#004d40]" : "text-zinc-400"}`} />
+            <div className="flex flex-col items-center justify-center pt-5 pb-6 text-stone-500">
+              <UploadCloud className={`w-10 h-10 mb-3 ${dragActive ? "text-brand-700" : "text-stone-400"}`} />
               <p className="mb-2 text-sm">
-                <span className="font-semibold text-[#004d40]">Click to upload</span> or drag and drop
+                <span className="font-semibold text-brand-700">Click to upload</span> or drag and drop
               </p>
-              <p className="text-xs text-zinc-500">CSV files only</p>
+              <p className="text-xs text-stone-500">CSV files only</p>
             </div>
             <input
               ref={fileInputRef}
@@ -167,16 +167,16 @@ export default function CreateEmployeeBulkUpload({ onSuccess, onCancel }: Create
             />
           </div>
         ) : (
-          <div className="flex items-center justify-between p-4 border border-zinc-200 rounded bg-white shadow-sm">
+          <div className="flex items-center justify-between p-4 border border-stone-200 rounded bg-white shadow-sm">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-emerald-100 rounded">
-                <FileType2 className="w-6 h-6 text-[#004d40]" />
+              <div className="p-2 bg-brand-100 rounded">
+                <FileType2 className="w-6 h-6 text-brand-700" />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-medium text-zinc-900 truncate max-w-[200px] sm:max-w-[300px]">
+                <span className="text-sm font-medium text-stone-900 truncate max-w-[200px] sm:max-w-[300px]">
                   {formik.values.file.name}
                 </span>
-                <span className="text-xs text-zinc-500">
+                <span className="text-xs text-stone-500">
                   {(formik.values.file.size / 1024).toFixed(2)} KB
                 </span>
               </div>
@@ -195,7 +195,7 @@ export default function CreateEmployeeBulkUpload({ onSuccess, onCancel }: Create
         )}
       </div>
 
-      <div className="flex justify-end gap-3 pt-4 border-t border-zinc-100">
+      <div className="flex justify-end gap-3 pt-4 border-t border-stone-100">
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>
             Cancel
@@ -204,7 +204,7 @@ export default function CreateEmployeeBulkUpload({ onSuccess, onCancel }: Create
         <Button
           type="submit"
           disabled={isPending || !formik.values.file}
-          className="bg-[#004d40] hover:bg-[#004d40]/90 text-white"
+          className="bg-brand-700 hover:bg-brand-700/90 text-white"
         >
           {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Upload Employees

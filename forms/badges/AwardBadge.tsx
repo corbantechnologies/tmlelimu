@@ -76,14 +76,14 @@ export default function AwardBadge({ onSuccess }: { onSuccess: () => void }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
-        <Label className="text-zinc-700">Select Custom Badge</Label>
+        <Label className="text-stone-700">Select Custom Badge</Label>
         <Select value={badgeRef} onValueChange={setBadgeRef}>
-          <SelectTrigger className="w-full border-zinc-200">
+          <SelectTrigger className="w-full border-stone-200">
             <SelectValue placeholder="Choose a badge..." />
           </SelectTrigger>
           <SelectContent>
             {activeCustomBadges.length === 0 ? (
-              <div className="p-2 text-xs text-zinc-500">
+              <div className="p-2 text-xs text-stone-500">
                 No custom badges created yet.
               </div>
             ) : (
@@ -98,9 +98,9 @@ export default function AwardBadge({ onSuccess }: { onSuccess: () => void }) {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-zinc-700">Recipient Employee</Label>
+        <Label className="text-stone-700">Recipient Employee</Label>
         <Select value={userRef} onValueChange={setUserRef}>
-          <SelectTrigger className="w-full border-zinc-200">
+          <SelectTrigger className="w-full border-stone-200">
             <SelectValue placeholder="Choose an employee..." />
           </SelectTrigger>
           <SelectContent>
@@ -114,9 +114,9 @@ export default function AwardBadge({ onSuccess }: { onSuccess: () => void }) {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-zinc-700">Linked SOP (Optional)</Label>
+        <Label className="text-stone-700">Linked SOP (Optional)</Label>
         <Select value={sopRef} onValueChange={setSopRef}>
-          <SelectTrigger className="w-full border-zinc-200">
+          <SelectTrigger className="w-full border-stone-200">
             <SelectValue placeholder="General recognition (no specific SOP)" />
           </SelectTrigger>
           <SelectContent>
@@ -133,7 +133,7 @@ export default function AwardBadge({ onSuccess }: { onSuccess: () => void }) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="award-reason" className="text-zinc-700">
+        <Label htmlFor="award-reason" className="text-stone-700">
           Reason / Note
         </Label>
         <Textarea
@@ -142,14 +142,14 @@ export default function AwardBadge({ onSuccess }: { onSuccess: () => void }) {
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           rows={3}
-          className="resize-none border-zinc-200 focus-visible:ring-[#004d40]"
+          className="resize-none border-stone-200 focus-visible:ring-brand-700"
         />
       </div>
 
       <Button
         type="submit"
         disabled={submitting || activeCustomBadges.length === 0}
-        className="w-full bg-[#004d40] hover:bg-[#00332b] text-white"
+        className="w-full bg-brand-700 hover:bg-brand-800 text-white"
       >
         {submitting ? "Awarding..." : "Award Badge"}
       </Button>

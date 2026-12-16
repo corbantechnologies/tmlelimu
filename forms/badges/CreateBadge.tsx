@@ -22,7 +22,7 @@ const ICON_OPTIONS = [
 ];
 
 const COLOR_OPTIONS = [
-  { value: "emerald", label: "Emerald", swatch: "bg-emerald-600" },
+  { value: "emerald", label: "Emerald", swatch: "bg-brand-600" },
   { value: "amber", label: "Amber", swatch: "bg-amber-500" },
   { value: "blue", label: "Blue", swatch: "bg-blue-600" },
   { value: "purple", label: "Purple", swatch: "bg-purple-600" },
@@ -74,7 +74,7 @@ export default function CreateBadge({ onSuccess }: { onSuccess: () => void }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="badge-name" className="text-zinc-700">
+        <Label htmlFor="badge-name" className="text-stone-700">
           Badge Name
         </Label>
         <Input
@@ -82,13 +82,13 @@ export default function CreateBadge({ onSuccess }: { onSuccess: () => void }) {
           placeholder="e.g. SOP Revision Champion"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="border-zinc-200 focus-visible:ring-[#004d40]"
+          className="border-stone-200 focus-visible:ring-brand-700"
           required
         />
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="badge-desc" className="text-zinc-700">
+        <Label htmlFor="badge-desc" className="text-stone-700">
           Description
         </Label>
         <Textarea
@@ -97,12 +97,12 @@ export default function CreateBadge({ onSuccess }: { onSuccess: () => void }) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
-          className="resize-none border-zinc-200 focus-visible:ring-[#004d40]"
+          className="resize-none border-stone-200 focus-visible:ring-brand-700"
         />
       </div>
 
       <div className="space-y-2">
-        <Label className="text-zinc-700">Emblem Icon</Label>
+        <Label className="text-stone-700">Emblem Icon</Label>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
           {ICON_OPTIONS.map(({ value, label, Icon }) => (
             <button
@@ -111,8 +111,8 @@ export default function CreateBadge({ onSuccess }: { onSuccess: () => void }) {
               onClick={() => setIcon(value)}
               className={`flex flex-col items-center justify-center gap-1 p-2.5 rounded border text-[11px] font-medium transition-all ${
                 icon === value
-                  ? "border-[#004d40] bg-emerald-50 text-[#004d40]"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
+                  ? "border-brand-700 bg-brand-50 text-brand-700"
+                  : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -123,7 +123,7 @@ export default function CreateBadge({ onSuccess }: { onSuccess: () => void }) {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-zinc-700">Accent Color</Label>
+        <Label className="text-stone-700">Accent Color</Label>
         <div className="flex flex-wrap gap-2">
           {COLOR_OPTIONS.map((opt) => (
             <button
@@ -132,8 +132,8 @@ export default function CreateBadge({ onSuccess }: { onSuccess: () => void }) {
               onClick={() => setColor(opt.value)}
               className={`inline-flex items-center gap-2 px-3 py-1.5 rounded border text-xs font-medium transition-all ${
                 color === opt.value
-                  ? "border-[#004d40] bg-zinc-50 text-zinc-900 shadow-sm"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
+                  ? "border-brand-700 bg-stone-50 text-stone-900 shadow-sm"
+                  : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
               }`}
             >
               <span className={`w-3 h-3 rounded-full ${opt.swatch}`} />
@@ -146,7 +146,7 @@ export default function CreateBadge({ onSuccess }: { onSuccess: () => void }) {
       <Button
         type="submit"
         disabled={submitting}
-        className="w-full bg-[#004d40] hover:bg-[#00332b] text-white"
+        className="w-full bg-brand-700 hover:bg-brand-800 text-white"
       >
         {submitting ? "Creating..." : "Create Custom Badge"}
       </Button>

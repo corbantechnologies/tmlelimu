@@ -80,21 +80,21 @@ export default function DepartmentsPage() {
   ) || [];
 
   return (
-    <div className="p-8 mx-auto space-y-8">
+    <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-emerald-100 rounded">
-            <Building2 className="w-8 h-8 text-[#004d40]" />
+          <div className="p-2 bg-brand-100 rounded">
+            <Building2 className="w-8 h-8 text-brand-700" />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-[#004d40]">Departments</h1>
-            <p className="text-zinc-500">Manage organizational departments and assignments</p>
+            <h1 className="text-xl font-semibold text-stone-900">Departments</h1>
+            <p className="mt-1 text-sm text-stone-600">Departments, their heads and staff, and the SOPs assigned to them</p>
           </div>
         </div>
 
         <div className="flex items-center gap-4 w-full md:w-auto">
           <div className="relative w-full md:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
             <Input
               placeholder="Search departments..."
               value={searchTerm}
@@ -105,7 +105,7 @@ export default function DepartmentsPage() {
 
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-[#004d40] hover:bg-[#004d40]/90 text-white rounded px-5 whitespace-nowrap">
+              <Button className="bg-brand-700 hover:bg-brand-700/90 text-white rounded px-5 whitespace-nowrap">
                 <PlusCircle className="mr-2 h-4 w-4" />
                 Add Department
               </Button>
@@ -126,7 +126,7 @@ export default function DepartmentsPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded border border-zinc-200 shadow-sm overflow-hidden flex flex-col min-h-[500px]">
+      <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden flex flex-col min-h-[500px]">
         {isLoading ? (
           <div className="p-6 space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -136,7 +136,7 @@ export default function DepartmentsPage() {
         ) : (
           <div className="overflow-x-auto flex-1">
             <Table>
-              <TableHeader className="bg-zinc-50/50">
+              <TableHeader className="bg-stone-50/50">
                 <TableRow>
                   <TableHead className="pl-6 w-[25%]">Name</TableHead>
                   <TableHead className="w-[20%]">Email</TableHead>
@@ -149,32 +149,32 @@ export default function DepartmentsPage() {
               <TableBody>
                 {filteredDepartments.length > 0 ? (
                   filteredDepartments.map((dept) => (
-                    <TableRow key={dept.id} className="group hover:bg-zinc-50/50 cursor-pointer">
-                      <TableCell className="pl-6 font-medium text-zinc-900 border-r md:border-none border-zinc-100">
+                    <TableRow key={dept.id} className="group hover:bg-stone-50/50 cursor-pointer">
+                      <TableCell className="pl-6 font-medium text-stone-900 border-r md:border-none border-stone-100">
                         <Link href={`/hr/departments/${dept.reference}`} className="hover:underline flex items-center">
                           {dept.name}
                         </Link>
                       </TableCell>
-                      <TableCell className="text-zinc-600">
-                        {dept.email || <span className="text-zinc-400 italic">Not set</span>}
+                      <TableCell className="text-stone-600">
+                        {dept.email || <span className="text-stone-400 italic">Not set</span>}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline" className={dept.is_active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'}>
+                        <Badge variant="outline" className={dept.is_active ? 'bg-brand-50 text-brand-700 border-brand-200' : 'bg-red-50 text-red-700 border-red-200'}>
                           {dept.is_active ? 'Active' : 'Inactive'}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-zinc-600">
-                        {dept.head || <span className="text-zinc-400 italic">Unassigned</span>}
+                      <TableCell className="text-stone-600">
+                        {dept.head || <span className="text-stone-400 italic">Unassigned</span>}
                       </TableCell>
-                      <TableCell className="text-zinc-600">
-                        <Badge variant="secondary" className="bg-zinc-100">
+                      <TableCell className="text-stone-600">
+                        <Badge variant="secondary" className="bg-stone-100">
                           {dept.staff?.length || 0} Members
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right pr-6">
                         <div className="flex items-center justify-end gap-2">
                           <Link href={`/hr/departments/${dept.reference}`}>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-stone-400 opacity-0 group-hover:opacity-100 transition-opacity">
                               <ChevronRight className="h-4 w-4" />
                             </Button>
                           </Link>
@@ -211,9 +211,9 @@ export default function DepartmentsPage() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={6} className="h-48 text-center text-zinc-500">
+                    <TableCell colSpan={6} className="h-48 text-center text-stone-500">
                       <div className="flex flex-col items-center justify-center gap-2">
-                        <Building2 className="h-8 w-8 text-zinc-300" />
+                        <Building2 className="h-8 w-8 text-stone-300" />
                         <p>{searchTerm ? "No departments found matching your search." : "No departments have been added yet."}</p>
                       </div>
                     </TableCell>

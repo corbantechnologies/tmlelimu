@@ -80,14 +80,14 @@ export const ChatWidget = () => {
     return (
         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
             {isOpen && (
-                <div className={`bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden mb-4 transition-all duration-300 ease-in-out ${isExpanded ? "w-[90vw] h-[85vh] sm:w-[600px] sm:h-[700px]" : "w-[380px] h-[550px]"}`}>
+                <div className={`bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg shadow-sm flex flex-col overflow-hidden mb-4 transition-all duration-300 ease-in-out ${isExpanded ? "w-[90vw] h-[85vh] sm:w-[600px] sm:h-[700px]" : "w-[380px] h-[550px]"}`}>
                     {/* Header */}
-                    <div className="bg-[#004d40] p-4 flex justify-between items-center text-white shadow-md">
+                    <div className="bg-brand-700 p-4 flex justify-between items-center text-white shadow-md">
                         <div className="flex items-center gap-2">
                             <Bot size={24} className="text-white" />
                             <div>
-                                <h3 className="font-bold text-sm tracking-wide">Elimu AI</h3>
-                                <p className="text-xs text-emerald-100 opacity-90">SOP Knowledge Base</p>
+                                <h3 className="font-semibold text-sm tracking-wide">Elimu AI</h3>
+                                <p className="text-xs text-brand-100 opacity-90">SOP Knowledge Base</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-1">
@@ -101,13 +101,13 @@ export const ChatWidget = () => {
                     </div>
 
                     {/* Messages Area */}
-                    <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50 dark:bg-gray-900/50">
+                    <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-stone-50 dark:bg-stone-900/50">
                         {messages.map((msg, idx) => (
                             <div key={idx} className={`flex gap-3 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === "user" ? "bg-emerald-50 text-[#004d40]" : "bg-[#00332b] text-white shadow-sm"}`}>
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === "user" ? "bg-brand-50 text-brand-700" : "bg-brand-800 text-white shadow-sm"}`}>
                                     {msg.role === "user" ? <UserIcon size={16} /> : <Bot size={16} />}
                                 </div>
-                                <div className={`max-w-[75%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${msg.role === "user" ? "bg-[#004d40] text-white rounded-tr-sm shadow-sm" : "bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-tl-sm shadow-sm overflow-hidden"}`}>
+                                <div className={`max-w-[75%] px-4 py-2.5 rounded-lg text-sm leading-relaxed ${msg.role === "user" ? "bg-brand-700 text-white rounded-tr-sm shadow-sm" : "bg-white dark:bg-stone-800 border border-stone-100 dark:border-stone-700 text-stone-800 dark:text-stone-200 rounded-tl-sm shadow-sm overflow-hidden"}`}>
                                     {msg.role === "model" ? (
                                         <div className="prose prose-sm dark:prose-invert max-w-none prose-p:leading-snug prose-li:my-0.5">
                                             <ReactMarkdown>{msg.parts[0].text}</ReactMarkdown>
@@ -124,7 +124,7 @@ export const ChatWidget = () => {
                                     <button
                                         key={idx}
                                         onClick={() => handleSend(undefined, prompt)}
-                                        className="text-xs text-left bg-emerald-50 text-[#004d40] border border-emerald-100 hover:bg-emerald-100 px-3 py-1.5 rounded-full transition-colors"
+                                        className="text-xs text-left bg-brand-50 text-brand-700 border border-brand-100 hover:bg-brand-100 px-3 py-1.5 rounded-full transition-colors"
                                     >
                                         {prompt}
                                     </button>
@@ -133,13 +133,13 @@ export const ChatWidget = () => {
                         )}
                         {isLoading && (
                             <div className="flex gap-3">
-                                <div className="w-8 h-8 rounded-full bg-[#00332b] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                                <div className="w-8 h-8 rounded-full bg-brand-800 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
                                     <Bot size={16} />
                                 </div>
-                                <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 px-4 py-3 rounded-2xl rounded-tl-sm shadow-sm flex items-center gap-1.5">
-                                    <span className="w-1.5 h-1.5 bg-[#004d40] rounded-full animate-bounce"></span>
-                                    <span className="w-1.5 h-1.5 bg-[#004d40] rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></span>
-                                    <span className="w-1.5 h-1.5 bg-[#004d40] rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></span>
+                                <div className="bg-white dark:bg-stone-800 border border-stone-100 dark:border-stone-700 px-4 py-3 rounded-lg rounded-tl-sm shadow-sm flex items-center gap-1.5">
+                                    <span className="w-1.5 h-1.5 bg-brand-700 rounded-full animate-bounce"></span>
+                                    <span className="w-1.5 h-1.5 bg-brand-700 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></span>
+                                    <span className="w-1.5 h-1.5 bg-brand-700 rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></span>
                                 </div>
                             </div>
                         )}
@@ -147,20 +147,20 @@ export const ChatWidget = () => {
                     </div>
 
                     {/* Input Area */}
-                    <div className="p-4 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+                    <div className="p-4 bg-white dark:bg-stone-900 border-t border-stone-100 dark:border-stone-800">
                         <form onSubmit={handleSend} className="relative flex items-center">
                             <input
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Ask about an SOP..."
-                                className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full pl-4 pr-12 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#004d40]/50 focus:border-[#004d40] transition-all shadow-sm"
+                                className="w-full bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-full pl-4 pr-12 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700/50 focus:border-brand-700 transition-all shadow-sm"
                                 disabled={isLoading}
                             />
                             <button 
                                 type="submit" 
                                 disabled={!input.trim() || isLoading}
-                                className="absolute right-1.5 bg-[#004d40] hover:bg-[#00332b] disabled:bg-gray-300 disabled:hover:bg-gray-300 text-white p-2 rounded-full transition-all flex items-center justify-center shadow-sm"
+                                className="absolute right-1.5 bg-brand-700 hover:bg-brand-800 disabled:bg-stone-300 disabled:hover:bg-stone-300 text-white p-2 rounded-full transition-all flex items-center justify-center shadow-sm"
                             >
                                 {isLoading ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} className="ml-0.5" />}
                             </button>
@@ -173,7 +173,7 @@ export const ChatWidget = () => {
             {!isOpen && (
                 <button
                     onClick={() => setIsOpen(true)}
-                    className="w-14 h-14 bg-[#004d40] hover:bg-[#00332b] rounded-full shadow-xl flex items-center justify-center text-white hover:scale-105 hover:shadow-2xl transition-all duration-300"
+                    className="w-14 h-14 bg-brand-700 hover:bg-brand-800 rounded-full shadow-sm flex items-center justify-center text-white hover:scale-105 hover:shadow-sm transition-all duration-300"
                 >
                     <MessageSquare size={24} />
                 </button>

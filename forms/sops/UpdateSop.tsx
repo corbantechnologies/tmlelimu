@@ -35,7 +35,7 @@ import {
 function AssetIcon({ type }: { type: AssetType }) {
   if (type === "video") return <Video className="w-4 h-4 text-blue-600" />;
   if (type === "audio") return <Headphones className="w-4 h-4 text-amber-600" />;
-  return <FileText className="w-4 h-4 text-[#004d40]" />;
+  return <FileText className="w-4 h-4 text-brand-700" />;
 }
 
 export default function UpdateSop({
@@ -178,7 +178,7 @@ export default function UpdateSop({
       }) => (
         <Form className="space-y-5">
           <div className="space-y-2">
-            <Label htmlFor="title" className="text-zinc-700">
+            <Label htmlFor="title" className="text-stone-700">
               Title
             </Label>
             <Input
@@ -192,7 +192,7 @@ export default function UpdateSop({
               className={
                 errors.title && touched.title
                   ? "border-red-500 focus-visible:ring-red-500"
-                  : "border-zinc-200 focus-visible:ring-[#004d40]"
+                  : "border-stone-200 focus-visible:ring-brand-700"
               }
             />
             {errors.title && touched.title && (
@@ -201,7 +201,7 @@ export default function UpdateSop({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description" className="text-zinc-700">
+            <Label htmlFor="description" className="text-stone-700">
               Description
             </Label>
             <Textarea
@@ -215,7 +215,7 @@ export default function UpdateSop({
               className={`resize-none min-h-[75px] ${
                 errors.description && touched.description
                   ? "border-red-500 focus-visible:ring-red-500"
-                  : "border-zinc-200 focus-visible:ring-[#004d40]"
+                  : "border-stone-200 focus-visible:ring-brand-700"
               }`}
             />
             {errors.description && touched.description && (
@@ -225,22 +225,22 @@ export default function UpdateSop({
 
           {existingAssets.length > 0 && (
             <div className="space-y-2">
-              <Label className="text-zinc-700 text-xs uppercase tracking-wider font-semibold">
+              <Label className="text-stone-700 text-xs uppercase tracking-wide font-semibold">
                 Attached Formats ({existingAssets.length})
               </Label>
               <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                 {existingAssets.map((asset) => (
                   <div
                     key={asset.reference}
-                    className="flex items-center justify-between gap-2 rounded border border-zinc-200 bg-zinc-50 px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded border border-stone-200 bg-stone-50 px-3 py-2"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <AssetIcon type={asset.asset_type} />
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-zinc-800 truncate">
+                        <p className="text-xs font-semibold text-stone-800 truncate">
                           {asset.title || asset.code}
                         </p>
-                        <p className="text-[10px] text-zinc-500 uppercase tracking-wider">
+                        <p className="text-[11px] text-stone-500 uppercase tracking-wide">
                           {asset.asset_type}
                           {asset.asset_type === "pdf" && asset.total_pages > 0
                             ? ` • ${asset.total_pages} pages`
@@ -255,7 +255,7 @@ export default function UpdateSop({
                     <div className="flex items-center gap-2 shrink-0">
                       <Badge
                         variant="outline"
-                        className="text-[10px] uppercase bg-white"
+                        className="text-[11px] uppercase bg-white"
                       >
                         {asset.asset_type}
                       </Badge>
@@ -263,7 +263,7 @@ export default function UpdateSop({
                         type="button"
                         onClick={() => handleDeleteAsset(asset.reference)}
                         disabled={removingAssetRef === asset.reference}
-                        className="p-1 text-zinc-400 hover:text-red-600 transition-colors disabled:opacity-50"
+                        className="p-1 text-stone-400 hover:text-red-600 transition-colors disabled:opacity-50"
                         title="Remove asset"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -276,7 +276,7 @@ export default function UpdateSop({
           )}
 
           <div className="space-y-3">
-            <Label className="text-zinc-700">
+            <Label className="text-stone-700">
               Add Additional Formats (Optional)
             </Label>
             <div className="grid grid-cols-1 gap-3">
@@ -310,15 +310,15 @@ export default function UpdateSop({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-row items-center justify-between rounded border border-zinc-200 bg-zinc-50 p-3 shadow-sm">
+            <div className="flex flex-row items-center justify-between rounded border border-stone-200 bg-stone-50 p-3 shadow-sm">
               <div className="space-y-0.5">
                 <Label
                   htmlFor="is_active"
-                  className="text-sm text-zinc-700 font-semibold"
+                  className="text-sm text-stone-700 font-semibold"
                 >
                   Active Status
                 </Label>
-                <p className="text-[11px] text-zinc-500 leading-tight pr-2">
+                <p className="text-[11px] text-stone-500 leading-tight pr-2">
                   Visible to employees immediately.
                 </p>
               </div>
@@ -326,19 +326,19 @@ export default function UpdateSop({
                 id="is_active"
                 checked={values.is_active}
                 onCheckedChange={(checked) => setFieldValue("is_active", checked)}
-                className="data-[state=checked]:bg-[#004d40]"
+                className="data-[state=checked]:bg-brand-700"
               />
             </div>
 
-            <div className="flex flex-row items-center justify-between rounded border border-zinc-200 bg-zinc-50 p-3 shadow-sm">
+            <div className="flex flex-row items-center justify-between rounded border border-stone-200 bg-stone-50 p-3 shadow-sm">
               <div className="space-y-0.5">
                 <Label
                   htmlFor="is_all_departments"
-                  className="text-sm text-zinc-700 font-semibold"
+                  className="text-sm text-stone-700 font-semibold"
                 >
                   All Departments
                 </Label>
-                <p className="text-[11px] text-zinc-500 leading-tight pr-2">
+                <p className="text-[11px] text-stone-500 leading-tight pr-2">
                   Link to all departments automatically.
                 </p>
               </div>
@@ -348,30 +348,30 @@ export default function UpdateSop({
                 onCheckedChange={(checked) =>
                   setFieldValue("is_all_departments", checked)
                 }
-                className="data-[state=checked]:bg-[#004d40]"
+                className="data-[state=checked]:bg-brand-700"
               />
             </div>
           </div>
 
           {!values.is_all_departments && (
             <div className="space-y-3">
-              <Label className="text-zinc-700 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-[#004d40]" />
+              <Label className="text-stone-700 flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-brand-700" />
                 Target Departments
               </Label>
               <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-zinc-400" />
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-stone-400" />
                 <Input
                   type="text"
                   placeholder="Search departments..."
-                  className="pl-9 h-9 text-sm focus-visible:ring-[#004d40] border-zinc-200"
+                  className="pl-9 h-9 text-sm focus-visible:ring-brand-700 border-stone-200"
                   value={deptSearch}
                   onChange={(e) => setDeptSearch(e.target.value)}
                 />
               </div>
-              <div className="max-h-40 overflow-y-auto border border-zinc-200 rounded p-2 bg-zinc-50/50 space-y-1">
+              <div className="max-h-40 overflow-y-auto border border-stone-200 rounded p-2 bg-stone-50/50 space-y-1">
                 {isLoadingDepartments ? (
-                  <p className="text-sm text-zinc-500 p-2 text-center">
+                  <p className="text-sm text-stone-500 p-2 text-center">
                     Loading departments...
                   </p>
                 ) : departments && departments.length > 0 ? (
@@ -382,7 +382,7 @@ export default function UpdateSop({
                     .map((dept) => (
                       <label
                         key={dept.reference}
-                        className="flex items-center space-x-3 p-2 hover:bg-white rounded cursor-pointer transition-colors border border-transparent hover:border-zinc-200 shadow-sm hover:shadow"
+                        className="flex items-center space-x-3 p-2 hover:bg-white rounded cursor-pointer transition-colors border border-transparent hover:border-stone-200 shadow-sm hover:shadow"
                       >
                         <Checkbox
                           checked={values.department_names.includes(dept.name)}
@@ -400,15 +400,15 @@ export default function UpdateSop({
                               );
                             }
                           }}
-                          className="data-[state=checked]:bg-[#004d40] data-[state=checked]:border-[#004d40]"
+                          className="data-[state=checked]:bg-brand-700 data-[state=checked]:border-brand-700"
                         />
-                        <span className="text-sm font-medium text-zinc-700">
+                        <span className="text-sm font-medium text-stone-700">
                           {dept.name}
                         </span>
                       </label>
                     ))
                 ) : (
-                  <p className="text-sm text-zinc-500 p-2 text-center">
+                  <p className="text-sm text-stone-500 p-2 text-center">
                     No departments available.
                   </p>
                 )}
@@ -417,14 +417,14 @@ export default function UpdateSop({
           )}
 
           {uploadStatus && (
-            <div className="space-y-1.5 rounded border border-emerald-100 bg-emerald-50/60 p-3">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#004d40]">
+            <div className="space-y-1.5 rounded border border-brand-100 bg-brand-50/60 p-3">
+              <div className="flex items-center justify-between text-xs font-semibold text-brand-700">
                 <span>{uploadStatus}</span>
                 <span>{uploadProgress}%</span>
               </div>
-              <div className="w-full bg-emerald-100 rounded-full h-1.5 overflow-hidden">
+              <div className="w-full bg-brand-100 rounded-full h-1.5 overflow-hidden">
                 <div
-                  className="bg-[#004d40] h-1.5 rounded-full transition-all duration-200"
+                  className="bg-brand-700 h-1.5 rounded-full transition-all duration-200"
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
@@ -435,7 +435,7 @@ export default function UpdateSop({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#004d40] hover:bg-[#00332b] text-white py-2.5 shadow-md transition-all"
+              className="w-full bg-brand-700 hover:bg-brand-800 text-white py-2.5 shadow-md transition-all"
             >
               {isSubmitting ? uploadStatus || "Updating..." : "Update SOP"}
             </Button>

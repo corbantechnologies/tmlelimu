@@ -100,26 +100,26 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
   const totalPages = Math.ceil(totalCount / pageSize);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3 px-6 py-4 border-b border-zinc-100 bg-zinc-50/30">
-        <Search className="w-4 h-4 text-zinc-400 shrink-0" />
+    <div>
+      <div className="flex flex-wrap items-center gap-3 border-b border-stone-200 px-4 py-3">
+        <Search className="w-4 h-4 text-stone-400 shrink-0" />
         <Input
           placeholder="Search SOPs by title..."
           value={localSearch}
           onChange={(e) => setLocalSearch(e.target.value)}
-          className="border-none shadow-none focus-visible:ring-0 text-sm p-0 h-auto bg-transparent placeholder:text-zinc-400 flex-1"
+          className="border-none shadow-none focus-visible:ring-0 text-sm p-0 h-auto bg-transparent placeholder:text-stone-400 flex-1"
         />
         {onReadFilterChange && (
-          <div className="flex items-center gap-1 ml-auto shrink-0 bg-zinc-200/50 p-1 rounded border border-zinc-200/50">
+          <div className="flex items-center gap-1 ml-auto shrink-0 bg-stone-100 p-0.5 rounded-md border border-stone-200">
             <button
               onClick={() => {
                 onReadFilterChange("all");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                 readFilter === "all"
-                  ? "bg-white text-zinc-900 shadow-sm"
-                  : "text-zinc-500 hover:text-zinc-700"
+                  ? "bg-white text-stone-900 shadow-sm"
+                  : "text-stone-500 hover:text-stone-700"
               }`}
             >
               All
@@ -129,10 +129,10 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 onReadFilterChange("unread");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                 readFilter === "unread"
                   ? "bg-white text-amber-700 shadow-sm"
-                  : "text-zinc-500 hover:text-zinc-700"
+                  : "text-stone-500 hover:text-stone-700"
               }`}
             >
               Unread
@@ -142,10 +142,10 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 onReadFilterChange("read");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                 readFilter === "read"
-                  ? "bg-white text-emerald-700 shadow-sm"
-                  : "text-zinc-500 hover:text-zinc-700"
+                  ? "bg-white text-brand-700 shadow-sm"
+                  : "text-stone-500 hover:text-stone-700"
               }`}
             >
               Read
@@ -163,20 +163,20 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
           </div>
         ) : (
           <Table>
-            <TableHeader className="bg-zinc-50/50">
-              <TableRow className="hover:bg-transparent border-zinc-100">
-                <TableHead className="w-[50%] px-6 py-4 font-semibold text-zinc-900">
+            <TableHeader className="bg-stone-50/50">
+              <TableRow className="hover:bg-transparent border-stone-100">
+                <TableHead className="w-[50%] px-6 py-4 font-semibold text-stone-900">
                   Title
                 </TableHead>
-                <TableHead className="px-6 py-4 font-semibold text-zinc-900 text-center">
+                <TableHead className="px-6 py-4 font-semibold text-stone-900 text-center">
                   Status
                 </TableHead>
                 {onEdit || onToggle || onRemove || onMarkAsRead ? (
-                  <TableHead className="text-right px-6 py-4 font-semibold text-zinc-900">
+                  <TableHead className="text-right px-6 py-4 font-semibold text-stone-900">
                     Actions
                   </TableHead>
                 ) : (
-                  <TableHead className="text-right px-6 py-4 font-semibold text-zinc-900">
+                  <TableHead className="text-right px-6 py-4 font-semibold text-stone-900">
                     Progress
                   </TableHead>
                 )}
@@ -198,10 +198,10 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                   return (
                     <TableRow
                       key={sop.reference}
-                      className="group border-zinc-100 hover:bg-zinc-50/50 transition-colors"
+                      className="group border-stone-100 hover:bg-stone-50/50 transition-colors"
                     >
                       <TableCell className="px-6 py-5 align-top">
-                        <div className="font-semibold text-[#004d40] leading-tight mb-1.5">
+                        <div className="font-semibold text-brand-700 leading-tight mb-1.5">
                           {detailBasePath ? (
                             <Link
                               href={`${detailBasePath}/${sop.reference}`}
@@ -215,20 +215,20 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider bg-zinc-50 px-1.5 py-0.5 rounded border border-zinc-100 inline-block">
+                          <span className="text-[11px] text-stone-400 font-semibold uppercase tracking-wide bg-stone-50 px-1.5 py-0.5 rounded border border-stone-100 inline-block">
                             {sop.code}
                           </span>
                           {formats.map((fmt) => (
                             <span
                               key={fmt}
-                              className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border bg-white text-zinc-600 border-zinc-200"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded border bg-white text-stone-600 border-stone-200"
                             >
                               {fmt === "video" ? (
                                 <Video className="w-3 h-3 text-blue-600" />
                               ) : fmt === "audio" ? (
                                 <Headphones className="w-3 h-3 text-amber-600" />
                               ) : (
-                                <FileText className="w-3 h-3 text-[#004d40]" />
+                                <FileText className="w-3 h-3 text-brand-700" />
                               )}
                               {fmt}
                             </span>
@@ -241,7 +241,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                             variant="outline"
                             className={
                               sop.is_active
-                                ? "bg-emerald-50 text-emerald-700 border-emerald-200 px-2.5 py-0.5 rounded text-[11px] font-semibold"
+                                ? "bg-brand-50 text-brand-700 border-brand-200 px-2.5 py-0.5 rounded text-[11px] font-semibold"
                                 : "bg-red-50 text-red-700 border-red-200 px-2.5 py-0.5 rounded text-[11px] font-semibold"
                             }
                           >
@@ -249,19 +249,19 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                           </Badge>
                           {showReaders && sop.read_by && (
                             <div
-                              className="flex items-center -space-x-2 mt-1 cursor-pointer hover:scale-105 transition-transform bg-zinc-50 border border-zinc-100 rounded-full px-1.5 py-0.5"
+                              className="flex items-center -space-x-2 mt-1 cursor-pointer hover:scale-105 transition-transform bg-stone-50 border border-stone-100 rounded-full px-1.5 py-0.5"
                               onClick={() => setViewingReaders(sop)}
                               title="View Readers"
                             >
                               {sop.read_by.length === 0 && (
-                                <div className="text-[9px] text-zinc-400 font-semibold uppercase tracking-widest px-1">
+                                <div className="text-[11px] text-stone-400 font-semibold uppercase tracking-wide px-1">
                                   0 Reads
                                 </div>
                               )}
                               {sop.read_by.slice(0, 3).map((staff, i) => (
                                 <div
                                   key={staff.reference}
-                                  className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 border border-white flex items-center justify-center text-[8px] font-bold z-10 relative shadow-sm"
+                                  className="w-5 h-5 rounded-full bg-brand-100 text-brand-700 border border-white flex items-center justify-center text-[8px] font-semibold z-10 relative shadow-sm"
                                   style={{ zIndex: 10 - i }}
                                   title={`${staff.first_name} ${staff.last_name}`}
                                 >
@@ -269,7 +269,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                                 </div>
                               ))}
                               {sop.read_by.length > 3 && (
-                                <div className="w-5 h-5 rounded-full bg-zinc-200 text-zinc-600 border border-white flex items-center justify-center text-[8px] font-bold z-0 relative shadow-sm">
+                                <div className="w-5 h-5 rounded-full bg-stone-200 text-stone-600 border border-white flex items-center justify-center text-[8px] font-semibold z-0 relative shadow-sm">
                                   +{sop.read_by.length - 3}
                                 </div>
                               )}
@@ -283,13 +283,13 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                             (sop.progress?.status === "Completed" ? (
                               <div className="flex items-center gap-2">
                                 <div className="w-28 flex flex-col gap-1 justify-center select-none text-left">
-                                  <div className="flex justify-between items-center text-[10px] text-emerald-700 font-semibold leading-none mb-0.5">
+                                  <div className="flex justify-between items-center text-[11px] text-brand-700 font-semibold leading-none mb-0.5">
                                     <span>Completed</span>
                                     <span>100%</span>
                                   </div>
-                                  <div className="w-full bg-emerald-100 rounded-full h-1.5 overflow-hidden">
+                                  <div className="w-full bg-brand-100 rounded-full h-1.5 overflow-hidden">
                                     <div
-                                      className="bg-emerald-600 h-1.5 rounded-full"
+                                      className="bg-brand-600 h-1.5 rounded-full"
                                       style={{ width: "100%" }}
                                     />
                                   </div>
@@ -309,13 +309,13 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               </div>
                             ) : sop.progress?.status === "Reading" ? (
                               <div className="w-28 flex flex-col gap-1 justify-center select-none text-left">
-                                <div className="flex justify-between items-center text-[10px] text-[#004d40] font-semibold leading-none mb-0.5">
+                                <div className="flex justify-between items-center text-[11px] text-brand-700 font-semibold leading-none mb-0.5">
                                   <span>In Progress</span>
                                   <span>{pct}%</span>
                                 </div>
-                                <div className="w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
+                                <div className="w-full bg-stone-100 rounded-full h-1.5 overflow-hidden">
                                   <div
-                                    className="bg-emerald-600 h-1.5 rounded-full transition-all duration-300"
+                                    className="bg-brand-600 h-1.5 rounded-full transition-all duration-300"
                                     style={{
                                       width: `${Math.min(100, Math.max(0, pct))}%`,
                                     }}
@@ -324,11 +324,11 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               </div>
                             ) : (
                               <div className="w-28 flex flex-col gap-1 justify-center select-none text-left">
-                                <div className="flex justify-between items-center text-[10px] text-amber-700 font-semibold leading-none mb-0.5">
+                                <div className="flex justify-between items-center text-[11px] text-amber-700 font-semibold leading-none mb-0.5">
                                   <span>Pending</span>
                                   <span>0%</span>
                                 </div>
-                                <div className="w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
+                                <div className="w-full bg-stone-100 rounded-full h-1.5 overflow-hidden">
                                   <div
                                     className="bg-amber-500 h-1.5 rounded-full"
                                     style={{ width: "0%" }}
@@ -342,20 +342,20 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               <DropdownMenuTrigger asChild>
                                 <Button
                                   variant="ghost"
-                                  className="h-9 w-9 p-0 rounded hover:bg-zinc-100 transition-colors"
+                                  className="h-9 w-9 p-0 rounded hover:bg-stone-100 transition-colors"
                                 >
                                   <span className="sr-only">Open menu</span>
-                                  <MoreHorizontal className="h-5 w-5 text-zinc-500" />
+                                  <MoreHorizontal className="h-5 w-5 text-stone-500" />
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent
                                 align="end"
-                                className="w-48 p-1 rounded shadow-xl border-zinc-200"
+                                className="w-48 p-1 rounded shadow-sm border-stone-200"
                               >
                                 {onEdit && (
                                   <DropdownMenuItem
                                     onClick={() => onEdit(sop)}
-                                    className="cursor-pointer font-medium text-zinc-700"
+                                    className="cursor-pointer font-medium text-stone-700"
                                   >
                                     <Pencil className="mr-2 h-4 w-4" />
                                     Edit details
@@ -364,7 +364,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                                 {showReaders && (
                                   <DropdownMenuItem
                                     onClick={() => setViewingReaders(sop)}
-                                    className="cursor-pointer font-medium text-[#004d40]"
+                                    className="cursor-pointer font-medium text-brand-700"
                                   >
                                     <Users className="mr-2 h-4 w-4" />
                                     View Readers
@@ -376,7 +376,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                                     target="_blank"
                                     rel="noreferrer"
                                   >
-                                    <DropdownMenuItem className="cursor-pointer font-medium text-[#004d40]">
+                                    <DropdownMenuItem className="cursor-pointer font-medium text-brand-700">
                                       <Settings2 className="mr-2 h-4 w-4" />
                                       Open Primary File
                                     </DropdownMenuItem>
@@ -388,7 +388,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                                     className={
                                       sop.is_active
                                         ? "text-amber-600 focus:bg-amber-50 focus:text-amber-600 cursor-pointer font-medium"
-                                        : "text-emerald-600 focus:bg-emerald-50 focus:text-emerald-600 cursor-pointer font-medium"
+                                        : "text-brand-600 focus:bg-brand-50 focus:text-brand-600 cursor-pointer font-medium"
                                     }
                                   >
                                     {sop.is_active ? (
@@ -420,7 +420,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 <TableRow>
                   <TableCell
                     colSpan={3}
-                    className="h-32 text-center text-zinc-500"
+                    className="h-32 text-center text-stone-500"
                   >
                     No Standard Operating Procedures found.
                   </TableCell>
@@ -431,11 +431,11 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
         )}
       </div>
 
-      <div className="flex items-center justify-between px-6 py-4 border-t border-zinc-100 bg-zinc-50/50">
-        <p className="text-xs text-zinc-500 font-medium whitespace-nowrap">
+      <div className="flex items-center justify-between px-6 py-4 border-t border-stone-100 bg-stone-50/50">
+        <p className="text-xs text-stone-500 font-medium whitespace-nowrap">
           Showing{" "}
-          <span className="text-[#004d40]">{data?.length || 0}</span> of{" "}
-          <span className="text-[#004d40]">{totalCount}</span> SOPs
+          <span className="text-brand-700">{data?.length || 0}</span> of{" "}
+          <span className="text-brand-700">{totalCount}</span> SOPs
         </p>
         <div className="flex items-center gap-2">
           <Button
@@ -443,11 +443,11 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
             size="sm"
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1 || isLoading}
-            className="h-8 w-8 p-0 rounded text-zinc-500 border-zinc-200"
+            className="h-8 w-8 p-0 rounded text-stone-500 border-stone-200"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <div className="flex items-center justify-center h-8 px-3 rounded border border-zinc-200 bg-white text-xs font-semibold text-[#004d40]">
+          <div className="flex items-center justify-center h-8 px-3 rounded border border-stone-200 bg-white text-xs font-semibold text-brand-700">
             Page {page} of {totalPages || 1}
           </div>
           <Button
@@ -455,7 +455,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
             size="sm"
             onClick={() => onPageChange(page + 1)}
             disabled={page >= totalPages || isLoading}
-            className="h-8 w-8 p-0 rounded text-zinc-500 border-zinc-200"
+            className="h-8 w-8 p-0 rounded text-stone-500 border-stone-200"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>

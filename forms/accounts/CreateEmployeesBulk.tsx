@@ -113,7 +113,7 @@ export default function CreateEmployeesBulk({ onSuccess, onCancel }: CreateEmplo
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="space-y-4">
         {/* Desktop Header row - hidden on small screens */}
-        <div className="hidden md:grid md:grid-cols-[1fr_1fr_1.5fr_1fr_auto] gap-4 px-4 py-3 bg-zinc-50 border border-zinc-200 rounded text-xs uppercase font-medium text-zinc-500">
+        <div className="hidden md:grid md:grid-cols-[1fr_1fr_1.5fr_1fr_auto] gap-4 px-4 py-3 bg-stone-50 border border-stone-200 rounded text-xs uppercase font-medium text-stone-500">
           <div>First Name*</div>
           <div>Last Name*</div>
           <div>Email*</div>
@@ -126,7 +126,7 @@ export default function CreateEmployeesBulk({ onSuccess, onCancel }: CreateEmplo
           {employees.map((employee, index) => (
             <div
               key={index}
-              className="relative grid grid-cols-1 md:grid-cols-[1fr_1fr_1.5fr_1fr_auto] gap-4 p-4 md:p-2 bg-white border border-zinc-200 shadow-sm md:border-none md:shadow-none rounded md:rounded-none md:hover:bg-zinc-50/50 transition-colors"
+              className="relative grid grid-cols-1 md:grid-cols-[1fr_1fr_1.5fr_1fr_auto] gap-4 p-4 md:p-2 bg-white border border-stone-200 shadow-sm md:border-none md:shadow-none rounded md:rounded-none md:hover:bg-stone-50/50 transition-colors"
             >
               {/* Mobile delete button (top right) */}
               <div className="absolute top-2 right-2 md:hidden">
@@ -214,7 +214,7 @@ export default function CreateEmployeesBulk({ onSuccess, onCancel }: CreateEmplo
           variant="outline"
           onClick={addRow}
           disabled={isPending}
-          className="bg-emerald-50 text-[#004d40] border-emerald-200 hover:bg-emerald-100"
+          className="bg-brand-50 text-brand-700 border-brand-200 hover:bg-brand-100"
         >
           <Plus className="mr-2 h-4 w-4" />
           Add Row
@@ -226,7 +226,7 @@ export default function CreateEmployeesBulk({ onSuccess, onCancel }: CreateEmplo
               Cancel
             </Button>
           )}
-          <Button type="submit" disabled={isPending} className="bg-[#004d40] hover:bg-[#004d40]/90">
+          <Button type="submit" disabled={isPending} className="bg-brand-700 hover:bg-brand-700/90">
             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Create Employees
           </Button>

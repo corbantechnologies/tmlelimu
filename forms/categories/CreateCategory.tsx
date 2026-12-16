@@ -48,7 +48,7 @@ export default function CreateCategory({ onSuccess }: { onSuccess: () => void })
       }) => (
         <Form className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-zinc-700">
+            <Label htmlFor="name" className="text-stone-700">
               Name
             </Label>
             <Input
@@ -61,12 +61,12 @@ export default function CreateCategory({ onSuccess }: { onSuccess: () => void })
               value={values.name}
               required
               disabled={isSubmitting}
-              className="border-zinc-300 p-2"
+              className="border-stone-300 p-2"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description" className="text-zinc-700">
+            <Label htmlFor="description" className="text-stone-700">
               Description (Optional)
             </Label>
             <Textarea
@@ -78,16 +78,16 @@ export default function CreateCategory({ onSuccess }: { onSuccess: () => void })
               value={values.description}
               rows={4}
               disabled={isSubmitting}
-              className="resize-none border-zinc-300 p-2"
+              className="resize-none border-stone-300 p-2"
             />
           </div>
 
-          <div className="flex flex-row items-center justify-between rounded border border-zinc-200 bg-zinc-50 p-4">
+          <div className="flex flex-row items-center justify-between rounded border border-stone-200 bg-stone-50 p-4">
             <div className="space-y-0.5">
-              <Label htmlFor="is_active" className="text-base text-zinc-700 font-medium">
+              <Label htmlFor="is_active" className="text-base text-stone-700 font-medium">
                 Active Status
               </Label>
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-stone-500">
                 Determine if this category should be visible immediately.
               </p>
             </div>
@@ -96,7 +96,7 @@ export default function CreateCategory({ onSuccess }: { onSuccess: () => void })
               checked={values.is_active}
               onCheckedChange={(checked) => setFieldValue("is_active", checked)}
               disabled={isSubmitting}
-              className="data-[state=checked]:bg-[#004d40]"
+              className="data-[state=checked]:bg-brand-700"
             />
           </div>
 
@@ -104,7 +104,7 @@ export default function CreateCategory({ onSuccess }: { onSuccess: () => void })
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-[#004d40] hover:bg-[#00332b] text-white py-2.5 shadow-md transition-all"
+              className="w-full bg-brand-700 hover:bg-brand-800 text-white py-2.5 shadow-md transition-all"
             >
               {isSubmitting ? (
                 <>
