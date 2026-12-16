@@ -32,7 +32,7 @@ export default function HRProfilePage() {
   if (!user) return null;
 
   return (
-    <div className="p-8">
+    <div className="w-full">
       <ProfileUpdate user={user} onUpdate={refetch} />
     </div>
   );

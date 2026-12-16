@@ -59,28 +59,18 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      {/* Institutional Identity Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex items-center gap-5">
-          <div className="w-20 h-20 bg-gradient-to-br from-brand-700 to-brand-800 text-white rounded flex items-center justify-center font-semibold text-xl shadow-sm border-4 border-white">
-            {user.first_name?.[0]}{user.last_name?.[0]}
-          </div>
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wide text-[11px] px-2 py-0.5 rounded">
-                Personal Identity
-              </Badge>
-              <span className="text-stone-300">•</span>
-              <span className="text-xs font-semibold text-stone-400 uppercase tracking-wide">Account Hub</span>
-            </div>
-            <h1 className="text-xl font-semibold tracking-tight text-stone-900">
-              {user.first_name} {user.last_name}
-            </h1>
-            <p className="text-stone-500 font-medium mt-1">
-              {user.payroll_no} • Managed Digital Identity
-            </p>
-          </div>
+    <div className="w-full space-y-6">
+      <div className="flex items-center gap-4">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-700 text-lg font-semibold text-white">
+          {user.first_name?.[0]}{user.last_name?.[0]}
+        </div>
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-semibold text-stone-900">
+            {user.first_name} {user.last_name}
+          </h1>
+          <p className="mt-1 text-sm text-stone-600">
+            {user.email} · payroll no. {user.payroll_no}
+          </p>
         </div>
       </div>
 
@@ -89,9 +79,9 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
         <div className="lg:col-span-2 space-y-6">
           <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
             <CardHeader className="border-b border-stone-50 bg-stone-50/30">
-              <CardTitle className="text-lg font-semibold text-brand-700 flex items-center gap-2">
+              <CardTitle className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <UserIcon className="w-5 h-5" />
-                Identity Details
+                Your details
               </CardTitle>
               <CardDescription className="text-xs font-medium">Update your name as it appears in company records.</CardDescription>
             </CardHeader>
@@ -105,7 +95,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                   <Form className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <Label htmlFor="first_name" className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">First Name</Label>
+                        <Label htmlFor="first_name" className="text-sm font-medium text-stone-700">First Name</Label>
                         <Input
                           id="first_name"
                           name="first_name"
@@ -122,7 +112,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="last_name" className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Last Name</Label>
+                        <Label htmlFor="last_name" className="text-sm font-medium text-stone-700">Last Name</Label>
                         <Input
                           id="last_name"
                           name="last_name"

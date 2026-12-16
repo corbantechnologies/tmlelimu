@@ -129,8 +129,8 @@ export default function EmployeeManagementPage() {
     <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-stone-900">Employee Management</h1>
-          <p className="mt-1 text-sm text-stone-600">View and manage roles for Tamarind Group employees</p>
+          <h1 className="text-xl font-semibold text-stone-900">Employees</h1>
+          <p className="mt-1 text-sm text-stone-600">Everyone with an Elimu account, and the roles they hold</p>
         </div>
 
         <div className="flex items-center gap-4 w-full md:w-auto">

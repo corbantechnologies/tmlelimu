@@ -100,8 +100,8 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
   const totalPages = Math.ceil(totalCount / pageSize);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3 px-6 py-4 border-b border-stone-100 bg-stone-50/30">
+    <div>
+      <div className="flex flex-wrap items-center gap-3 border-b border-stone-200 px-4 py-3">
         <Search className="w-4 h-4 text-stone-400 shrink-0" />
         <Input
           placeholder="Search SOPs by title..."
@@ -110,13 +110,13 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
           className="border-none shadow-none focus-visible:ring-0 text-sm p-0 h-auto bg-transparent placeholder:text-stone-400 flex-1"
         />
         {onReadFilterChange && (
-          <div className="flex items-center gap-1 ml-auto shrink-0 bg-stone-200/50 p-1 rounded border border-stone-200/50">
+          <div className="flex items-center gap-1 ml-auto shrink-0 bg-stone-100 p-0.5 rounded-md border border-stone-200">
             <button
               onClick={() => {
                 onReadFilterChange("all");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[11px] font-semibold uppercase tracking-wide transition-all ${
+              className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                 readFilter === "all"
                   ? "bg-white text-stone-900 shadow-sm"
                   : "text-stone-500 hover:text-stone-700"
@@ -129,7 +129,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 onReadFilterChange("unread");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[11px] font-semibold uppercase tracking-wide transition-all ${
+              className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                 readFilter === "unread"
                   ? "bg-white text-amber-700 shadow-sm"
                   : "text-stone-500 hover:text-stone-700"
@@ -142,7 +142,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 onReadFilterChange("read");
                 onPageChange(1);
               }}
-              className={`px-3 py-1.5 rounded text-[11px] font-semibold uppercase tracking-wide transition-all ${
+              className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                 readFilter === "read"
                   ? "bg-white text-brand-700 shadow-sm"
                   : "text-stone-500 hover:text-stone-700"

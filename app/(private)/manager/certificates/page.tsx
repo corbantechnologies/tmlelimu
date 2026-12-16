@@ -57,7 +57,7 @@ export default function SOPCertificatesPage() {
     : "No issuances";
 
   return (
-    <div className="p-6 md:p-8 w-full space-y-8">
+    <div className="w-full space-y-6">
       {/* Header */}
       <div className="space-y-2">
         <div className="flex items-center gap-2 mb-1">

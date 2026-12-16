@@ -88,7 +88,7 @@ export default function DepartmentsPage() {
           </div>
           <div>
             <h1 className="text-xl font-semibold text-stone-900">Departments</h1>
-            <p className="mt-1 text-sm text-stone-600">Manage organizational departments and assignments</p>
+            <p className="mt-1 text-sm text-stone-600">Departments, their heads and staff, and the SOPs assigned to them</p>
           </div>
         </div>
 

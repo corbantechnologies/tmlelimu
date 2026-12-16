@@ -169,7 +169,7 @@ export default function ManagerDashboard() {
   }
 
   return (
-    <div className="p-6 w-full space-y-8">
+    <div className="w-full space-y-6">
       <PageHeader
         title={`Good day, ${manager?.first_name ?? ""}`}
         description={managedDept ? `Overview of ${managedDept.name}: your team's SOPs and reading progress.` : "You don't head a department yet. Ask HR to assign one."}
@@ -296,7 +296,7 @@ export default function ManagerDashboard() {
                 </div>
               </div>
 
-              <Button className="w-full h-8 bg-stone-900 hover:bg-black text-white rounded text-xs font-semibold transition-all shadow-sm">
+              <Button className="w-full h-8 bg-brand-700 hover:bg-brand-800 text-white rounded text-xs font-semibold transition-all shadow-sm">
                 Edit Department Info
               </Button>
             </CardContent>
