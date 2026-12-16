@@ -40,7 +40,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
   const handleSubmit = async (values: { first_name: string; last_name: string }) => {
     setIsSubmitting(true);
     try {
-      const updatedUser = await updateAccount(user.reference, values, headers);
+      const updatedUser = await updateAccount(user.id, values, headers);
       
       // Update next-auth session
       await update({
