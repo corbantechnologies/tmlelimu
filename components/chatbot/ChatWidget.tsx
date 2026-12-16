@@ -58,7 +58,10 @@ export const ChatWidget = () => {
         setIsLoading(true);
 
         try {
-            const apiHistory = newHistory.filter(m => m.parts[0].text !== "Hello! I'm Elimu AI. How can I help you find or summarize SOPs today?");
+            // Earlier turns only: the new message is sent separately, and the
+            // greeting is not part of the conversation. A first question then has
+            // no history, so the API can answer it from its Redis cache.
+            const apiHistory = messages.filter(m => m.parts[0].text !== "Hello! I'm Elimu AI. How can I help you find or summarize SOPs today?");
             const res = await sendChatMessage(userText, apiHistory, {
                 headers: { Authorization: `Token ${session.user.token}` }
             });
@@ -70,7 +73,11 @@ export const ChatWidget = () => {
         } catch (error: any) {
             setMessages(prev => [...prev, {
                 role: "model",
-                parts: [{ text: "Error: " + (error.response?.data?.error || error.message) }]
+                parts: [{
+                    text: error.response?.status === 429
+                        ? "You're sending messages too quickly. Please wait a minute and try again."
+                        : "Error: " + (error.response?.data?.error || error.message)
+                }]
             }]);
         } finally {
             setIsLoading(false);
