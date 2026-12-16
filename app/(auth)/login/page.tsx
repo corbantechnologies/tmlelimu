@@ -124,7 +124,7 @@ export default function Login() {
 
       {/* Right Column: Login Form */}
       <div className="flex-grow md:w-1/2 flex items-center justify-center p-8 bg-stone-50">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-stone-200 p-8 shadow-xl relative">
+        <div className="w-full max-w-md bg-white rounded-lg border border-stone-200 p-8 shadow-sm relative">
           
           {/* Logo Header for Mobile */}
           <div className="flex md:hidden items-center gap-3 mb-6 justify-center">
@@ -226,7 +226,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+              className="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded transition-all shadow-md hover:shadow-sm flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>

@@ -77,9 +77,9 @@ export default function AssistantPage() {
     };
 
     return (
-        <div className="flex flex-col h-[calc(100vh-64px)] max-w-4xl mx-auto p-4 md:p-8">
+        <div className="flex h-[calc(100vh-7rem)] w-full flex-col">
             <div className="mb-6 flex items-center gap-3">
-                <div className="w-12 h-12 bg-brand-700 rounded flex items-center justify-center text-white shadow-lg">
+                <div className="w-12 h-12 bg-brand-700 rounded flex items-center justify-center text-white shadow-sm">
                     <Bot size={28} />
                 </div>
                 <div>
@@ -88,7 +88,7 @@ export default function AssistantPage() {
                 </div>
             </div>
 
-            <div className="flex-1 bg-white border border-stone-200 rounded-2xl shadow-sm flex flex-col overflow-hidden">
+            <div className="flex-1 bg-white border border-stone-200 rounded-lg shadow-sm flex flex-col overflow-hidden">
                 {/* Messages Area */}
                 <div className="flex-1 overflow-y-auto p-6 space-y-6">
                     {messages.map((msg, idx) => (
@@ -96,7 +96,7 @@ export default function AssistantPage() {
                             <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === "user" ? "bg-brand-50 text-brand-700" : "bg-brand-800 text-white shadow-md"}`}>
                                 {msg.role === "user" ? <UserIcon size={20} /> : <Bot size={20} />}
                             </div>
-                            <div className={`max-w-[80%] px-5 py-4 rounded-2xl text-[15px] leading-relaxed shadow-sm ${msg.role === "user" ? "bg-brand-700 text-white rounded-tr-sm" : "bg-stone-50 border border-stone-100 text-stone-800 rounded-tl-sm overflow-hidden"}`}>
+                            <div className={`max-w-[80%] px-5 py-4 rounded-lg text-[15px] leading-relaxed shadow-sm ${msg.role === "user" ? "bg-brand-700 text-white rounded-tr-sm" : "bg-stone-50 border border-stone-100 text-stone-800 rounded-tl-sm overflow-hidden"}`}>
                                 {msg.role === "model" ? (
                                     <div className="prose prose-emerald max-w-none prose-p:leading-relaxed prose-li:my-1">
                                         <ReactMarkdown>{msg.parts[0].text}</ReactMarkdown>
@@ -125,7 +125,7 @@ export default function AssistantPage() {
                             <div className="w-10 h-10 rounded-full bg-brand-800 text-white flex items-center justify-center flex-shrink-0 shadow-md">
                                 <Bot size={20} />
                             </div>
-                            <div className="bg-stone-50 border border-stone-100 px-5 py-4 rounded-2xl rounded-tl-sm shadow-sm flex items-center gap-2">
+                            <div className="bg-stone-50 border border-stone-100 px-5 py-4 rounded-lg rounded-tl-sm shadow-sm flex items-center gap-2">
                                 <span className="w-2 h-2 bg-brand-700 rounded-full animate-bounce"></span>
                                 <span className="w-2 h-2 bg-brand-700 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></span>
                                 <span className="w-2 h-2 bg-brand-700 rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></span>
@@ -149,7 +149,7 @@ export default function AssistantPage() {
                         <button 
                             type="submit" 
                             disabled={!input.trim() || isLoading}
-                            className="absolute right-2 bg-brand-700 hover:bg-brand-800 disabled:bg-stone-300 disabled:hover:bg-stone-300 text-white p-2.5 rounded-full transition-all flex items-center justify-center shadow-md hover:shadow-lg"
+                            className="absolute right-2 bg-brand-700 hover:bg-brand-800 disabled:bg-stone-300 disabled:hover:bg-stone-300 text-white p-2.5 rounded-full transition-all flex items-center justify-center shadow-md hover:shadow-sm"
                         >
                             {isLoading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} className="ml-0.5" />}
                         </button>

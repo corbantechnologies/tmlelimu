@@ -57,7 +57,7 @@ export default function SOpsPortal() {
                   placeholder="Search SOPs..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 h-12 bg-white text-stone-900 border-none rounded shadow-lg placeholder:text-stone-500 focus-visible:ring-2 focus-visible:ring-amber-500"
+                  className="w-full pl-10 h-12 bg-white text-stone-900 border-none rounded shadow-sm placeholder:text-stone-500 focus-visible:ring-2 focus-visible:ring-amber-500"
                 />
               </div>
             </div>
@@ -85,7 +85,7 @@ export default function SOpsPortal() {
               {filteredSops.map((sop: Sops) => (
                 <div
                   key={sop.id}
-                  className="bg-white rounded p-6 shadow-md shadow-stone-200/50 border border-stone-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                  className="bg-white rounded p-6 shadow-md border border-stone-100 hover:shadow-sm hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
                   <div className="flex-grow">
                     <div className="w-12 h-12 bg-amber-50 rounded flex items-center justify-center text-amber-600 mb-5 relative group-hover:scale-110 transition-transform">

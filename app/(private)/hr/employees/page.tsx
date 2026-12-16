@@ -126,10 +126,10 @@ export default function EmployeeManagementPage() {
   }) || [];
 
   return (
-    <div className="p-8 mx-auto space-y-8">
+    <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-brand-700">Employee Management</h1>
+          <h1 className="text-xl font-semibold text-stone-900">Employee Management</h1>
           <p className="text-stone-500">View and manage roles for Tamarind Group employees</p>
         </div>
 

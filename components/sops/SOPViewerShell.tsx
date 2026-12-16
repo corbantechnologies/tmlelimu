@@ -25,7 +25,7 @@ import MediaPlayer from "@/components/sops/MediaPlayer";
 const PDFViewer = dynamic(() => import("@/components/sops/PDFViewer"), {
   ssr: false,
   loading: () => (
-    <div className="flex-1 bg-stone-50 rounded-2xl flex items-center justify-center text-stone-400 border border-stone-200">
+    <div className="flex-1 bg-stone-50 rounded-lg flex items-center justify-center text-stone-400 border border-stone-200">
       <Loader2 className="h-6 w-6 animate-spin mr-2" /> Initializing PDF Viewer...
     </div>
   ),
@@ -245,7 +245,7 @@ export default function SOPViewerShell({
 
   if (loading) {
     return (
-      <div className="flex h-[calc(100vh-64px)] items-center justify-center">
+      <div className="flex h-[calc(100vh-7rem)] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-brand-700" />
       </div>
     );
@@ -253,7 +253,7 @@ export default function SOPViewerShell({
 
   if (error || !sop) {
     return (
-      <div className="flex flex-col items-center justify-center h-[calc(100vh-64px)] text-center">
+      <div className="flex flex-col items-center justify-center h-[calc(100vh-7rem)] text-center">
         <p className="text-red-500 mb-4">{error || "SOP not found."}</p>
         <button
           onClick={() => router.back()}
@@ -269,14 +269,14 @@ export default function SOPViewerShell({
     activeAsset?.asset_type === "pdf" ? activeAsset.file : sop.file;
 
   return (
-    <div className="p-3 md:p-4 mx-auto space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-700 h-[calc(100vh-64px)] flex flex-col">
+    <div className="p-3 md:p-4 mx-auto space-y-3 h-[calc(100vh-7rem)] flex flex-col">
       {/* Header */}
       <div className="flex flex-wrap justify-between items-end gap-3 flex-shrink-0">
         <div>
           <div className="flex items-center gap-3 mb-1.5">
             <button
               onClick={() => router.back()}
-              className="text-stone-400 hover:text-brand-700 flex items-center text-[10px] font-semibold uppercase tracking-widest transition-colors group"
+              className="text-stone-400 hover:text-brand-700 flex items-center text-[10px] font-semibold uppercase tracking-wide transition-colors group"
             >
               <div className="w-5 h-5 rounded bg-stone-100 flex items-center justify-center mr-1.5 group-hover:bg-brand-50 group-hover:text-brand-700 transition-colors">
                 <ArrowLeft className="h-3 w-3" />
@@ -287,7 +287,7 @@ export default function SOPViewerShell({
             <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-bold uppercase tracking-wider text-[9px] px-1.5 py-0 rounded">
               {activeAsset ? activeAsset.asset_type.toUpperCase() : "PDF"} Viewer
             </Badge>
-            <span className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">
+            <span className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide">
               {sop.code}
             </span>
           </div>
@@ -378,10 +378,10 @@ export default function SOPViewerShell({
       )}
 
       {/* Main Content Container */}
-      <div className="bg-white rounded border border-stone-100 shadow-xl overflow-hidden flex flex-col flex-1 relative">
+      <div className="bg-white rounded border border-stone-100 shadow-sm overflow-hidden flex flex-col flex-1 relative">
         <div className="bg-stone-50/80 border-b border-stone-100 p-3 flex-shrink-0">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-widest">
+            <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">
               Completion Tracker
             </span>
             <span className="text-[9px] font-bold text-brand-700">

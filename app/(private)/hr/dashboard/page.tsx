@@ -83,39 +83,30 @@ export default function HRDashboard() {
   };
 
   return (
-    <div className="p-6 md:p-8 w-full space-y-8 animate-in fade-in duration-500">
+    <div className="w-full space-y-6">
       
       {/* Top Breadcrumb & Header row */}
       <div className="space-y-4">
-        <div className="flex items-center gap-1 text-xs text-stone-400 font-semibold uppercase tracking-wider">
-          <span>Home</span>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-300" />
-          <span className="text-brand-700">HR Dashboard</span>
-        </div>
 
-        <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 border-b border-stone-100 pb-6">
+        <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 ">
           <div>
             <h1 className="text-xl font-semibold tracking-tight text-stone-900 leading-tight">
-              Dashboard
+              Overview
             </h1>
             <p className="text-sm text-stone-500 mt-1 font-medium">
-              Gain real-time insights into Tamarind Group&apos;s training compliance, departments, and activities.
+              Training compliance, departments and activity across Tamarind Group.
             </p>
           </div>
           <div className="flex items-center gap-3 self-start md:self-auto">
-            <Badge className="bg-brand-50 text-brand-700 border border-brand-100 hover:bg-brand-50 px-3 py-1.5 rounded text-xs font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 mr-1 inline-block" />
-              HR Administrator
-            </Badge>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="bg-brand-700 hover:bg-brand-700/90 text-white rounded px-4 h-10 shadow-sm transition-all duration-200">
-                  <PlusCircle className="mr-2 h-4.5 w-4.5" />
-                  Management Actions
+                <Button>
+                  <PlusCircle className="h-4 w-4" />
+                  Add people
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64 p-1.5 rounded shadow-xl border-stone-150">
+              <DropdownMenuContent align="end" className="w-64 p-1.5 rounded shadow-sm border-stone-150">
                 <DropdownMenuLabel className="font-semibold text-stone-700 text-xs px-2.5 py-2">Create Users</DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-stone-100" />
                 <DropdownMenuItem onSelect={() => setIsCreateEmployeeOpen(true)} className="cursor-pointer font-semibold text-stone-600 hover:text-stone-900 rounded py-2">
@@ -151,7 +142,7 @@ export default function HRDashboard() {
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Employees</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Employees</p>
             {isEmployeesLoading ? (
               <Skeleton className="h-6 w-12 mt-1" />
             ) : (
@@ -166,7 +157,7 @@ export default function HRDashboard() {
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Departments</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Departments</p>
             {isDepartmentsLoading ? (
               <Skeleton className="h-6 w-12 mt-1" />
             ) : (
@@ -181,7 +172,7 @@ export default function HRDashboard() {
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Active SOPs</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Active SOPs</p>
             {isSopsLoading ? (
               <Skeleton className="h-6 w-12 mt-1" />
             ) : (
@@ -196,7 +187,7 @@ export default function HRDashboard() {
             <ListTodo className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Dept SOPs</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Dept SOPs</p>
             {isLoadingHr ? (
               <Skeleton className="h-6 w-12 mt-1" />
             ) : (

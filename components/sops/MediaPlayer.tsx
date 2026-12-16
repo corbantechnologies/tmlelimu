@@ -120,7 +120,7 @@ export default function MediaPlayer({
     <div className="flex-1 bg-stone-50 rounded-b border-t border-stone-100 flex flex-col justify-between p-4 md:p-6 gap-4 overflow-y-auto">
       <div className="flex-1 flex flex-col items-center justify-center">
         {type === "video" ? (
-          <div className="w-full max-w-4xl bg-black rounded-xl overflow-hidden shadow-2xl border border-stone-800">
+          <div className="w-full max-w-4xl bg-black rounded-lg overflow-hidden shadow-sm border border-stone-800">
             <video
               ref={mediaRef as React.RefObject<HTMLVideoElement>}
               src={src}
@@ -136,12 +136,12 @@ export default function MediaPlayer({
             />
           </div>
         ) : (
-          <div className="w-full max-w-2xl bg-white rounded-2xl border border-stone-200 shadow-lg p-8 flex flex-col items-center gap-6">
+          <div className="w-full max-w-2xl bg-white rounded-lg border border-stone-200 shadow-sm p-8 flex flex-col items-center gap-6">
             <div className="w-20 h-20 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700 shadow-inner">
               <Headphones className="w-10 h-10" />
             </div>
             <div className="text-center space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400">
+              <p className="text-[10px] font-bold uppercase tracking-wide text-stone-400">
                 Audio SOP
               </p>
               <h3 className="text-base font-semibold text-stone-900">{title}</h3>

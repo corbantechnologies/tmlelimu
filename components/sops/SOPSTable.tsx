@@ -254,7 +254,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               title="View Readers"
                             >
                               {sop.read_by.length === 0 && (
-                                <div className="text-[9px] text-stone-400 font-semibold uppercase tracking-widest px-1">
+                                <div className="text-[9px] text-stone-400 font-semibold uppercase tracking-wide px-1">
                                   0 Reads
                                 </div>
                               )}
@@ -350,7 +350,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               </DropdownMenuTrigger>
                               <DropdownMenuContent
                                 align="end"
-                                className="w-48 p-1 rounded shadow-xl border-stone-200"
+                                className="w-48 p-1 rounded shadow-sm border-stone-200"
                               >
                                 {onEdit && (
                                   <DropdownMenuItem

@@ -85,7 +85,7 @@ export default function ForgotPassword() {
 
       {/* Right Column: Forgot Password Form */}
       <div className="flex-grow md:w-1/2 flex items-center justify-center p-8 bg-stone-50">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-stone-200 p-8 shadow-xl relative">
+        <div className="w-full max-w-md bg-white rounded-lg border border-stone-200 p-8 shadow-sm relative">
           
           {/* Logo Header for Mobile */}
           <div className="flex md:hidden items-center gap-3 mb-6 justify-center">
@@ -102,7 +102,7 @@ export default function ForgotPassword() {
           </div>
 
           {isSuccess ? (
-            <div className="flex flex-col items-center justify-center space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="flex flex-col items-center justify-center space-y-6">
               <div className="w-20 h-20 bg-brand-100/50 rounded-full flex items-center justify-center">
                 <CheckCircle2 className="w-10 h-10 text-brand-700" />
               </div>
@@ -156,7 +156,7 @@ export default function ForgotPassword() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+                className="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded transition-all shadow-md hover:shadow-sm flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>

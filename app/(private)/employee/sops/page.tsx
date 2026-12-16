@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import { Files, Compass, BookOpen } from "lucide-react";
 import { useFetchAuthSops } from "@/hooks/sops/actions";
@@ -65,37 +66,25 @@ export default function EmployeeSopsPage() {
   };
 
   return (
-    <div className="p-6 mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Strategic Header */}
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 mb-1">
-          <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
-            Knowledge Base
-          </Badge>
-          <span className="text-stone-300">•</span>
-          <span className="text-xs font-semibold text-stone-400 uppercase tracking-widest">
-            Employee Portal
-          </span>
-        </div>
-        <h1 className="text-xl font-semibold tracking-tight text-brand-700">SOP Library</h1>
-        <p className="text-stone-500 font-medium">
-          Access organizational procedures, safety protocols, and operational guidelines.
-        </p>
-      </div>
+    <div className="w-full space-y-6">
+      <PageHeader
+        title="SOP library"
+        description="Procedures for your department, plus everything else published across Tamarind Group."
+      />
 
       {/* Section 1: Departmental SOPs */}
       <section className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded bg-brand-700 flex items-center justify-center shadow-lg shadow-brand-900/10">
+          <div className="w-10 h-10 rounded bg-brand-700 flex items-center justify-center shadow-sm">
             <Files className="w-5 h-5 text-white" />
           </div>
           <div>
             <h2 className="text-xl font-semibold text-stone-900">My Department Documents</h2>
-            <p className="text-xs text-stone-400 font-semibold uppercase tracking-widest">Core Procedures</p>
+            <p className="text-xs text-stone-400 font-semibold uppercase tracking-wide">Core Procedures</p>
           </div>
         </div>
 
-        <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
+        <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
           <SOPSTable
             data={paginatedDeptSops}
             isLoading={isUserLoading}
@@ -135,11 +124,11 @@ export default function EmployeeSopsPage() {
           </div>
           <div>
             <h2 className="text-xl font-semibold text-stone-900">Explore Organizational Library</h2>
-            <p className="text-xs text-stone-400 font-semibold uppercase tracking-widest">Global References</p>
+            <p className="text-xs text-stone-400 font-semibold uppercase tracking-wide">Global References</p>
           </div>
         </div>
 
-        <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
+        <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
           <SOPSTable
             data={exploreData?.results}
             isLoading={isExploreLoading}

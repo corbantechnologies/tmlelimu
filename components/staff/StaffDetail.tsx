@@ -66,7 +66,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
     const initials = `${employee.first_name?.[0] || ""}${employee.last_name?.[0] || ""}`.toUpperCase();
 
     return (
-      <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="space-y-8">
         {/* Profile Identity Section */}
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 relative">
           <div className="relative group">
@@ -74,7 +74,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
               {initials || <UserIcon className="w-6 h-6" />}
             </div>
             {employee.is_active && (
-              <div className="absolute -bottom-2 -right-2 bg-brand-500 border-4 border-white w-4 h-4 rounded-full shadow-lg" title="Active Account" />
+              <div className="absolute -bottom-2 -right-2 bg-brand-500 border-4 border-white w-4 h-4 rounded-full shadow-sm" title="Active Account" />
             )}
           </div>
           
@@ -181,7 +181,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
         </div>
 
         {/* Premium Footer Branding */}
-        <Card className="bg-brand-700 border-none shadow-xl overflow-hidden rounded">
+        <Card className="bg-brand-700 border-none shadow-sm overflow-hidden rounded">
           <div className="p-4 flex flex-col md:flex-row items-center justify-between gap-6 relative">
             <div className="absolute top-0 right-0 p-8 opacity-5">
               <ShieldCheck className="w-16 h-16 text-white" />
@@ -192,7 +192,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
               <p className="text-xs text-brand-100/60 font-medium">This profile is authorized and synchronized within the Elimu operational database.</p>
             </div>
             <div className="relative z-10">
-              <Badge className="bg-white text-brand-700 hover:bg-stone-100 border-none px-4 py-1 font-semibold text-xs rounded-sm shadow-lg   cursor-default">
+              <Badge className="bg-white text-brand-700 hover:bg-stone-100 border-none px-4 py-1 font-semibold text-xs rounded-sm shadow-sm   cursor-default">
                 SECURED
               </Badge>
             </div>
@@ -203,7 +203,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
       {/* Backdrop with aggressive blur and dark tint */}
       <div 
         className="absolute inset-0 bg-stone-950/70 backdrop-blur-md cursor-pointer" 
@@ -211,7 +211,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
       />
       
       {/* Modal Container: Robust sizing and shadow */}
-      <div className="relative w-full max-w-4xl bg-white shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] rounded overflow-hidden border border-stone-200 animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-4xl bg-white shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] rounded overflow-hidden border border-stone-200 flex flex-col max-h-[90vh]">
         
         {/* Modal Header: Deep Emerald & Distinct */}
         <div className="bg-brand-700 px-8 py-6 flex items-center justify-between shrink-0 border-b border-brand-900/20">

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/private/PageHeader";
 import { useState } from "react";
 import { useFetchAccount } from "@/hooks/accounts/actions";
 import { 
@@ -36,7 +37,7 @@ export default function EmployeeDashboard() {
 
   if (isLoadingEmployee) {
     return (
-      <div className="p-8 space-y-8 animate-in fade-in duration-500">
+      <div className="w-full space-y-6">
         <div className="space-y-4">
           <Skeleton className="h-10 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
@@ -85,41 +86,11 @@ export default function EmployeeDashboard() {
   };
 
   return (
-    <div className="p-6 w-full space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Strategic Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
-              Employee Portal
-            </Badge>
-            <span className="text-stone-300">•</span>
-            <span className="text-xs font-semibold text-stone-400 uppercase tracking-widest">
-              Standard View
-            </span>
-          </div>
-          <h1 className="text-xl font-semibold tracking-tight text-brand-700">
-            Welcome Back, <span className="text-amber-600">{employee?.first_name}</span>.
-          </h1>
-          <p className="text-stone-500 font-medium mt-1">
-            Operational Excellence • <span className="text-stone-900 font-semibold">{department?.name || "No Assigned Department"}</span>
-          </p>
-        </div>
-        
-        <div className="flex items-center gap-3 bg-white p-2 pr-5 border border-stone-100 rounded shadow-sm hover:shadow-md transition-all">
-          <div className="w-12 h-12 bg-gradient-to-br from-brand-700 to-brand-800 text-white rounded flex items-center justify-center font-semibold text-lg shadow-lg shadow-brand-900/10">
-            {userInitial}
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold text-stone-900 leading-tight">
-              {employee?.first_name} {employee?.last_name}
-            </span>
-            <span className="text-[10px] uppercase font-semibold text-stone-400 tracking-wider mt-0.5">
-              {employee?.payroll_no}
-            </span>
-          </div>
-        </div>
-      </div>
+    <div className="w-full space-y-6">
+      <PageHeader
+        title={`Welcome back, ${employee?.first_name ?? ""}`}
+        description={department ? `${department.name} · payroll no. ${employee?.payroll_no ?? ""}` : "You haven't been added to a department yet. Ask HR to add you."}
+      />
 
       {/* Performance Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -130,7 +101,7 @@ export default function EmployeeDashboard() {
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Assigned Department</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Assigned Department</p>
             <h3 className="text-xl font-semibold text-stone-800 mt-1 truncate max-w-[200px]" title={department?.name}>
               {department?.name || "N/A"}
             </h3>
@@ -143,7 +114,7 @@ export default function EmployeeDashboard() {
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Available SOPs</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Available SOPs</p>
             <h3 className="text-xl font-semibold text-stone-800 mt-1">{sops.length}</h3>
           </div>
         </div>
@@ -154,7 +125,7 @@ export default function EmployeeDashboard() {
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Collaborators</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Collaborators</p>
             <h3 className="text-xl font-semibold text-stone-800 mt-1">{team.length}</h3>
           </div>
         </div>
@@ -171,7 +142,7 @@ export default function EmployeeDashboard() {
             </h2>
           </div>
 
-          <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
             <SOPSTable
               data={paginatedSops}
               isLoading={false}
@@ -195,7 +166,7 @@ export default function EmployeeDashboard() {
         {/* Sidebar Sections */}
         <div className="space-y-8">
           {/* Department Profile */}
-          <Card className="border-stone-100 shadow-lg rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
             <CardHeader className="bg-brand-700 text-white pt-8 pb-8 px-8">
               <div className="w-12 h-12 bg-white/10 rounded flex items-center justify-center mb-4 backdrop-blur-md border border-white/10">
                 <Building2 className="w-6 h-6 text-brand-100" />
@@ -209,7 +180,7 @@ export default function EmployeeDashboard() {
             </CardHeader>
             <CardContent className="pt-8 px-8 pb-8 space-y-6">
               <div className="space-y-2">
-                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Mission Statement</p>
+                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Mission Statement</p>
                 <p className="text-sm text-stone-600 leading-relaxed italic">
                   &quot;{department?.description || "Dedicated to operational excellence and organizational growth."}&quot;
                 </p>
@@ -221,7 +192,7 @@ export default function EmployeeDashboard() {
                     <Mail className="w-4 h-4 text-stone-400" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-widest">Support Contact</span>
+                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Support Contact</span>
                     <span className="text-stone-900 font-medium truncate max-w-[150px]">{department?.email || "N/A"}</span>
                   </div>
                 </div>
@@ -231,7 +202,7 @@ export default function EmployeeDashboard() {
                     <UserIcon className="w-4 h-4 text-amber-600" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-widest">Department Head</span>
+                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Department Head</span>
                     <span className="text-stone-900 font-semibold">{department?.head || "N/A"}</span>
                   </div>
                 </div>
@@ -270,7 +241,7 @@ export default function EmployeeDashboard() {
                 </div>
               ))}
               {team.length > 8 && (
-                <p className="text-[10px] text-center text-stone-400 font-semibold uppercase tracking-widest pt-2">
+                <p className="text-[10px] text-center text-stone-400 font-semibold uppercase tracking-wide pt-2">
                   + {team.length - 8} more members
                 </p>
               )}

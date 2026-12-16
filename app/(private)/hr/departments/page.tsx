@@ -80,14 +80,14 @@ export default function DepartmentsPage() {
   ) || [];
 
   return (
-    <div className="p-8 mx-auto space-y-8">
+    <div className="w-full space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-brand-100 rounded">
             <Building2 className="w-8 h-8 text-brand-700" />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-brand-700">Departments</h1>
+            <h1 className="text-xl font-semibold text-stone-900">Departments</h1>
             <p className="text-stone-500">Manage organizational departments and assignments</p>
           </div>
         </div>

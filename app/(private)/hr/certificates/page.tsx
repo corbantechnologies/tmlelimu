@@ -28,7 +28,7 @@ export default function SOPCertificatesPage() {
 
   if (isLoading) {
     return (
-      <div className="p-6 md:p-8 w-full space-y-8 animate-in fade-in duration-500">
+      <div className="w-full space-y-6">
         <div className="space-y-3">
           <Skeleton className="h-8 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
@@ -57,7 +57,7 @@ export default function SOPCertificatesPage() {
     : "No issuances";
 
   return (
-    <div className="p-6 md:p-8 w-full space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="p-6 md:p-8 w-full space-y-8">
       {/* Header */}
       <div className="space-y-2">
         <div className="flex items-center gap-2 mb-1">
@@ -65,11 +65,11 @@ export default function SOPCertificatesPage() {
             Credentials
           </Badge>
           <span className="text-stone-300">•</span>
-          <span className="text-xs font-semibold text-stone-400 uppercase tracking-widest">
+          <span className="text-xs font-semibold text-stone-400 uppercase tracking-wide">
             Achievements
           </span>
         </div>
-        <h1 className="text-xl font-semibold tracking-tight text-brand-700">My Certificates</h1>
+        <h1 className="text-xl font-semibold text-stone-900">My Certificates</h1>
         <p className="text-sm text-stone-500 font-medium max-w-2xl mt-1">
           View and download dynamic high-fidelity certificates representing your standard operating procedure completions and compliance clearances.
         </p>
@@ -83,7 +83,7 @@ export default function SOPCertificatesPage() {
             <Award className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Total Certificates</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Total Certificates</p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">{certList.length} Earned</h3>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function SOPCertificatesPage() {
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Latest Issuance</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Latest Issuance</p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">{latestCertDate}</h3>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function SOPCertificatesPage() {
                   <h3 className="text-sm font-semibold text-stone-900 line-clamp-1 group-hover:text-brand-700 transition-colors" title={cert.sop.title}>
                     {cert.sop.title}
                   </h3>
-                  <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">
+                  <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
                     Code: {cert.sop.code}
                   </p>
                 </div>
@@ -148,7 +148,7 @@ export default function SOPCertificatesPage() {
                 <button
                   onClick={() => handleDownloadCertificate(cert.reference)}
                   disabled={downloadingCert === cert.reference}
-                  className="w-full h-10 bg-brand-700 hover:bg-brand-800 text-white rounded text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-md shadow-brand-900/10 cursor-pointer disabled:opacity-50"
+                  className="w-full h-10 bg-brand-700 hover:bg-brand-800 text-white rounded text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-md cursor-pointer disabled:opacity-50"
                 >
                   {downloadingCert === cert.reference ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

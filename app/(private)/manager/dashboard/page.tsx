@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useFetchAccount } from "@/hooks/accounts/actions";
@@ -144,7 +145,7 @@ export default function ManagerDashboard() {
 
   if (isLoadingManager) {
     return (
-      <div className="p-8 space-y-8 animate-in fade-in duration-500">
+      <div className="w-full space-y-6">
         <div className="space-y-4">
           <Skeleton className="h-10 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
@@ -168,41 +169,11 @@ export default function ManagerDashboard() {
   }
 
   return (
-    <div className="p-6 w-full space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Strategic Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
-              Managerial Overview
-            </Badge>
-            <span className="text-stone-300">•</span>
-            <span className="text-xs font-semibold text-stone-400 uppercase tracking-widest">
-              Department Head
-            </span>
-          </div>
-          <h1 className="text-xl font-semibold tracking-tight text-brand-700">
-            Good Day, <span className="text-amber-600">{manager?.first_name}</span>.
-          </h1>
-          <p className="text-stone-500 font-medium mt-1">
-            Overseeing <span className="text-stone-900 font-semibold">{managedDept?.name || "No Assigned Department"}</span> • Operational Excellence
-          </p>
-        </div>
-        
-        <div className="flex items-center gap-3 bg-white p-2 pr-5 border border-stone-100 rounded shadow-sm hover:shadow-md transition-all">
-          <div className="w-12 h-12 bg-gradient-to-br from-brand-700 to-brand-800 text-white rounded flex items-center justify-center font-semibold text-lg shadow-lg shadow-brand-900/10">
-            {managerInitial}
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold text-stone-900 leading-tight">
-              {manager?.first_name} {manager?.last_name}
-            </span>
-            <span className="text-[10px] uppercase font-semibold text-stone-400 tracking-wider mt-0.5">
-              {manager?.payroll_no}
-            </span>
-          </div>
-        </div>
-      </div>
+    <div className="p-6 w-full space-y-8">
+      <PageHeader
+        title={`Good day, ${manager?.first_name ?? ""}`}
+        description={managedDept ? `Overview of ${managedDept.name}: your team's SOPs and reading progress.` : "You don't head a department yet. Ask HR to assign one."}
+      />
 
       {/* Performance Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -213,7 +184,7 @@ export default function ManagerDashboard() {
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Managed Department</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Managed Department</p>
             <h3 className="text-xl font-semibold text-stone-800 mt-1 truncate max-w-[200px]" title={managedDept?.name}>
               {managedDept?.name || "N/A"}
             </h3>
@@ -226,7 +197,7 @@ export default function ManagerDashboard() {
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Department Staff</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Department Staff</p>
             <h3 className="text-xl font-semibold text-stone-800 mt-1">{staff.length}</h3>
           </div>
         </div>
@@ -237,7 +208,7 @@ export default function ManagerDashboard() {
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Oversight SOPs</p>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">Oversight SOPs</p>
             <h3 className="text-xl font-semibold text-stone-800 mt-1">{sops.length}</h3>
           </div>
         </div>
@@ -263,14 +234,14 @@ export default function ManagerDashboard() {
             </div>
           </div>
 
-          <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-stone-50/50 border-b border-stone-100">
-                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Member</th>
-                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Contact</th>
-                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-widest text-right">Actions</th>
+                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Member</th>
+                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Contact</th>
+                    <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-50">
@@ -305,7 +276,7 @@ export default function ManagerDashboard() {
                             onClick={() => setSelectedStaffReference(member.reference)}
                             variant="ghost" 
                             size="sm" 
-                            className="h-8 rounded text-[10px] font-semibold uppercase tracking-widest text-stone-400 hover:text-brand-700 hover:bg-brand-50"
+                            className="h-8 rounded text-[10px] font-semibold uppercase tracking-wide text-stone-400 hover:text-brand-700 hover:bg-brand-50"
                           >
                             View Profile
                             <ChevronRight className="w-3 h-3 ml-1" />
@@ -342,7 +313,7 @@ export default function ManagerDashboard() {
                     <Mail className="w-4 h-4 text-stone-400" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-widest">Dept. Email</span>
+                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Dept. Email</span>
                     <span className="text-stone-900 font-medium truncate max-w-[150px]">{managedDept?.email || "N/A"}</span>
                   </div>
                 </div>
@@ -352,13 +323,13 @@ export default function ManagerDashboard() {
                     <ShieldCheck className="w-4 h-4 text-amber-600" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-widest">Head Status</span>
+                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-wide">Head Status</span>
                     <span className="text-stone-900 font-semibold">Verified Head</span>
                   </div>
                 </div>
               </div>
 
-              <Button className="w-full h-8 bg-stone-900 hover:bg-black text-white rounded text-xs font-semibold transition-all shadow-lg shadow-stone-200">
+              <Button className="w-full h-8 bg-stone-900 hover:bg-black text-white rounded text-xs font-semibold transition-all shadow-sm">
                 Edit Department Info
               </Button>
             </CardContent>
@@ -413,15 +384,15 @@ export default function ManagerDashboard() {
               </div>
             </div>
             
-            <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
+            <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-stone-50/50 border-b border-stone-100">
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Document</th>
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Code</th>
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Status</th>
-                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-widest text-right">Actions</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Document</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Code</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide">Status</th>
+                      <th className="px-6 py-4 text-[10px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-stone-50">
@@ -467,7 +438,7 @@ export default function ManagerDashboard() {
                                   title="View Readers"
                                 >
                                   {sop.read_by.length === 0 && (
-                                    <div className="text-[9px] text-stone-400 font-semibold uppercase tracking-widest px-1">0 Reads</div>
+                                    <div className="text-[9px] text-stone-400 font-semibold uppercase tracking-wide px-1">0 Reads</div>
                                   )}
                                   {sop.read_by.slice(0, 3).map((staff: any, i: number) => (
                                     <div 
@@ -538,7 +509,7 @@ export default function ManagerDashboard() {
                                     <MoreVertical className="w-4 h-4" />
                                   </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-48 p-1 rounded shadow-xl border-stone-200">
+                                <DropdownMenuContent align="end" className="w-48 p-1 rounded shadow-sm border-stone-200">
                                   <DropdownMenuItem
                                     onClick={() => setEditingSop(sop)}
                                     className="cursor-pointer font-medium text-stone-700 text-xs"

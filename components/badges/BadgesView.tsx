@@ -159,7 +159,7 @@ export default function BadgesView({
 
   if (isLoading) {
     return (
-      <div className="p-6 md:p-8 w-full space-y-8 animate-in fade-in duration-500">
+      <div className="w-full space-y-6">
         <div className="space-y-3">
           <Skeleton className="h-8 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
@@ -179,21 +179,12 @@ export default function BadgesView({
   }
 
   return (
-    <div className="p-6 md:p-8 w-full space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="p-6 md:p-8 w-full space-y-8">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="flex items-center gap-2 mb-1">
-            <Badge className="bg-amber-50 text-amber-700 border border-amber-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
-              Recognition
-            </Badge>
-            <span className="text-stone-300">•</span>
-            <span className="text-xs font-semibold text-stone-400 uppercase tracking-widest">
-              Achievements
-            </span>
-          </div>
-          <h1 className="text-xl font-semibold tracking-tight text-brand-700">
-            {isHR ? "Organization Badges" : "My Badges"}
+          <h1 className="text-xl font-semibold text-stone-900">
+            {isHR ? "Badges" : "My badges"}
           </h1>
           <p className="text-sm text-stone-500 font-medium max-w-2xl mt-1">
             {isHR
@@ -230,7 +221,7 @@ export default function BadgesView({
             <Award className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
               SOP Completions
             </p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">
@@ -244,7 +235,7 @@ export default function BadgesView({
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
               Custom Recognition
             </p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">
@@ -258,7 +249,7 @@ export default function BadgesView({
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-wide leading-none">
               Latest Awarded
             </p>
             <h3 className="text-lg font-semibold text-stone-800 mt-1">
@@ -318,7 +309,7 @@ export default function BadgesView({
                   >
                     <div className="p-5 flex-1 flex flex-col gap-4">
                       <div className="flex items-start justify-between gap-3">
-                        <div className={`p-3 rounded-xl border ${style.iconBg}`}>
+                        <div className={`p-3 rounded-lg border ${style.iconBg}`}>
                           {renderBadgeIcon(item.badge.icon)}
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -419,7 +410,7 @@ export default function BadgesView({
                       className="border border-stone-200 p-5 bg-white rounded flex flex-col justify-between gap-4"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className={`p-2.5 rounded-xl border ${style.iconBg}`}>
+                        <div className={`p-2.5 rounded-lg border ${style.iconBg}`}>
                           {renderBadgeIcon(b.icon, "w-5 h-5")}
                         </div>
                         <div className="flex items-center gap-2">

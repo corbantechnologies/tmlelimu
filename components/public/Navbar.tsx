@@ -62,7 +62,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-stone-950 border-b border-white/10 md:hidden animate-in slide-in-from-top-2 duration-200 shadow-2xl">
+        <div className="absolute top-full left-0 w-full bg-stone-950 border-b border-white/10 md:hidden shadow-sm">
           <div className="px-6 pt-4 pb-8 space-y-4">
             {navLinks.map((link) => (
               <Link

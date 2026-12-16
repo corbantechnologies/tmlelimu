@@ -86,19 +86,19 @@ export default function ActivateAccount() {
           <div className="space-y-4 pt-6 border-t border-white/10">
             <h4 className="text-xs font-bold text-white/60 uppercase tracking-wider">Platform Capabilities</h4>
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col gap-1">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-3 flex flex-col gap-1">
                 <span className="text-brand-400 font-bold">Employee Portal</span>
                 <span className="text-white/60">Complete courses & track progress</span>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col gap-1">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-3 flex flex-col gap-1">
                 <span className="text-amber-400 font-bold">Manager View</span>
                 <span className="text-white/60">Monitor team compliance</span>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col gap-1">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-3 flex flex-col gap-1">
                 <span className="text-blue-400 font-bold">Trainer Center</span>
                 <span className="text-white/60">Manage content & assessments</span>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col gap-1">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-3 flex flex-col gap-1">
                 <span className="text-purple-400 font-bold">HR Console</span>
                 <span className="text-white/60">Full organizational overview</span>
               </div>
@@ -109,7 +109,7 @@ export default function ActivateAccount() {
 
       {/* Right Column: Activate Account Form */}
       <div className="flex-grow md:w-1/2 flex items-center justify-center p-8 bg-stone-50 overflow-y-auto">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-stone-200 p-8 shadow-xl relative my-8">
+        <div className="w-full max-w-md bg-white rounded-lg border border-stone-200 p-8 shadow-sm relative my-8">
           
           {/* Logo Header for Mobile */}
           <div className="flex md:hidden items-center gap-3 mb-6 justify-center">
@@ -140,7 +140,7 @@ export default function ActivateAccount() {
                   onBlur={formik.handleBlur}
                   value={formik.values.password}
                   placeholder="••••••••"
-                  className="w-full bg-white border border-stone-200 focus:border-brand-700 rounded-xl py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-stone-400"
+                  className="w-full bg-white border border-stone-200 focus:border-brand-700 rounded-lg py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-stone-400"
                 />
                 <Lock className="absolute left-4 top-3.5 w-4 h-4 text-stone-400 pointer-events-none" />
                 <button
@@ -171,7 +171,7 @@ export default function ActivateAccount() {
                   onBlur={formik.handleBlur}
                   value={formik.values.password_confirmation}
                   placeholder="••••••••"
-                  className="w-full bg-white border border-stone-200 focus:border-brand-700 rounded-xl py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-stone-400"
+                  className="w-full bg-white border border-stone-200 focus:border-brand-700 rounded-lg py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-stone-400"
                 />
                 <Lock className="absolute left-4 top-3.5 w-4 h-4 text-stone-400 pointer-events-none" />
                 <button
@@ -192,7 +192,7 @@ export default function ActivateAccount() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-4"
+              className="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded-lg transition-all shadow-md hover:shadow-sm flex items-center justify-center gap-2 mt-4"
             >
               {loading ? (
                 <>

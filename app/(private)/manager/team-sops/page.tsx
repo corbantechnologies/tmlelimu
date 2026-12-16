@@ -129,25 +129,25 @@ export default function TeamSopsPage() {
   };
 
   return (
-    <div className="p-8 mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="w-full space-y-6">
       {/* Header & Management Controls */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-brand-700">Team SOP Library</h1>
-          <p className="text-stone-500 font-medium mt-1">
-            Managing standard operating procedures and documentation for your teams
+          <h1 className="text-xl font-semibold text-stone-900">Team SOPs</h1>
+          <p className="mt-1 text-sm text-stone-600">
+            SOPs and categories for the teams you manage
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="bg-brand-700 hover:bg-brand-800 text-white rounded px-6 shadow-md transition-all gap-2 h-11">
+              <Button>
                 <PlusCircle className="w-4 h-4" />
-                Management Actions
+                New
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 rounded shadow-xl border-stone-100">
+            <DropdownMenuContent align="end" className="w-56 rounded shadow-sm border-stone-100">
               <DropdownMenuItem onClick={() => setIsCreateOpen(true)} className="cursor-pointer font-medium py-2">
                 <Plus className="mr-2 h-4 w-4 text-brand-600" />
                 Upload New SOP
@@ -170,7 +170,7 @@ export default function TeamSopsPage() {
             <h2 className="text-xl font-semibold text-brand-700">Operational Documents</h2>
           </div>
 
-          <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-sm rounded overflow-hidden bg-white">
             <SOPSTable
               data={paginatedSops}
               isLoading={isLoading}
@@ -209,7 +209,7 @@ export default function TeamSopsPage() {
               ))
             ) : categoriesData && categoriesData.length > 0 ? (
               categoriesData.map((category: Category) => (
-                <Card key={category.id} className="border-stone-100 overflow-hidden hover:shadow-lg transition-all rounded group">
+                <Card key={category.id} className="border-stone-100 overflow-hidden hover:shadow-sm transition-all rounded group">
                   <div className="p-4">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2 min-w-0">
@@ -247,7 +247,7 @@ export default function TeamSopsPage() {
                     {category.description && (
                       <p className="text-[11px] text-stone-500 line-clamp-2 mb-2 leading-relaxed italic">{category.description}</p>
                     )}
-                    <p className="text-[9px] text-stone-400 font-semibold tracking-widest uppercase opacity-60">REF: {category.reference.slice(0, 8)}</p>
+                    <p className="text-[9px] text-stone-400 font-semibold tracking-wide uppercase opacity-60">REF: {category.reference.slice(0, 8)}</p>
                   </div>
                 </Card>
               ))

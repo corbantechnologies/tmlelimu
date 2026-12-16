@@ -27,7 +27,7 @@ export default function PDFViewer({
   handlePageChange
 }: PDFViewerProps) {
   return (
-    <div className="flex-1 bg-stone-50 rounded-2xl shadow-inner border border-stone-200 overflow-hidden flex flex-col relative">
+    <div className="flex-1 bg-stone-50 rounded-lg shadow-inner border border-stone-200 overflow-hidden flex flex-col relative">
       <div className="flex-1 overflow-auto flex justify-center p-4">
         <Document
           file={
@@ -51,7 +51,7 @@ export default function PDFViewer({
           {numPages > 0 && (
             <Page 
               pageNumber={pageNumber} 
-              className="shadow-xl rounded-lg overflow-hidden bg-white"
+              className="shadow-sm rounded-lg overflow-hidden bg-white"
               renderTextLayer={true}
               renderAnnotationLayer={true}
               width={windowWidth}
@@ -72,7 +72,7 @@ export default function PDFViewer({
           </button>
           
           <div className="flex items-center gap-2 px-2">
-            <span className="text-xs font-bold text-stone-600 uppercase tracking-widest">
+            <span className="text-xs font-bold text-stone-600 uppercase tracking-wide">
               Page {pageNumber} of {numPages || '-'}
             </span>
             {isUpdatingProgress && <Loader2 className="w-3 h-3 animate-spin text-brand-700" />}
