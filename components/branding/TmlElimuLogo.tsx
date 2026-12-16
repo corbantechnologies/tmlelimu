@@ -10,7 +10,7 @@ export default function TmlElimuLogo({ className = "w-8 h-8", ...props }: React.
       fill="none"
     >
       {/* Emerald Background */}
-      <rect width="100" height="100" rx="22" fill="#004d40" />
+      <rect width="100" height="100" rx="22" fill="#2a2d7b" />
       
       {/* Stylized 'T' */}
       <path
@@ -19,7 +19,7 @@ export default function TmlElimuLogo({ className = "w-8 h-8", ...props }: React.
       />
       
       {/* Amber Accent Dot (for 'E' / Elimu / Growth) */}
-      <circle cx="67" cy="67" r="10" fill="#d97706" />
+      <circle cx="67" cy="67" r="10" fill="#e20715" />
     </svg>
   );
 }

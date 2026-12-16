@@ -88,7 +88,7 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
       <div className="flex items-center justify-between pt-2 pb-2">
         <div className="space-y-0.5">
           <Label>Active Status</Label>
-          <div className="text-sm text-zinc-500">
+          <div className="text-sm text-stone-500">
             Determine if this department is currently active
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
           checked={formik.values.is_active}
           onCheckedChange={(checked) => formik.setFieldValue("is_active", checked)}
           disabled={isPending}
-          className="data-[state=checked]:bg-[#004d40]"
+          className="data-[state=checked]:bg-brand-700"
         />
       </div>
 
@@ -113,7 +113,7 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
         )}
         <Button
           type="submit"
-          className="bg-[#004d40] hover:bg-[#004d40]/90 text-white"
+          className="bg-brand-700 hover:bg-brand-700/90 text-white"
           disabled={isPending || !formik.values.name}
         >
           {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

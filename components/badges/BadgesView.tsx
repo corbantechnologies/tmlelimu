@@ -61,9 +61,9 @@ const COLOR_STYLES: Record<
   { iconBg: string; borderHover: string; pill: string }
 > = {
   emerald: {
-    iconBg: "bg-emerald-50 text-[#004d40] border-emerald-100",
-    borderHover: "hover:border-emerald-200",
-    pill: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    iconBg: "bg-brand-50 text-brand-700 border-brand-100",
+    borderHover: "hover:border-brand-200",
+    pill: "bg-brand-50 text-brand-700 border-brand-200",
   },
   amber: {
     iconBg: "bg-amber-50 text-amber-600 border-amber-100",
@@ -187,15 +187,15 @@ export default function BadgesView({
             <Badge className="bg-amber-50 text-amber-700 border border-amber-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
               Recognition
             </Badge>
-            <span className="text-zinc-300">•</span>
-            <span className="text-xs font-semibold text-zinc-400 uppercase tracking-widest">
+            <span className="text-stone-300">•</span>
+            <span className="text-xs font-semibold text-stone-400 uppercase tracking-widest">
               Achievements
             </span>
           </div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#004d40]">
+          <h1 className="text-xl font-semibold tracking-tight text-brand-700">
             {isHR ? "Organization Badges" : "My Badges"}
           </h1>
-          <p className="text-sm text-zinc-500 font-medium max-w-2xl mt-1">
+          <p className="text-sm text-stone-500 font-medium max-w-2xl mt-1">
             {isHR
               ? "Review SOP completion badges across staff, create custom recognition badges, and reward team contributions."
               : "Badges earned automatically by completing assigned SOPs as well as custom recognition badges awarded by HR."}
@@ -207,14 +207,14 @@ export default function BadgesView({
             <Button
               variant="outline"
               onClick={() => setIsCreateOpen(true)}
-              className="border-zinc-200 text-zinc-700 hover:text-[#004d40]"
+              className="border-stone-200 text-stone-700 hover:text-brand-700"
             >
               <PlusCircle className="w-4 h-4 mr-2" />
               Create Custom Badge
             </Button>
             <Button
               onClick={() => setIsAwardOpen(true)}
-              className="bg-[#004d40] hover:bg-[#00332b] text-white"
+              className="bg-brand-700 hover:bg-brand-800 text-white"
             >
               <Gift className="w-4 h-4 mr-2" />
               Award Badge
@@ -225,43 +225,43 @@ export default function BadgesView({
 
       {/* Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-zinc-200 rounded p-4 shadow-sm flex items-center gap-3.5">
-          <div className="p-2.5 rounded bg-emerald-50 text-[#004d40]">
+        <div className="bg-white border border-stone-200 rounded p-4 shadow-sm flex items-center gap-3.5">
+          <div className="p-2.5 rounded bg-brand-50 text-brand-700">
             <Award className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest leading-none">
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">
               SOP Completions
             </p>
-            <h3 className="text-lg font-semibold text-zinc-800 mt-1">
+            <h3 className="text-lg font-semibold text-stone-800 mt-1">
               {completionCount} Earned
             </h3>
           </div>
         </div>
 
-        <div className="bg-white border border-zinc-200 rounded p-4 shadow-sm flex items-center gap-3.5">
+        <div className="bg-white border border-stone-200 rounded p-4 shadow-sm flex items-center gap-3.5">
           <div className="p-2.5 rounded bg-amber-50 text-amber-600">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest leading-none">
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">
               Custom Recognition
             </p>
-            <h3 className="text-lg font-semibold text-zinc-800 mt-1">
+            <h3 className="text-lg font-semibold text-stone-800 mt-1">
               {customCount} Awarded
             </h3>
           </div>
         </div>
 
-        <div className="bg-white border border-zinc-200 rounded p-4 shadow-sm flex items-center gap-3.5">
-          <div className="p-2.5 rounded bg-zinc-100 text-zinc-700">
+        <div className="bg-white border border-stone-200 rounded p-4 shadow-sm flex items-center gap-3.5">
+          <div className="p-2.5 rounded bg-stone-100 text-stone-700">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest leading-none">
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">
               Latest Awarded
             </p>
-            <h3 className="text-lg font-semibold text-zinc-800 mt-1">
+            <h3 className="text-lg font-semibold text-stone-800 mt-1">
               {latestBadgeDate}
             </h3>
           </div>
@@ -281,7 +281,7 @@ export default function BadgesView({
             <div />
           )}
 
-          <div className="flex items-center gap-1 bg-zinc-200/50 p-1 rounded border border-zinc-200/50 self-start">
+          <div className="flex items-center gap-1 bg-stone-200/50 p-1 rounded border border-stone-200/50 self-start">
             {(
               [
                 { id: "all", label: "All" },
@@ -294,8 +294,8 @@ export default function BadgesView({
                 onClick={() => setFilterType(opt.id)}
                 className={`px-3 py-1.5 rounded text-[10px] font-semibold uppercase tracking-wider transition-all ${
                   filterType === opt.id
-                    ? "bg-white text-zinc-900 shadow-sm"
-                    : "text-zinc-500 hover:text-zinc-700"
+                    ? "bg-white text-stone-900 shadow-sm"
+                    : "text-stone-500 hover:text-stone-700"
                 }`}
               >
                 {opt.label}
@@ -314,7 +314,7 @@ export default function BadgesView({
                 return (
                   <Card
                     key={item.id}
-                    className={`border border-zinc-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden bg-white rounded ${style.borderHover}`}
+                    className={`border border-stone-200 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden bg-white rounded ${style.borderHover}`}
                   >
                     <div className="p-5 flex-1 flex flex-col gap-4">
                       <div className="flex items-start justify-between gap-3">
@@ -331,7 +331,7 @@ export default function BadgesView({
                           {isHR && isCustom && (
                             <button
                               onClick={() => handleRevokeAwarded(item.reference)}
-                              className="p-1 text-zinc-400 hover:text-red-600 transition-colors"
+                              className="p-1 text-stone-400 hover:text-red-600 transition-colors"
                               title="Revoke custom badge"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -341,39 +341,39 @@ export default function BadgesView({
                       </div>
 
                       <div className="space-y-1">
-                        <h3 className="text-sm font-semibold text-zinc-900">
+                        <h3 className="text-sm font-semibold text-stone-900">
                           {item.badge.name}
                         </h3>
                         {isHR && (
-                          <p className="text-xs font-medium text-[#004d40]">
+                          <p className="text-xs font-medium text-brand-700">
                             {item.user.first_name} {item.user.last_name} (
                             {item.user.email})
                           </p>
                         )}
                         {item.sop && (
-                          <p className="text-xs font-medium text-zinc-700 flex items-center gap-1.5 pt-0.5">
-                            <BookOpen className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                          <p className="text-xs font-medium text-stone-700 flex items-center gap-1.5 pt-0.5">
+                            <BookOpen className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                             <span className="truncate">{item.sop.title}</span>
                           </p>
                         )}
                       </div>
 
-                      <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed flex-1">
+                      <p className="text-xs text-stone-500 line-clamp-2 leading-relaxed flex-1">
                         {item.reason ||
                           item.badge.description ||
                           "Awarded for SOP mastery."}
                       </p>
 
-                      <div className="pt-3 border-t border-zinc-100 flex flex-col gap-1 text-[10px] text-zinc-400 font-semibold uppercase tracking-wider">
+                      <div className="pt-3 border-t border-stone-100 flex flex-col gap-1 text-[10px] text-stone-400 font-semibold uppercase tracking-wider">
                         <div className="flex justify-between items-center">
                           <span>Awarded</span>
-                          <span className="text-zinc-600 font-medium">
+                          <span className="text-stone-600 font-medium">
                             {new Date(item.awarded_at).toLocaleDateString()}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
                           <span>Badge Code</span>
-                          <span className="text-zinc-600 font-mono font-medium">
+                          <span className="text-stone-600 font-mono font-medium">
                             {item.code}
                           </span>
                         </div>
@@ -384,15 +384,15 @@ export default function BadgesView({
               })}
             </div>
           ) : (
-            <div className="bg-zinc-50/50 border-2 border-dashed border-zinc-200 rounded p-16 text-center space-y-4 max-w-3xl mx-auto">
-              <div className="w-16 h-16 bg-white rounded shadow-sm border border-zinc-100 flex items-center justify-center text-zinc-400 mx-auto">
+            <div className="bg-stone-50/50 border-2 border-dashed border-stone-200 rounded p-16 text-center space-y-4 max-w-3xl mx-auto">
+              <div className="w-16 h-16 bg-white rounded shadow-sm border border-stone-100 flex items-center justify-center text-stone-400 mx-auto">
                 <Award className="w-8 h-8" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-sm font-semibold text-zinc-900">
+                <h3 className="text-sm font-semibold text-stone-900">
                   No Badges Yet
                 </h3>
-                <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+                <p className="text-xs text-stone-500 max-w-sm mx-auto">
                   Complete any assigned SOP (PDF, video, or audio) to earn your
                   first completion badge.
                 </p>
@@ -416,7 +416,7 @@ export default function BadgesView({
                   return (
                     <Card
                       key={b.reference}
-                      className="border border-zinc-200 p-5 bg-white rounded flex flex-col justify-between gap-4"
+                      className="border border-stone-200 p-5 bg-white rounded flex flex-col justify-between gap-4"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className={`p-2.5 rounded-xl border ${style.iconBg}`}>
@@ -438,7 +438,7 @@ export default function BadgesView({
                               onClick={() =>
                                 handleDeactivateCatalogBadge(b.reference)
                               }
-                              className="p-1 text-zinc-400 hover:text-red-600"
+                              className="p-1 text-stone-400 hover:text-red-600"
                               title="Deactivate badge"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -447,14 +447,14 @@ export default function BadgesView({
                         </div>
                       </div>
                       <div className="space-y-1">
-                        <h4 className="text-sm font-semibold text-zinc-900">
+                        <h4 className="text-sm font-semibold text-stone-900">
                           {b.name}
                         </h4>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-stone-500">
                           {b.description || "No description"}
                         </p>
                       </div>
-                      <p className="text-[10px] font-mono text-zinc-400 uppercase">
+                      <p className="text-[10px] font-mono text-stone-400 uppercase">
                         {b.code}
                       </p>
                     </Card>
@@ -471,7 +471,7 @@ export default function BadgesView({
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogContent className="sm:max-w-lg rounded">
               <DialogHeader>
-                <DialogTitle className="text-[#004d40]">
+                <DialogTitle className="text-brand-700">
                   Create Custom Badge
                 </DialogTitle>
                 <DialogDescription>
@@ -485,7 +485,7 @@ export default function BadgesView({
           <Dialog open={isAwardOpen} onOpenChange={setIsAwardOpen}>
             <DialogContent className="sm:max-w-lg rounded">
               <DialogHeader>
-                <DialogTitle className="text-[#004d40]">
+                <DialogTitle className="text-brand-700">
                   Award Badge to Employee
                 </DialogTitle>
                 <DialogDescription>

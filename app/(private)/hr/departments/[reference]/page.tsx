@@ -276,8 +276,8 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
   if (!department) {
     return (
       <div className="p-8 mx-auto text-center space-y-4">
-        <Building2 className="mx-auto h-12 w-12 text-zinc-300" />
-        <h2 className="text-lg font-semibold text-zinc-700">Department Not Found</h2>
+        <Building2 className="mx-auto h-12 w-12 text-stone-300" />
+        <h2 className="text-lg font-semibold text-stone-700">Department Not Found</h2>
         <Button onClick={() => router.back()} variant="outline">Go Back</Button>
       </div>
     );
@@ -292,31 +292,31 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         </Button>
         <div className="flex-1">
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-semibold text-[#004d40] uppercase tracking-tight">{department.name}</h1>
-            <Badge variant="outline" className={department.is_active ? 'bg-emerald-50 text-emerald-700 border-emerald-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded' : 'bg-red-50 text-red-700 border-red-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded'}>
+            <h1 className="text-xl font-semibold text-brand-700 uppercase tracking-tight">{department.name}</h1>
+            <Badge variant="outline" className={department.is_active ? 'bg-brand-50 text-brand-700 border-brand-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded' : 'bg-red-50 text-red-700 border-red-200 uppercase text-[10px] font-semibold px-2.5 py-0.5 rounded'}>
               {department.is_active ? 'Active' : 'Inactive'}
             </Badge>
           </div>
-          {department.email && <p className="text-zinc-500 font-medium">Department: {department.email}</p>}
+          {department.email && <p className="text-stone-500 font-medium">Department: {department.email}</p>}
         </div>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              className="border-[#004d40]/20 text-[#004d40] hover:bg-emerald-50 rounded px-6 font-semibold"
+              className="border-brand-700/20 text-brand-700 hover:bg-brand-50 rounded px-6 font-semibold"
             >
               Actions
               <ChevronDown className="ml-2 h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 p-1 rounded shadow-xl border-zinc-200">
+          <DropdownMenuContent align="end" className="w-56 p-1 rounded shadow-xl border-stone-200">
             <DropdownMenuItem onClick={() => setIsUpdateOpen(true)} className="cursor-pointer font-semibold py-2">
               <Pencil className="mr-2 h-4 w-4" />
               Edit Department
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => setIsAddSopOpen(true)} className="cursor-pointer font-semibold py-2 text-[#004d40] focus:text-[#004d40] focus:bg-emerald-50">
+            <DropdownMenuItem onClick={() => setIsAddSopOpen(true)} className="cursor-pointer font-semibold py-2 text-brand-700 focus:text-brand-700 focus:bg-brand-50">
               <Plus className="mr-2 h-4 w-4" />
               Associate SOP
             </DropdownMenuItem>
@@ -328,40 +328,40 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         {/* Main Details and Staff Management */}
         <div className="lg:col-span-2 space-y-8">
           {/* Department Information */}
-          <div className="bg-white rounded border border-zinc-200 shadow-sm p-6 space-y-6">
-            <h2 className="text-xl font-semibold text-zinc-900 flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-[#004d40]" />
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
+            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+              <Building2 className="h-5 w-5 text-brand-700" />
               Department Information
             </h2>
 
             <div className="space-y-4">
               <div>
-                <h3 className="text-sm font-medium text-zinc-500 mb-1">Description</h3>
-                <p className="text-zinc-900">{department.description || "No description provided."}</p>
+                <h3 className="text-sm font-medium text-stone-500 mb-1">Description</h3>
+                <p className="text-stone-900">{department.description || "No description provided."}</p>
               </div>
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-100">
+              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-stone-100">
                 <div>
-                  <h3 className="text-sm font-medium text-zinc-500 mb-1">Department Code</h3>
-                  <p className="text-zinc-900 font-mono">{department.code || "N/A"}</p>
+                  <h3 className="text-sm font-medium text-stone-500 mb-1">Department Code</h3>
+                  <p className="text-stone-900 font-mono">{department.code || "N/A"}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-medium text-zinc-500 mb-1">Created At</h3>
-                  <p className="text-zinc-900">{new Date(department.created_at).toLocaleDateString()}</p>
+                  <h3 className="text-sm font-medium text-stone-500 mb-1">Created At</h3>
+                  <p className="text-stone-900">{new Date(department.created_at).toLocaleDateString()}</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Staff Allocation */}
-          <div className="bg-white rounded border border-zinc-200 shadow-sm p-6 space-y-6">
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-zinc-900 flex items-center gap-2">
-                <Users className="h-5 w-5 text-[#004d40]" />
+              <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+                <Users className="h-5 w-5 text-brand-700" />
                 Staff Members ({department.staff?.length || 0})
               </h2>
               <Button
                 onClick={handleAddStaffClick}
-                className="bg-[#004d40] hover:bg-[#00332b] text-white rounded shadow-sm gap-2"
+                className="bg-brand-700 hover:bg-brand-800 text-white rounded shadow-sm gap-2"
                 size="sm"
               >
                 <UserPlus className="h-4 w-4" />
@@ -372,14 +372,14 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             {/* Current Staff List */}
             <div className="space-y-2 max-h-[400px] overflow-y-auto pr-2">
               {employees?.filter(e => department.staff?.includes(e.email)).map(user => (
-                <div key={user.reference} className="flex items-center justify-between p-3 rounded border border-zinc-100 bg-zinc-50/50 group hover:border-[#004d40]/30 transition-colors">
+                <div key={user.reference} className="flex items-center justify-between p-3 rounded border border-stone-100 bg-stone-50/50 group hover:border-brand-700/30 transition-colors">
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded bg-emerald-100 flex items-center justify-center text-[#004d40] font-semibold text-sm">
+                    <div className="h-8 w-8 rounded bg-brand-100 flex items-center justify-center text-brand-700 font-semibold text-sm">
                       {user.first_name?.[0]}{user.last_name?.[0]}
                     </div>
                     <div>
-                      <p className="font-medium text-sm text-zinc-900">{user.first_name} {user.last_name}</p>
-                      <p className="text-xs text-zinc-500">{user.email}</p>
+                      <p className="font-medium text-sm text-stone-900">{user.first_name} {user.last_name}</p>
+                      <p className="text-xs text-stone-500">{user.email}</p>
                     </div>
                   </div>
                   <Button
@@ -387,7 +387,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                     size="icon"
                     onClick={() => handleRemoveStaff(user.email)}
                     disabled={removingStaffId === user.email}
-                    className="h-8 w-8 text-zinc-400 hover:text-red-600 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="h-8 w-8 text-stone-400 hover:text-red-600 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
                     title="Remove staff"
                   >
                     {removingStaffId === user.email ? (
@@ -399,7 +399,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                 </div>
               ))}
               {(!department.staff || department.staff.length === 0) && (
-                <div className="text-center p-6 border border-dashed rounded border-zinc-200 text-zinc-500">
+                <div className="text-center p-6 border border-dashed rounded border-stone-200 text-stone-500">
                   No staff members currently assigned to this department.
                 </div>
               )}
@@ -407,15 +407,15 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
           </div>
 
           {/* Associated SOPs Table Card */}
-          <div className="bg-white rounded border border-zinc-200 shadow-sm overflow-hidden min-h-[400px]">
-            <div className="p-6 border-b border-zinc-100 flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-zinc-900 flex items-center gap-2">
-                <Files className="h-5 w-5 text-[#004d40]" />
+          <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden min-h-[400px]">
+            <div className="p-6 border-b border-stone-100 flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+                <Files className="h-5 w-5 text-brand-700" />
                 Associated SOPs ({(department.sops_detail || []).length})
               </h2>
               <Button
                 onClick={() => setIsAddSopOpen(true)}
-                className="bg-[#004d40] hover:bg-[#00332b] text-white rounded shadow-sm gap-2"
+                className="bg-brand-700 hover:bg-brand-800 text-white rounded shadow-sm gap-2"
                 size="sm"
               >
                 <Plus className="h-4 w-4" />
@@ -444,8 +444,8 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         {/* Sidebar */}
         <div className="space-y-8">
           {/* Department Head Assignment */}
-          <div className="bg-white rounded border border-zinc-200 shadow-sm p-6 space-y-6">
-            <h2 className="text-xl font-semibold text-zinc-900 flex items-center gap-2">
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
+            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
               <Shield className="h-5 w-5 text-amber-600" />
               Department Head
             </h2>
@@ -462,13 +462,13 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded border border-dashed border-zinc-200 bg-zinc-50 text-center text-sm text-zinc-500">
+                <div className="p-4 rounded border border-dashed border-stone-200 bg-stone-50 text-center text-sm text-stone-500">
                   No department head assigned
                 </div>
               )}
 
-              <div className="pt-4 border-t border-zinc-100 space-y-3">
-                <label className="text-sm font-medium text-zinc-700">Assign New Head</label>
+              <div className="pt-4 border-t border-stone-100 space-y-3">
+                <label className="text-sm font-medium text-stone-700">Assign New Head</label>
                 <div className="flex flex-col gap-3">
                   <Select value={selectedHead} onValueChange={setSelectedHead}>
                     <SelectTrigger>
@@ -501,7 +501,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
       <Dialog open={isUpdateOpen} onOpenChange={setIsUpdateOpen}>
         <DialogContent className="sm:max-w-[500px] rounded">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-[#004d40]">Edit Department Details</DialogTitle>
+            <DialogTitle className="text-lg font-semibold text-brand-700">Edit Department Details</DialogTitle>
             <DialogDescription className="font-medium">
               Update general information for {department.name}.
             </DialogDescription>
@@ -518,7 +518,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
       <Dialog open={isAddSopOpen} onOpenChange={setIsAddSopOpen}>
         <DialogContent className="sm:max-w-md rounded border-none shadow-2xl">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-[#004d40]">Add SOPs to {department.name}</DialogTitle>
+            <DialogTitle className="text-lg font-semibold text-brand-700">Add SOPs to {department.name}</DialogTitle>
             <DialogDescription className="font-medium">
               Select available SOPs to associate with this department.
             </DialogDescription>
@@ -530,15 +530,15 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                 placeholder="Filter available SOPs..."
                 value={addSearch}
                 onChange={(e) => setAddSearch(e.target.value)}
-                className="pl-10 h-11 rounded border-zinc-200 focus:border-[#004d40] transition-all bg-zinc-50 group-focus-within:bg-white"
+                className="pl-10 h-11 rounded border-stone-200 focus:border-brand-700 transition-all bg-stone-50 group-focus-within:bg-white"
               />
-              <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 transition-colors group-focus-within:text-[#004d40]" />
+              <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 transition-colors group-focus-within:text-brand-700" />
             </div>
 
-            <div className="max-h-80 overflow-y-auto space-y-2 border border-zinc-100 rounded p-4 bg-zinc-50/50">
+            <div className="max-h-80 overflow-y-auto space-y-2 border border-stone-100 rounded p-4 bg-stone-50/50">
               {availableSops.length > 0 ? (
                 availableSops.map((sop) => (
-                  <div key={sop.id} className="flex items-center space-x-3 p-3 hover:bg-white rounded transition-all border border-transparent hover:border-zinc-100 group shadow-sm hover:shadow-md">
+                  <div key={sop.id} className="flex items-center space-x-3 p-3 hover:bg-white rounded transition-all border border-transparent hover:border-stone-100 group shadow-sm hover:shadow-md">
                     <Checkbox
                       id={`sop-${sop.id}`}
                       checked={selectedSops.includes(sop.title)}
@@ -549,11 +549,11 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                           setSelectedSops(selectedSops.filter(id => id !== sop.title));
                         }
                       }}
-                      className="rounded border-zinc-300 data-[state=checked]:bg-[#004d40] data-[state=checked]:border-[#004d40]"
+                      className="rounded border-stone-300 data-[state=checked]:bg-brand-700 data-[state=checked]:border-brand-700"
                     />
                     <Label
                       htmlFor={`sop-${sop.id}`}
-                      className="text-sm font-semibold text-zinc-700 leading-none cursor-pointer flex-1 py-1"
+                      className="text-sm font-semibold text-stone-700 leading-none cursor-pointer flex-1 py-1"
                     >
                       {sop.title}
                     </Label>
@@ -561,8 +561,8 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                 ))
               ) : (
                 <div className="py-12 text-center space-y-2">
-                  <Files className="mx-auto h-8 w-8 text-zinc-300" />
-                  <p className="text-zinc-500 font-semibold text-sm">
+                  <Files className="mx-auto h-8 w-8 text-stone-300" />
+                  <p className="text-stone-500 font-semibold text-sm">
                     {allSopsData ? "No matching available SOPs found." : "Loading availability..."}
                   </p>
                 </div>
@@ -575,7 +575,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             <Button
               onClick={handleAddSopsToDepartment}
               disabled={selectedSops.length === 0 || isAddingSops}
-              className="bg-[#004d40] hover:bg-[#00332b] text-white rounded font-semibold px-8 shadow-lg shadow-emerald-200/50"
+              className="bg-brand-700 hover:bg-brand-800 text-white rounded font-semibold px-8 shadow-lg shadow-brand-200/50"
             >
               {isAddingSops && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {isAddingSops ? "Adding..." : `Add Selected (${selectedSops.length})`}
@@ -588,7 +588,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
       <Dialog open={isManageStaffOpen} onOpenChange={setIsManageStaffOpen}>
         <DialogContent className="sm:max-w-md rounded border-none shadow-2xl">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-[#004d40]">Add Staff to {department.name}</DialogTitle>
+            <DialogTitle className="text-lg font-semibold text-brand-700">Add Staff to {department.name}</DialogTitle>
             <DialogDescription className="font-medium">
               Select employees to add to this department.
             </DialogDescription>
@@ -600,30 +600,30 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                 placeholder="Search staff by name or email..."
                 value={staffSearch}
                 onChange={(e) => setStaffSearch(e.target.value)}
-                className="pl-10 h-11 rounded border-zinc-200 focus:border-[#004d40] transition-all bg-zinc-50 group-focus-within:bg-white"
+                className="pl-10 h-11 rounded border-stone-200 focus:border-brand-700 transition-all bg-stone-50 group-focus-within:bg-white"
               />
-              <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 transition-colors group-focus-within:text-[#004d40]" />
+              <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 transition-colors group-focus-within:text-brand-700" />
             </div>
 
-            <div className="max-h-[300px] overflow-y-auto space-y-1 border border-zinc-100 rounded p-2 bg-zinc-50/50">
+            <div className="max-h-[300px] overflow-y-auto space-y-1 border border-stone-100 rounded p-2 bg-stone-50/50">
               {availableStaffToAdd.length > 0 ? (
                 availableStaffToAdd.map(user => (
-                  <label key={user.reference} className="flex items-center gap-3 p-3 rounded hover:bg-white cursor-pointer transition-all border border-transparent hover:border-zinc-100 group shadow-sm hover:shadow-md">
+                  <label key={user.reference} className="flex items-center gap-3 p-3 rounded hover:bg-white cursor-pointer transition-all border border-transparent hover:border-stone-100 group shadow-sm hover:shadow-md">
                     <Checkbox
                       checked={selectedStaff.includes(user.email)}
                       onCheckedChange={() => toggleStaff(user.email)}
-                      className="rounded border-zinc-300 data-[state=checked]:bg-[#004d40] data-[state=checked]:border-[#004d40]"
+                      className="rounded border-stone-300 data-[state=checked]:bg-brand-700 data-[state=checked]:border-brand-700"
                     />
                     <div>
-                      <p className="font-medium text-sm text-zinc-900 group-hover:text-[#004d40] transition-colors">{user.first_name} {user.last_name}</p>
-                      <p className="text-xs text-zinc-500">{user.email}</p>
+                      <p className="font-medium text-sm text-stone-900 group-hover:text-brand-700 transition-colors">{user.first_name} {user.last_name}</p>
+                      <p className="text-xs text-stone-500">{user.email}</p>
                     </div>
                   </label>
                 ))
               ) : (
                 <div className="py-8 text-center space-y-2">
-                  <Users className="mx-auto h-8 w-8 text-zinc-300" />
-                  <p className="text-zinc-500 font-semibold text-sm">
+                  <Users className="mx-auto h-8 w-8 text-stone-300" />
+                  <p className="text-stone-500 font-semibold text-sm">
                     {employees ? "No available staff found." : "Loading staff..."}
                   </p>
                 </div>
@@ -636,7 +636,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             <Button
               onClick={handleAddStaff}
               disabled={selectedStaff.length === 0 || isAddingStaff}
-              className="bg-[#004d40] hover:bg-[#00332b] text-white rounded font-semibold px-8 shadow-lg shadow-emerald-200/50"
+              className="bg-brand-700 hover:bg-brand-800 text-white rounded font-semibold px-8 shadow-lg shadow-brand-200/50"
             >
               {isAddingStaff && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {isAddingStaff ? "Adding..." : `Add Selected (${selectedStaff.length})`}
@@ -649,7 +649,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
       <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
         <DialogContent className="sm:max-w-md rounded">
           <DialogHeader>
-            <DialogTitle className="text-xl font-semibold text-[#004d40]">Edit SOP Details</DialogTitle>
+            <DialogTitle className="text-xl font-semibold text-brand-700">Edit SOP Details</DialogTitle>
             <DialogDescription className="font-medium">
               Update information for &quot;{editingSop?.title}&quot;
             </DialogDescription>
@@ -672,7 +672,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
       }}>
         <AlertDialogContent className="rounded border-none shadow-2xl">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-xl font-semibold text-zinc-900">
+            <AlertDialogTitle className="text-xl font-semibold text-stone-900">
               {togglingSop?.is_active ? "Deactivate SOP?" : "Activate SOP?"}
             </AlertDialogTitle>
             <AlertDialogDescription className="font-medium">
@@ -682,13 +682,13 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2">
-            <AlertDialogCancel disabled={isToggling} className="rounded border-zinc-200 font-semibold">Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isToggling} className="rounded border-stone-200 font-semibold">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleToggleActiveSop}
               disabled={isToggling}
               className={togglingSop?.is_active
                 ? "bg-amber-600 hover:bg-amber-700 text-white rounded font-semibold px-8 shadow-lg shadow-amber-200/50"
-                : "bg-emerald-600 hover:bg-emerald-700 text-white rounded font-semibold px-8 shadow-lg shadow-emerald-200/50"}
+                : "bg-brand-600 hover:bg-brand-700 text-white rounded font-semibold px-8 shadow-lg shadow-brand-200/50"}
             >
               {isToggling && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {isToggling ? "Updating..." : "Confirm"}
@@ -703,7 +703,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
       }}>
         <AlertDialogContent className="rounded border-none shadow-2xl">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-xl font-semibold text-zinc-900">
+            <AlertDialogTitle className="text-xl font-semibold text-stone-900">
               Remove SOP?
             </AlertDialogTitle>
             <AlertDialogDescription className="font-medium">
@@ -711,7 +711,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2">
-            <AlertDialogCancel disabled={isRemovingSop} className="rounded border-zinc-200 font-semibold">Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isRemovingSop} className="rounded border-stone-200 font-semibold">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmRemoveSop}
               disabled={isRemovingSop}

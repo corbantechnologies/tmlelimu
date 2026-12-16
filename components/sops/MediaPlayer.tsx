@@ -117,10 +117,10 @@ export default function MediaPlayer({
   };
 
   return (
-    <div className="flex-1 bg-zinc-50 rounded-b border-t border-zinc-100 flex flex-col justify-between p-4 md:p-6 gap-4 overflow-y-auto">
+    <div className="flex-1 bg-stone-50 rounded-b border-t border-stone-100 flex flex-col justify-between p-4 md:p-6 gap-4 overflow-y-auto">
       <div className="flex-1 flex flex-col items-center justify-center">
         {type === "video" ? (
-          <div className="w-full max-w-4xl bg-black rounded-xl overflow-hidden shadow-2xl border border-zinc-800">
+          <div className="w-full max-w-4xl bg-black rounded-xl overflow-hidden shadow-2xl border border-stone-800">
             <video
               ref={mediaRef as React.RefObject<HTMLVideoElement>}
               src={src}
@@ -136,15 +136,15 @@ export default function MediaPlayer({
             />
           </div>
         ) : (
-          <div className="w-full max-w-2xl bg-white rounded-2xl border border-zinc-200 shadow-lg p-8 flex flex-col items-center gap-6">
-            <div className="w-20 h-20 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#004d40] shadow-inner">
+          <div className="w-full max-w-2xl bg-white rounded-2xl border border-stone-200 shadow-lg p-8 flex flex-col items-center gap-6">
+            <div className="w-20 h-20 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700 shadow-inner">
               <Headphones className="w-10 h-10" />
             </div>
             <div className="text-center space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400">
                 Audio SOP
               </p>
-              <h3 className="text-base font-semibold text-zinc-900">{title}</h3>
+              <h3 className="text-base font-semibold text-stone-900">{title}</h3>
             </div>
             <audio
               ref={mediaRef as React.RefObject<HTMLAudioElement>}
@@ -163,12 +163,12 @@ export default function MediaPlayer({
       </div>
 
       {/* Compliance Footer */}
-      <div className="max-w-4xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 bg-white border border-zinc-200 rounded-lg px-4 py-2.5 text-xs text-zinc-600">
+      <div className="max-w-4xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-4 py-2.5 text-xs text-stone-600">
         <div className="flex items-center gap-2">
           {isCompleted ? (
             <>
-              <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span className="font-medium text-emerald-700">
+              <CheckCircle className="w-4 h-4 text-brand-600 shrink-0" />
+              <span className="font-medium text-brand-700">
                 Completed — free seeking unlocked for review
               </span>
             </>
@@ -183,7 +183,7 @@ export default function MediaPlayer({
                 ) : (
                   <>
                     Compliance playback: rewind freely or seek up to{" "}
-                    <span className="font-semibold text-zinc-900">
+                    <span className="font-semibold text-stone-900">
                       {formatTime(maxAllowed)}
                     </span>
                   </>
@@ -193,9 +193,9 @@ export default function MediaPlayer({
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-[11px] font-semibold text-zinc-500 shrink-0">
+        <div className="flex items-center gap-3 text-[11px] font-semibold text-stone-500 shrink-0">
           {isUpdatingProgress && (
-            <span className="flex items-center gap-1 text-[#004d40]">
+            <span className="flex items-center gap-1 text-brand-700">
               <Loader2 className="w-3 h-3 animate-spin" /> Saving
             </span>
           )}

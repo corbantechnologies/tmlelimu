@@ -51,23 +51,23 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
   if (!sop) return null;
 
   const renderStaffItem = (staff: StaffMinified) => (
-    <div key={staff.reference} className="flex items-center justify-between p-3 bg-zinc-50 rounded border border-zinc-100 hover:bg-zinc-100/50 transition-colors">
+    <div key={staff.reference} className="flex items-center justify-between p-3 bg-stone-50 rounded border border-stone-100 hover:bg-stone-100/50 transition-colors">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded flex items-center justify-center text-sm font-semibold shadow-inner border bg-zinc-100 text-zinc-700 border-zinc-200">
+        <div className="w-10 h-10 rounded flex items-center justify-center text-sm font-semibold shadow-inner border bg-stone-100 text-stone-700 border-stone-200">
           {staff.first_name?.[0] || "U"}
         </div>
         <div className="flex flex-col">
-          <span className="text-sm font-semibold text-zinc-900 leading-tight">
+          <span className="text-sm font-semibold text-stone-900 leading-tight">
             {staff.first_name} {staff.last_name}
           </span>
-          <span className="text-xs text-zinc-500 font-medium flex items-center gap-1 mt-0.5">
-            <Mail className="w-3 h-3 text-zinc-400" />
+          <span className="text-xs text-stone-500 font-medium flex items-center gap-1 mt-0.5">
+            <Mail className="w-3 h-3 text-stone-400" />
             {staff.email}
           </span>
         </div>
       </div>
       <div>
-        <Badge variant="outline" className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-zinc-50 text-zinc-500 border-zinc-200">
+        <Badge variant="outline" className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-stone-50 text-stone-500 border-stone-200">
           Unread
         </Badge>
       </div>
@@ -77,27 +77,27 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
   const renderProgressItem = (prog: SOPProgress) => {
     const isCompleted = prog.status === "Completed";
     return (
-      <div key={prog.id} className="flex flex-col p-4 bg-zinc-50 rounded border border-zinc-100 hover:bg-zinc-100/50 transition-colors gap-3">
+      <div key={prog.id} className="flex flex-col p-4 bg-stone-50 rounded border border-stone-100 hover:bg-stone-100/50 transition-colors gap-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded flex items-center justify-center text-sm font-semibold shadow-inner border ${
-              isCompleted ? "bg-emerald-100 text-emerald-700 border-emerald-200" : "bg-[#e0f2f1] text-[#004d40] border-[#b2dfdb]"
+              isCompleted ? "bg-brand-100 text-brand-700 border-brand-200" : "bg-brand-100 text-brand-700 border-brand-200"
             }`}>
               {prog.first_name?.[0] || prog.user?.[0]?.toUpperCase() || "U"}
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-zinc-900 leading-tight">
+              <span className="text-sm font-semibold text-stone-900 leading-tight">
                 {prog.first_name} {prog.last_name}
               </span>
-              <span className="text-xs text-zinc-500 font-medium flex items-center gap-1 mt-0.5">
-                <Mail className="w-3 h-3 text-zinc-400" />
+              <span className="text-xs text-stone-500 font-medium flex items-center gap-1 mt-0.5">
+                <Mail className="w-3 h-3 text-stone-400" />
                 {prog.user}
               </span>
             </div>
           </div>
           <div>
             <Badge variant="outline" className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-              isCompleted ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-[#e0f2f1] text-[#004d40] border-[#b2dfdb]"
+              isCompleted ? "bg-brand-50 text-brand-700 border-brand-200" : "bg-brand-100 text-brand-700 border-brand-200"
             }`}>
               {isCompleted ? "Completed" : "Reading"}
             </Badge>
@@ -107,7 +107,7 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
         {/* Progress Bar for In-Progress Status */}
         {!isCompleted && (
           <div className="w-full">
-            <div className="flex justify-between text-[10px] text-zinc-500 font-semibold uppercase tracking-wider mb-1.5">
+            <div className="flex justify-between text-[10px] text-stone-500 font-semibold uppercase tracking-wider mb-1.5">
               <span>
                 {prog.completion_percent ?? prog.max_scroll_percent}% Complete
               </span>
@@ -121,9 +121,9 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
                   : "Reading PDF"}
               </span>
             </div>
-            <div className="w-full bg-zinc-200 rounded-full h-1.5 overflow-hidden">
+            <div className="w-full bg-stone-200 rounded-full h-1.5 overflow-hidden">
               <div 
-                className="bg-[#004d40] h-1.5 rounded-full transition-all duration-500"
+                className="bg-brand-700 h-1.5 rounded-full transition-all duration-500"
                 style={{
                   width: `${Math.min(
                     100,
@@ -141,23 +141,23 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-xl max-h-[85vh] flex flex-col gap-0 p-0 rounded overflow-hidden">
-        <DialogHeader className="p-6 pb-4 bg-white border-b border-zinc-100">
-          <DialogTitle className="text-xl font-semibold text-[#004d40]">
+        <DialogHeader className="p-6 pb-4 bg-white border-b border-stone-100">
+          <DialogTitle className="text-xl font-semibold text-brand-700">
             SOP Tracking & Progress
           </DialogTitle>
-          <DialogDescription className="text-zinc-500 font-medium mt-1.5 line-clamp-1">
-            Tracking employee progress for: <span className="font-semibold text-zinc-700">{sop.title}</span>
+          <DialogDescription className="text-stone-500 font-medium mt-1.5 line-clamp-1">
+            Tracking employee progress for: <span className="font-semibold text-stone-700">{sop.title}</span>
           </DialogDescription>
         </DialogHeader>
 
         {loading ? (
           <div className="flex-1 flex flex-col items-center justify-center h-[400px] gap-2">
-            <Loader2 className="w-8 h-8 animate-spin text-[#004d40]" />
-            <p className="text-sm font-medium text-zinc-500">Loading progress records...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-brand-700" />
+            <p className="text-sm font-medium text-stone-500">Loading progress records...</p>
           </div>
         ) : (
           <Tabs defaultValue="in-progress" className="flex flex-col flex-1 overflow-hidden">
-            <div className="px-6 pt-4 pb-2 bg-zinc-50/50">
+            <div className="px-6 pt-4 pb-2 bg-stone-50/50">
               <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="completed" className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -187,12 +187,12 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center h-48 text-center space-y-3">
-                      <div className="w-12 h-12 rounded bg-zinc-100 flex items-center justify-center">
-                        <CheckCircle2 className="w-6 h-6 text-zinc-400" />
+                      <div className="w-12 h-12 rounded bg-stone-100 flex items-center justify-center">
+                        <CheckCircle2 className="w-6 h-6 text-stone-400" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-zinc-900">No Completions</p>
-                        <p className="text-xs text-zinc-500 max-w-[200px] mx-auto mt-1">No staff members have finished reading this SOP yet.</p>
+                        <p className="text-sm font-semibold text-stone-900">No Completions</p>
+                        <p className="text-xs text-stone-500 max-w-[200px] mx-auto mt-1">No staff members have finished reading this SOP yet.</p>
                       </div>
                     </div>
                   )}
@@ -207,12 +207,12 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center h-48 text-center space-y-3">
-                      <div className="w-12 h-12 rounded bg-zinc-100 flex items-center justify-center">
-                        <BookOpen className="w-6 h-6 text-zinc-400" />
+                      <div className="w-12 h-12 rounded bg-stone-100 flex items-center justify-center">
+                        <BookOpen className="w-6 h-6 text-stone-400" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-zinc-900">No One Currently Reading</p>
-                        <p className="text-xs text-zinc-500 max-w-[200px] mx-auto mt-1">There are no employees partially through this SOP.</p>
+                        <p className="text-sm font-semibold text-stone-900">No One Currently Reading</p>
+                        <p className="text-xs text-stone-500 max-w-[200px] mx-auto mt-1">There are no employees partially through this SOP.</p>
                       </div>
                     </div>
                   )}
@@ -227,12 +227,12 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center h-48 text-center space-y-3">
-                      <div className="w-12 h-12 rounded bg-emerald-50 flex items-center justify-center border border-emerald-100">
-                        <CheckCircle2 className="w-6 h-6 text-emerald-600" />
+                      <div className="w-12 h-12 rounded bg-brand-50 flex items-center justify-center border border-brand-100">
+                        <CheckCircle2 className="w-6 h-6 text-brand-600" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-emerald-700">100% Engagement!</p>
-                        <p className="text-xs text-zinc-500 max-w-[200px] mx-auto mt-1">Every member of the department has started or finished this SOP.</p>
+                        <p className="text-sm font-semibold text-brand-700">100% Engagement!</p>
+                        <p className="text-xs text-stone-500 max-w-[200px] mx-auto mt-1">Every member of the department has started or finished this SOP.</p>
                       </div>
                     </div>
                   )}

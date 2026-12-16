@@ -121,7 +121,7 @@ export default function Navbar() {
   const badgesHref = isTrainer ? "/employee/badges" : isHOD ? "/manager/badges" : `${rolePath}/badges`;
 
   return (
-    <nav className="bg-white border-b border-zinc-200 sticky top-0 z-50">
+    <nav className="bg-white border-b border-stone-200 sticky top-0 z-50">
       <div className=" mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 relative">
           {/* Left side: Logo */}
@@ -131,10 +131,10 @@ export default function Navbar() {
                 <Image src="/logo2.png" alt="Logo" width={85} height={85} />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-semibold tracking-tight text-[#004d40] leading-tight hidden sm:block">
+                <span className="text-sm font-semibold tracking-tight text-brand-700 leading-tight hidden sm:block">
                   Tamarind <span className="text-amber-600">Elimu</span>
                 </span>
-                <span className="text-[10px] uppercase font-semibold text-zinc-400 tracking-wider leading-tight hidden sm:block">
+                <span className="text-[10px] uppercase font-semibold text-stone-400 tracking-wider leading-tight hidden sm:block">
                   {roleName}
                 </span>
               </div>
@@ -153,11 +153,11 @@ export default function Navbar() {
                   className={cn(
                     "inline-flex items-center px-3 py-2 text-sm font-medium rounded transition-all duration-200 h-10 hover:scale-[1.02]",
                     isActive
-                      ? "bg-emerald-50 text-[#004d40] shadow-sm font-semibold"
-                      : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+                      ? "bg-brand-50 text-brand-700 shadow-sm font-semibold"
+                      : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
                   )}
                 >
-                  <Icon className={cn("w-4 h-4 mr-2 transition-colors duration-200", isActive ? "text-emerald-600 animate-pulse-slow" : "text-zinc-400")} />
+                  <Icon className={cn("w-4 h-4 mr-2 transition-colors duration-200", isActive ? "text-brand-600 animate-pulse-slow" : "text-stone-400")} />
                   {link.name}
                 </Link>
               );
@@ -170,36 +170,36 @@ export default function Navbar() {
             <div className="hidden md:ml-6 md:flex md:items-center relative" ref={profileRef}>
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="flex items-center gap-2 p-1.5 rounded hover:bg-zinc-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#004d40] focus:ring-offset-2"
+                className="flex items-center gap-2 p-1.5 rounded hover:bg-stone-50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-700 focus:ring-offset-2"
               >
                 <div className={cn(
                   "w-8 h-8 rounded flex items-center justify-center font-semibold text-sm",
-                  isSuperuser ? "bg-zinc-900 text-white" : "bg-amber-100 text-amber-700"
+                  isSuperuser ? "bg-stone-900 text-white" : "bg-amber-100 text-amber-700"
                 )}>
                   {userInitial}
                 </div>
                 <div className="hidden lg:flex flex-col items-start ml-1">
-                  <span className="text-sm font-medium text-zinc-700 max-w-[120px] truncate leading-none">
+                  <span className="text-sm font-medium text-stone-700 max-w-[120px] truncate leading-none">
                     {userName}
                   </span>
-                  <span className="text-[10px] text-zinc-400 font-semibold uppercase mt-0.5 leading-none">
+                  <span className="text-[10px] text-stone-400 font-semibold uppercase mt-0.5 leading-none">
                     {roleName}
                   </span>
                 </div>
-                <ChevronDown className="w-4 h-4 text-zinc-400 ml-1" />
+                <ChevronDown className="w-4 h-4 text-stone-400 ml-1" />
               </button>
 
               {isProfileOpen && (
-                <div className="origin-top-right absolute right-0 top-12 mt-2 w-64 rounded shadow-2xl bg-white border border-zinc-100 ring-1 ring-black ring-opacity-5 py-1 focus:outline-none animate-in fade-in slide-in-from-top-2 duration-200">
-                  <div className="px-4 py-4 border-b border-zinc-100">
-                    <p className="text-sm font-semibold text-zinc-900 truncate">{userName}</p>
+                <div className="origin-top-right absolute right-0 top-12 mt-2 w-64 rounded shadow-2xl bg-white border border-stone-100 ring-1 ring-black ring-opacity-5 py-1 focus:outline-none animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="px-4 py-4 border-b border-stone-100">
+                    <p className="text-sm font-semibold text-stone-900 truncate">{userName}</p>
                     {userEmail && (
-                      <p className="text-xs font-medium text-zinc-500 truncate mt-0.5">{userEmail}</p>
+                      <p className="text-xs font-medium text-stone-500 truncate mt-0.5">{userEmail}</p>
                     )}
                     <div className={cn(
                       "mt-3 inline-flex items-center px-2.5 py-1 rounded text-[10px] font-semibold uppercase tracking-wider border",
-                      isSuperuser ? "bg-zinc-100 text-zinc-800 border-zinc-200" :
-                        isHR ? "bg-emerald-50 text-emerald-700 border-emerald-100" :
+                      isSuperuser ? "bg-stone-100 text-stone-800 border-stone-200" :
+                        isHR ? "bg-brand-50 text-brand-700 border-brand-100" :
                           isManager ? "bg-blue-50 text-blue-700 border-blue-100" :
                             "bg-amber-50 text-amber-700 border-amber-100"
                     )}>
@@ -211,18 +211,18 @@ export default function Navbar() {
                   <div className="p-2">
                     <Link
                       href={profileHref}
-                      className="flex items-center px-3 py-2 text-sm text-zinc-700 rounded hover:bg-zinc-50 hover:text-zinc-900 transition-colors"
+                      className="flex items-center px-3 py-2 text-sm text-stone-700 rounded hover:bg-stone-50 hover:text-stone-900 transition-colors"
                       onClick={() => setIsProfileOpen(false)}
                     >
-                      <User className="w-4 h-4 mr-2 text-zinc-400" />
+                      <User className="w-4 h-4 mr-2 text-stone-400" />
                       Your Profile
                     </Link>
                     <Link
                       href={badgesHref}
-                      className="flex items-center px-3 py-2 text-sm text-zinc-700 rounded hover:bg-zinc-50 hover:text-zinc-900 transition-colors mt-1"
+                      className="flex items-center px-3 py-2 text-sm text-stone-700 rounded hover:bg-stone-50 hover:text-stone-900 transition-colors mt-1"
                       onClick={() => setIsProfileOpen(false)}
                     >
-                      <Award className="w-4 h-4 mr-2 text-zinc-400" />
+                      <Award className="w-4 h-4 mr-2 text-stone-400" />
                       Badges
                     </Link>
                     <button
@@ -241,7 +241,7 @@ export default function Navbar() {
             <div className="flex items-center justify-center md:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="inline-flex items-center justify-center p-2 rounded text-zinc-400 hover:text-zinc-500 hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#004d40]"
+                className="inline-flex items-center justify-center p-2 rounded text-stone-400 hover:text-stone-500 hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-700"
               >
                 <span className="sr-only">Open main menu</span>
                 {isMobileMenuOpen ? (
@@ -256,7 +256,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      <div className={cn("md:hidden", isMobileMenuOpen ? "block border-b border-zinc-200" : "hidden")}>
+      <div className={cn("md:hidden", isMobileMenuOpen ? "block border-b border-stone-200" : "hidden")}>
         <div className="pt-2 pb-3 space-y-1 px-4">
           {navLinks.map((link) => {
             const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
@@ -269,48 +269,48 @@ export default function Navbar() {
                 className={cn(
                   "flex items-center px-3 py-2.5 rounded text-base font-medium transition-colors",
                   isActive
-                    ? "bg-emerald-50 text-[#004d40]"
-                    : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+                    ? "bg-brand-50 text-brand-700"
+                    : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
                 )}
               >
-                <Icon className={cn("w-5 h-5 mr-3", isActive ? "text-emerald-600" : "text-zinc-400")} />
+                <Icon className={cn("w-5 h-5 mr-3", isActive ? "text-brand-600" : "text-stone-400")} />
                 {link.name}
               </Link>
             );
           })}
         </div>
 
-        <div className="pt-4 pb-4 border-t border-zinc-200">
+        <div className="pt-4 pb-4 border-t border-stone-200">
           <div className="flex items-center px-5">
             <div className="flex-shrink-0">
               <div className={cn(
                 "w-10 h-10 rounded flex items-center justify-center font-semibold text-lg",
-                isSuperuser ? "bg-zinc-900 text-white" : "bg-amber-100 text-amber-700"
+                isSuperuser ? "bg-stone-900 text-white" : "bg-amber-100 text-amber-700"
               )}>
                 {userInitial}
               </div>
             </div>
             <div className="ml-3">
-              <div className="text-base font-semibold text-zinc-800 leading-tight">{userName}</div>
-              <div className="text-[10px] uppercase font-semibold text-zinc-400 tracking-wider mt-0.5">{roleName}</div>
-              {userEmail && <div className="text-sm font-medium text-zinc-500 mt-1">{userEmail}</div>}
+              <div className="text-base font-semibold text-stone-800 leading-tight">{userName}</div>
+              <div className="text-[10px] uppercase font-semibold text-stone-400 tracking-wider mt-0.5">{roleName}</div>
+              {userEmail && <div className="text-sm font-medium text-stone-500 mt-1">{userEmail}</div>}
             </div>
           </div>
           <div className="mt-4 space-y-1 px-4">
             <Link
               href={profileHref}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center px-3 py-2.5 rounded text-base font-medium text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+              className="flex items-center px-3 py-2.5 rounded text-base font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900"
             >
-              <User className="w-5 h-5 mr-3 text-zinc-400" />
+              <User className="w-5 h-5 mr-3 text-stone-400" />
               Your Profile
             </Link>
             <Link
               href={badgesHref}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center px-3 py-2.5 rounded text-base font-medium text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+              className="flex items-center px-3 py-2.5 rounded text-base font-medium text-stone-600 hover:bg-stone-50 hover:text-stone-900"
             >
-              <Award className="w-5 h-5 mr-3 text-zinc-400" />
+              <Award className="w-5 h-5 mr-3 text-stone-400" />
               Badges
             </Link>
             <button

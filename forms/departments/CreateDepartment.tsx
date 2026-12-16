@@ -98,7 +98,7 @@ export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartme
         )}
         <Button
           type="submit"
-          className="bg-[#004d40] hover:bg-[#004d40]/90 text-white"
+          className="bg-brand-700 hover:bg-brand-700/90 text-white"
           disabled={isPending || !formik.values.name}
         >
           {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

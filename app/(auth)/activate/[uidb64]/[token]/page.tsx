@@ -61,7 +61,7 @@ export default function ActivateAccount() {
   return (
     <div className="min-h-screen bg-white flex flex-col md:flex-row font-sans">
       {/* Left Column: Visual branding and details */}
-      <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-[#004d40] to-emerald-950 relative overflow-hidden items-center justify-center p-12 text-white">
+      <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-brand-700 to-brand-950 relative overflow-hidden items-center justify-center p-12 text-white">
         {/* Background abstract decorations */}
         <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -87,7 +87,7 @@ export default function ActivateAccount() {
             <h4 className="text-xs font-bold text-white/60 uppercase tracking-wider">Platform Capabilities</h4>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col gap-1">
-                <span className="text-emerald-400 font-bold">Employee Portal</span>
+                <span className="text-brand-400 font-bold">Employee Portal</span>
                 <span className="text-white/60">Complete courses & track progress</span>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex flex-col gap-1">
@@ -108,27 +108,27 @@ export default function ActivateAccount() {
       </div>
 
       {/* Right Column: Activate Account Form */}
-      <div className="flex-grow md:w-1/2 flex items-center justify-center p-8 bg-zinc-50 overflow-y-auto">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-zinc-200 p-8 shadow-xl relative my-8">
+      <div className="flex-grow md:w-1/2 flex items-center justify-center p-8 bg-stone-50 overflow-y-auto">
+        <div className="w-full max-w-md bg-white rounded-2xl border border-stone-200 p-8 shadow-xl relative my-8">
           
           {/* Logo Header for Mobile */}
           <div className="flex md:hidden items-center gap-3 mb-6 justify-center">
             <Image src="/logo2.png" alt="Tamarind Logo" width={40} height={40} className="object-contain" />
             <div>
-              <span className="font-bold text-lg text-[#004d40] tracking-tight block leading-none">TAMARIND</span>
-              <span className="text-[10px] tracking-wider text-zinc-500 font-bold uppercase">Elimu System</span>
+              <span className="font-bold text-lg text-brand-700 tracking-tight block leading-none">TAMARIND</span>
+              <span className="text-[10px] tracking-wider text-stone-500 font-bold uppercase">Elimu System</span>
             </div>
           </div>
 
           <div className="text-center md:text-left mb-8">
-            <h1 className="text-xl font-semibold text-zinc-900 mb-2">Activate Account</h1>
-            <p className="text-xs font-medium text-zinc-500">Set your password to secure and activate your account.</p>
+            <h1 className="text-xl font-semibold text-stone-900 mb-2">Activate Account</h1>
+            <p className="text-xs font-medium text-stone-500">Set your password to secure and activate your account.</p>
           </div>
 
           <form onSubmit={formik.handleSubmit} className="space-y-6">
             {/* Password Field */}
             <div className="flex flex-col gap-2">
-              <label htmlFor="password" className="text-xs font-bold text-zinc-700">
+              <label htmlFor="password" className="text-xs font-bold text-stone-700">
                 New Password
               </label>
               <div className="relative">
@@ -140,18 +140,18 @@ export default function ActivateAccount() {
                   onBlur={formik.handleBlur}
                   value={formik.values.password}
                   placeholder="••••••••"
-                  className="w-full bg-white border border-zinc-200 focus:border-[#004d40] rounded-xl py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-zinc-400"
+                  className="w-full bg-white border border-stone-200 focus:border-brand-700 rounded-xl py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-stone-400"
                 />
-                <Lock className="absolute left-4 top-3.5 w-4 h-4 text-zinc-400 pointer-events-none" />
+                <Lock className="absolute left-4 top-3.5 w-4 h-4 text-stone-400 pointer-events-none" />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-3.5 text-zinc-400 hover:text-[#004d40] transition-colors outline-none"
+                  className="absolute right-4 top-3.5 text-stone-400 hover:text-brand-700 transition-colors outline-none"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-4 h-4 text-zinc-400" />
+                    <EyeOff className="w-4 h-4 text-stone-400" />
                   ) : (
-                    <Eye className="w-4 h-4 text-zinc-400" />
+                    <Eye className="w-4 h-4 text-stone-400" />
                   )}
                 </button>
               </div>
@@ -159,7 +159,7 @@ export default function ActivateAccount() {
 
             {/* Confirm Password Field */}
             <div className="flex flex-col gap-2">
-              <label htmlFor="password_confirmation" className="text-xs font-bold text-zinc-700">
+              <label htmlFor="password_confirmation" className="text-xs font-bold text-stone-700">
                 Confirm Password
               </label>
               <div className="relative">
@@ -171,18 +171,18 @@ export default function ActivateAccount() {
                   onBlur={formik.handleBlur}
                   value={formik.values.password_confirmation}
                   placeholder="••••••••"
-                  className="w-full bg-white border border-zinc-200 focus:border-[#004d40] rounded-xl py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-zinc-400"
+                  className="w-full bg-white border border-stone-200 focus:border-brand-700 rounded-xl py-3 pl-11 pr-11 text-sm font-medium outline-none transition-all placeholder:text-stone-400"
                 />
-                <Lock className="absolute left-4 top-3.5 w-4 h-4 text-zinc-400 pointer-events-none" />
+                <Lock className="absolute left-4 top-3.5 w-4 h-4 text-stone-400 pointer-events-none" />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-4 top-3.5 text-zinc-400 hover:text-[#004d40] transition-colors outline-none"
+                  className="absolute right-4 top-3.5 text-stone-400 hover:text-brand-700 transition-colors outline-none"
                 >
                   {showConfirmPassword ? (
-                    <EyeOff className="w-4 h-4 text-zinc-400" />
+                    <EyeOff className="w-4 h-4 text-stone-400" />
                   ) : (
-                    <Eye className="w-4 h-4 text-zinc-400" />
+                    <Eye className="w-4 h-4 text-stone-400" />
                   )}
                 </button>
               </div>
@@ -192,7 +192,7 @@ export default function ActivateAccount() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#004d40] hover:bg-[#00332b] active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-4"
+              className="w-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 disabled:pointer-events-none text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-4"
             >
               {loading ? (
                 <>

@@ -129,8 +129,8 @@ export default function EmployeeManagementPage() {
     <div className="p-8 mx-auto space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-xl font-semibold text-[#004d40]">Employee Management</h1>
-          <p className="text-zinc-500">View and manage roles for Tamarind Group employees</p>
+          <h1 className="text-xl font-semibold text-brand-700">Employee Management</h1>
+          <p className="text-stone-500">View and manage roles for Tamarind Group employees</p>
         </div>
 
         <div className="flex items-center gap-4 w-full md:w-auto">
@@ -147,7 +147,7 @@ export default function EmployeeManagementPage() {
                 <Dialog open={isCreateBulkUploadOpen} onOpenChange={setIsCreateBulkUploadOpen}>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button className="bg-[#004d40] hover:bg-[#004d40]/90 text-white rounded px-5">
+                      <Button className="bg-brand-700 hover:bg-brand-700/90 text-white rounded px-5">
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Actions
                       </Button>
@@ -229,7 +229,7 @@ export default function EmployeeManagementPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded border border-zinc-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-6 space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -241,7 +241,7 @@ export default function EmployeeManagementPage() {
         ) : (
           <div className="overflow-x-auto">
             <Table>
-              <TableHeader className="bg-zinc-50">
+              <TableHeader className="bg-stone-50">
                 <TableRow>
                   <TableHead className="w-[15%]">Name</TableHead>
                   <TableHead className="w-[20%]">Email</TableHead>
@@ -254,13 +254,13 @@ export default function EmployeeManagementPage() {
                 {filteredEmployees.length > 0 ? (
                   filteredEmployees.map((user: User) => (
                     <TableRow key={user.id}>
-                      <TableCell className="font-medium text-zinc-900">
+                      <TableCell className="font-medium text-stone-900">
                         {user.first_name} {user.last_name}
                       </TableCell>
-                      <TableCell className="text-zinc-500">
+                      <TableCell className="text-stone-500">
                         {user.email}
                       </TableCell>
-                      <TableCell className="text-zinc-500">
+                      <TableCell className="text-stone-500">
                         {user.payroll_no || "-"}
                       </TableCell>
                       <TableCell>
@@ -270,10 +270,10 @@ export default function EmployeeManagementPage() {
                           {user.is_manager && <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-200 border-none">Manager</Badge>}
                           {user.is_trainer && <Badge className="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 border-none">Trainer</Badge>}
                           {user.is_hod && <Badge className="bg-rose-100 text-rose-700 hover:bg-rose-200 border-none">HOD</Badge>}
-                          {user.is_employee && <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 border-none">Employee</Badge>}
+                          {user.is_employee && <Badge className="bg-brand-100 text-brand-700 hover:bg-brand-200 border-none">Employee</Badge>}
                           {/* Fallback if no roles */}
                           {!user.is_superuser && !user.is_hr && !user.is_manager && !user.is_trainer && !user.is_hod && !user.is_employee && (
-                            <span className="text-xs text-zinc-400 italic">No roles assigned</span>
+                            <span className="text-xs text-stone-400 italic">No roles assigned</span>
                           )}
                         </div>
                       </TableCell>
@@ -292,35 +292,35 @@ export default function EmployeeManagementPage() {
                               onClick={() => setTogglingRole({ user, role: 'is_employee', label: 'Employee' })}
                               className="cursor-pointer font-medium"
                             >
-                              {user.is_employee ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-emerald-500" />}
+                              {user.is_employee ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
                               {user.is_employee ? "Revoke Employee" : "Grant Employee"}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => setTogglingRole({ user, role: 'is_manager', label: 'Manager' })}
                               className="cursor-pointer font-medium"
                             >
-                              {user.is_manager ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-emerald-500" />}
+                              {user.is_manager ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
                               {user.is_manager ? "Revoke Manager" : "Grant Manager"}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => setTogglingRole({ user, role: 'is_trainer', label: 'Trainer' })}
                               className="cursor-pointer font-medium"
                             >
-                              {user.is_trainer ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-emerald-500" />}
+                              {user.is_trainer ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
                               {user.is_trainer ? "Revoke Trainer" : "Grant Trainer"}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => setTogglingRole({ user, role: 'is_hod', label: 'HOD' })}
                               className="cursor-pointer font-medium"
                             >
-                              {user.is_hod ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-emerald-500" />}
+                              {user.is_hod ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
                               {user.is_hod ? "Revoke HOD" : "Grant HOD"}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => setTogglingRole({ user, role: 'is_hr', label: 'HR Admin' })}
                               className="cursor-pointer font-medium"
                             >
-                              {user.is_hr ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-emerald-500" />}
+                              {user.is_hr ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
                               {user.is_hr ? "Revoke HR Admin" : "Grant HR Admin"}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
@@ -338,7 +338,7 @@ export default function EmployeeManagementPage() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={5} className="h-32 text-center text-zinc-500">
+                    <TableCell colSpan={5} className="h-32 text-center text-stone-500">
                       {searchTerm ? "No employees matched your search." : "No employees found in the system."}
                     </TableCell>
                   </TableRow>
@@ -370,7 +370,7 @@ export default function EmployeeManagementPage() {
             <AlertDialogAction
               onClick={handleToggleRole}
               disabled={isToggling}
-              className={togglingRole?.user[togglingRole?.role] ? "bg-red-600 hover:bg-red-700 text-white" : "bg-emerald-600 hover:bg-emerald-700 text-white"}
+              className={togglingRole?.user[togglingRole?.role] ? "bg-red-600 hover:bg-red-700 text-white" : "bg-brand-600 hover:bg-brand-700 text-white"}
             >
               {isToggling ? "Updating..." : "Confirm"}
             </AlertDialogAction>

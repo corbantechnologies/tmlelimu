@@ -139,7 +139,7 @@ export default function CreateHR({ onSuccess, onCancel }: CreateHRProps) {
             Cancel
           </Button>
         )}
-        <Button type="submit" disabled={isPending} className="bg-[#004d40] hover:bg-[#004d40]/90">
+        <Button type="submit" disabled={isPending} className="bg-brand-700 hover:bg-brand-700/90">
           {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Create HR
         </Button>

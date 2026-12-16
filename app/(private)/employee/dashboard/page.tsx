@@ -90,31 +90,31 @@ export default function EmployeeDashboard() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <Badge className="bg-emerald-50 text-[#004d40] border-emerald-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
+            <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded">
               Employee Portal
             </Badge>
-            <span className="text-zinc-300">•</span>
-            <span className="text-xs font-semibold text-zinc-400 uppercase tracking-widest">
+            <span className="text-stone-300">•</span>
+            <span className="text-xs font-semibold text-stone-400 uppercase tracking-widest">
               Standard View
             </span>
           </div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#004d40]">
+          <h1 className="text-xl font-semibold tracking-tight text-brand-700">
             Welcome Back, <span className="text-amber-600">{employee?.first_name}</span>.
           </h1>
-          <p className="text-zinc-500 font-medium mt-1">
-            Operational Excellence • <span className="text-zinc-900 font-semibold">{department?.name || "No Assigned Department"}</span>
+          <p className="text-stone-500 font-medium mt-1">
+            Operational Excellence • <span className="text-stone-900 font-semibold">{department?.name || "No Assigned Department"}</span>
           </p>
         </div>
         
-        <div className="flex items-center gap-3 bg-white p-2 pr-5 border border-zinc-100 rounded shadow-sm hover:shadow-md transition-all">
-          <div className="w-12 h-12 bg-gradient-to-br from-[#004d40] to-[#00332b] text-white rounded flex items-center justify-center font-semibold text-lg shadow-lg shadow-emerald-900/10">
+        <div className="flex items-center gap-3 bg-white p-2 pr-5 border border-stone-100 rounded shadow-sm hover:shadow-md transition-all">
+          <div className="w-12 h-12 bg-gradient-to-br from-brand-700 to-brand-800 text-white rounded flex items-center justify-center font-semibold text-lg shadow-lg shadow-brand-900/10">
             {userInitial}
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-semibold text-zinc-900 leading-tight">
+            <span className="text-sm font-semibold text-stone-900 leading-tight">
               {employee?.first_name} {employee?.last_name}
             </span>
-            <span className="text-[10px] uppercase font-semibold text-zinc-400 tracking-wider mt-0.5">
+            <span className="text-[10px] uppercase font-semibold text-stone-400 tracking-wider mt-0.5">
               {employee?.payroll_no}
             </span>
           </div>
@@ -125,37 +125,37 @@ export default function EmployeeDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         
         {/* Assigned Department */}
-        <div className="bg-white border border-zinc-150 rounded p-4 shadow-sm hover:shadow-md hover:border-emerald-100 transition-all duration-300 flex items-center gap-3.5 group">
-          <div className="p-2.5 rounded bg-emerald-50 text-[#004d40] group-hover:scale-105 transition-transform duration-300">
+        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-brand-100 transition-all duration-300 flex items-center gap-3.5 group">
+          <div className="p-2.5 rounded bg-brand-50 text-brand-700 group-hover:scale-105 transition-transform duration-300">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest leading-none">Assigned Department</p>
-            <h3 className="text-xl font-semibold text-zinc-800 mt-1 truncate max-w-[200px]" title={department?.name}>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Assigned Department</p>
+            <h3 className="text-xl font-semibold text-stone-800 mt-1 truncate max-w-[200px]" title={department?.name}>
               {department?.name || "N/A"}
             </h3>
           </div>
         </div>
 
         {/* Available SOPs */}
-        <div className="bg-white border border-zinc-150 rounded p-4 shadow-sm hover:shadow-md hover:border-teal-100 transition-all duration-300 flex items-center gap-3.5 group">
+        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-teal-100 transition-all duration-300 flex items-center gap-3.5 group">
           <div className="p-2.5 rounded bg-teal-50 text-teal-600 group-hover:scale-105 transition-transform duration-300">
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest leading-none">Available SOPs</p>
-            <h3 className="text-xl font-semibold text-zinc-800 mt-1">{sops.length}</h3>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Available SOPs</p>
+            <h3 className="text-xl font-semibold text-stone-800 mt-1">{sops.length}</h3>
           </div>
         </div>
 
         {/* Collaborators */}
-        <div className="bg-white border border-zinc-150 rounded p-4 shadow-sm hover:shadow-md hover:border-amber-100 transition-all duration-300 flex items-center gap-3.5 group">
+        <div className="bg-white border border-stone-150 rounded p-4 shadow-sm hover:shadow-md hover:border-amber-100 transition-all duration-300 flex items-center gap-3.5 group">
           <div className="p-2.5 rounded bg-amber-50 text-amber-600 group-hover:scale-105 transition-transform duration-300">
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest leading-none">Collaborators</p>
-            <h3 className="text-xl font-semibold text-zinc-800 mt-1">{team.length}</h3>
+            <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest leading-none">Collaborators</p>
+            <h3 className="text-xl font-semibold text-stone-800 mt-1">{team.length}</h3>
           </div>
         </div>
 
@@ -165,13 +165,13 @@ export default function EmployeeDashboard() {
         {/* SOP Oversight Section */}
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-zinc-900 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-[#004d40]" />
+            <h2 className="text-xl font-semibold text-stone-900 flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-brand-700" />
               Departmental Procedures
             </h2>
           </div>
 
-          <Card className="border-zinc-100 shadow-xl rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
             <SOPSTable
               data={paginatedSops}
               isLoading={false}
@@ -195,34 +195,34 @@ export default function EmployeeDashboard() {
         {/* Sidebar Sections */}
         <div className="space-y-8">
           {/* Department Profile */}
-          <Card className="border-zinc-100 shadow-lg rounded overflow-hidden bg-white">
-            <CardHeader className="bg-[#004d40] text-white pt-8 pb-8 px-8">
+          <Card className="border-stone-100 shadow-lg rounded overflow-hidden bg-white">
+            <CardHeader className="bg-brand-700 text-white pt-8 pb-8 px-8">
               <div className="w-12 h-12 bg-white/10 rounded flex items-center justify-center mb-4 backdrop-blur-md border border-white/10">
-                <Building2 className="w-6 h-6 text-emerald-100" />
+                <Building2 className="w-6 h-6 text-brand-100" />
               </div>
               <CardTitle className="text-xl font-semibold leading-tight">
                 {department?.name || "Department Info"}
               </CardTitle>
-              <CardDescription className="text-emerald-100/60 font-medium text-xs mt-1">
+              <CardDescription className="text-brand-100/60 font-medium text-xs mt-1">
                 Your primary operational base
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-8 px-8 pb-8 space-y-6">
               <div className="space-y-2">
-                <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-widest">Mission Statement</p>
-                <p className="text-sm text-zinc-600 leading-relaxed italic">
+                <p className="text-[10px] font-semibold text-stone-400 uppercase tracking-widest">Mission Statement</p>
+                <p className="text-sm text-stone-600 leading-relaxed italic">
                   &quot;{department?.description || "Dedicated to operational excellence and organizational growth."}&quot;
                 </p>
               </div>
               
-              <div className="pt-6 border-t border-zinc-100 space-y-4">
+              <div className="pt-6 border-t border-stone-100 space-y-4">
                 <div className="flex items-center gap-4 text-sm">
-                  <div className="w-10 h-10 bg-zinc-50 rounded flex items-center justify-center border border-zinc-100">
-                    <Mail className="w-4 h-4 text-zinc-400" />
+                  <div className="w-10 h-10 bg-stone-50 rounded flex items-center justify-center border border-stone-100">
+                    <Mail className="w-4 h-4 text-stone-400" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-zinc-400 uppercase tracking-widest">Support Contact</span>
-                    <span className="text-zinc-900 font-medium truncate max-w-[150px]">{department?.email || "N/A"}</span>
+                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-widest">Support Contact</span>
+                    <span className="text-stone-900 font-medium truncate max-w-[150px]">{department?.email || "N/A"}</span>
                   </div>
                 </div>
                 
@@ -231,8 +231,8 @@ export default function EmployeeDashboard() {
                     <UserIcon className="w-4 h-4 text-amber-600" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-semibold text-zinc-400 uppercase tracking-widest">Department Head</span>
-                    <span className="text-zinc-900 font-semibold">{department?.head || "N/A"}</span>
+                    <span className="text-[9px] font-semibold text-stone-400 uppercase tracking-widest">Department Head</span>
+                    <span className="text-stone-900 font-semibold">{department?.head || "N/A"}</span>
                   </div>
                 </div>
               </div>
@@ -242,11 +242,11 @@ export default function EmployeeDashboard() {
           {/* Team Members List */}
           <div className="space-y-4">
             <div className="flex items-center justify-between px-1">
-              <h3 className="text-sm font-semibold text-zinc-900 flex items-center gap-2 uppercase tracking-wider">
+              <h3 className="text-sm font-semibold text-stone-900 flex items-center gap-2 uppercase tracking-wider">
                 <Users className="w-4 h-4 text-amber-600" />
                 Team Members
               </h3>
-              <Badge className="bg-zinc-100 text-zinc-500 border-none font-semibold text-[10px] rounded">
+              <Badge className="bg-stone-100 text-stone-500 border-none font-semibold text-[10px] rounded">
                 {team.length}
               </Badge>
             </div>
@@ -254,23 +254,23 @@ export default function EmployeeDashboard() {
               {team.slice(0, 8).map((member: any) => (
                 <div 
                   key={member.reference} 
-                  className="flex items-center gap-3 p-3 bg-white border border-zinc-100 rounded hover:border-emerald-100 hover:shadow-md transition-all group"
+                  className="flex items-center gap-3 p-3 bg-white border border-stone-100 rounded hover:border-brand-100 hover:shadow-md transition-all group"
                 >
-                  <div className="w-9 h-9 bg-zinc-50 text-zinc-500 group-hover:bg-[#004d40] group-hover:text-white rounded flex items-center justify-center font-semibold text-xs transition-all border border-zinc-100">
+                  <div className="w-9 h-9 bg-stone-50 text-stone-500 group-hover:bg-brand-700 group-hover:text-white rounded flex items-center justify-center font-semibold text-xs transition-all border border-stone-100">
                     {member.first_name?.[0] || "U"}
                   </div>
                   <div className="flex flex-col overflow-hidden">
-                    <span className="text-xs font-semibold text-zinc-900 truncate group-hover:text-[#004d40] transition-colors">
+                    <span className="text-xs font-semibold text-stone-900 truncate group-hover:text-brand-700 transition-colors">
                       {member.first_name} {member.last_name}
                     </span>
-                    <span className="text-[10px] font-medium text-zinc-400 truncate mt-0.5 uppercase tracking-tighter">
+                    <span className="text-[10px] font-medium text-stone-400 truncate mt-0.5 uppercase tracking-tighter">
                       {member.reference}
                     </span>
                   </div>
                 </div>
               ))}
               {team.length > 8 && (
-                <p className="text-[10px] text-center text-zinc-400 font-semibold uppercase tracking-widest pt-2">
+                <p className="text-[10px] text-center text-stone-400 font-semibold uppercase tracking-widest pt-2">
                   + {team.length - 8} more members
                 </p>
               )}

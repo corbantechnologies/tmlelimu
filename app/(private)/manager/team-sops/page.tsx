@@ -133,8 +133,8 @@ export default function TeamSopsPage() {
       {/* Header & Management Controls */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#004d40]">Team SOP Library</h1>
-          <p className="text-zinc-500 font-medium mt-1">
+          <h1 className="text-xl font-semibold tracking-tight text-brand-700">Team SOP Library</h1>
+          <p className="text-stone-500 font-medium mt-1">
             Managing standard operating procedures and documentation for your teams
           </p>
         </div>
@@ -142,14 +142,14 @@ export default function TeamSopsPage() {
         <div className="flex items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="bg-[#004d40] hover:bg-[#00332b] text-white rounded px-6 shadow-md transition-all gap-2 h-11">
+              <Button className="bg-brand-700 hover:bg-brand-800 text-white rounded px-6 shadow-md transition-all gap-2 h-11">
                 <PlusCircle className="w-4 h-4" />
                 Management Actions
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 rounded shadow-xl border-zinc-100">
+            <DropdownMenuContent align="end" className="w-56 rounded shadow-xl border-stone-100">
               <DropdownMenuItem onClick={() => setIsCreateOpen(true)} className="cursor-pointer font-medium py-2">
-                <Plus className="mr-2 h-4 w-4 text-emerald-600" />
+                <Plus className="mr-2 h-4 w-4 text-brand-600" />
                 Upload New SOP
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -166,11 +166,11 @@ export default function TeamSopsPage() {
         {/* SOPs Section - 3/4 Width */}
         <div className="lg:col-span-3 space-y-6">
           <div className="flex items-center gap-2 mb-2">
-            <Files className="w-5 h-5 text-[#004d40]" />
-            <h2 className="text-xl font-semibold text-[#004d40]">Operational Documents</h2>
+            <Files className="w-5 h-5 text-brand-700" />
+            <h2 className="text-xl font-semibold text-brand-700">Operational Documents</h2>
           </div>
 
-          <Card className="border-zinc-100 shadow-xl rounded overflow-hidden bg-white">
+          <Card className="border-stone-100 shadow-xl rounded overflow-hidden bg-white">
             <SOPSTable
               data={paginatedSops}
               isLoading={isLoading}
@@ -199,7 +199,7 @@ export default function TeamSopsPage() {
         <div className="lg:col-span-1 space-y-6">
           <div className="flex items-center gap-2 mb-2">
             <PlusCircle className="w-5 h-5 text-amber-600" />
-            <h2 className="text-xl font-semibold text-[#004d40]">Categories</h2>
+            <h2 className="text-xl font-semibold text-brand-700">Categories</h2>
           </div>
 
           <div className="space-y-4">
@@ -209,17 +209,17 @@ export default function TeamSopsPage() {
               ))
             ) : categoriesData && categoriesData.length > 0 ? (
               categoriesData.map((category: Category) => (
-                <Card key={category.id} className="border-zinc-100 overflow-hidden hover:shadow-lg transition-all rounded group">
+                <Card key={category.id} className="border-stone-100 overflow-hidden hover:shadow-lg transition-all rounded group">
                   <div className="p-4">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-sm font-semibold text-[#004d40] group-hover:text-amber-600 transition-colors truncate uppercase tracking-tight">
+                        <span className="text-sm font-semibold text-brand-700 group-hover:text-amber-600 transition-colors truncate uppercase tracking-tight">
                           {category.name}
                         </span>
                         <Badge
                           variant="outline"
                           className={category.is_active 
-                            ? "text-[9px] px-1.5 py-0 bg-emerald-50 text-emerald-700 border-emerald-100 font-semibold rounded" 
+                            ? "text-[9px] px-1.5 py-0 bg-brand-50 text-brand-700 border-brand-100 font-semibold rounded" 
                             : "text-[9px] px-1.5 py-0 bg-red-50 text-red-700 border-red-100 font-semibold rounded"}
                         >
                           {category.is_active ? "Active" : "Inactive"}
@@ -230,7 +230,7 @@ export default function TeamSopsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => setEditingCategory(category)}
-                          className="h-7 w-7 text-zinc-400 hover:text-emerald-600 rounded"
+                          className="h-7 w-7 text-stone-400 hover:text-brand-600 rounded"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
@@ -238,22 +238,22 @@ export default function TeamSopsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => setTogglingCategory(category)}
-                          className={`h-7 w-7 rounded ${category.is_active ? 'text-zinc-400 hover:text-amber-600' : 'text-zinc-400 hover:text-emerald-600'}`}
+                          className={`h-7 w-7 rounded ${category.is_active ? 'text-stone-400 hover:text-amber-600' : 'text-stone-400 hover:text-brand-600'}`}
                         >
                           {category.is_active ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                         </Button>
                       </div>
                     </div>
                     {category.description && (
-                      <p className="text-[11px] text-zinc-500 line-clamp-2 mb-2 leading-relaxed italic">{category.description}</p>
+                      <p className="text-[11px] text-stone-500 line-clamp-2 mb-2 leading-relaxed italic">{category.description}</p>
                     )}
-                    <p className="text-[9px] text-zinc-400 font-semibold tracking-widest uppercase opacity-60">REF: {category.reference.slice(0, 8)}</p>
+                    <p className="text-[9px] text-stone-400 font-semibold tracking-widest uppercase opacity-60">REF: {category.reference.slice(0, 8)}</p>
                   </div>
                 </Card>
               ))
             ) : (
-              <div className="bg-zinc-50 border-2 border-dashed border-zinc-100 rounded p-12 text-center">
-                <p className="text-xs text-zinc-400 font-medium">No categories created.</p>
+              <div className="bg-stone-50 border-2 border-dashed border-stone-100 rounded p-12 text-center">
+                <p className="text-xs text-stone-400 font-medium">No categories created.</p>
               </div>
             )}
           </div>
@@ -266,8 +266,8 @@ export default function TeamSopsPage() {
       <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
         <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto rounded">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40] font-semibold">New SOP Document</DialogTitle>
-            <DialogDescription className="text-zinc-500 font-medium">
+            <DialogTitle className="text-xl text-brand-700 font-semibold">New SOP Document</DialogTitle>
+            <DialogDescription className="text-stone-500 font-medium">
               Upload a new Standard Operating Procedure to the Elimu system.
             </DialogDescription>
           </DialogHeader>
@@ -284,8 +284,8 @@ export default function TeamSopsPage() {
       <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
         <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto rounded">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40] font-semibold">Edit SOP</DialogTitle>
-            <DialogDescription className="text-zinc-500 font-medium">
+            <DialogTitle className="text-xl text-brand-700 font-semibold">Edit SOP</DialogTitle>
+            <DialogDescription className="text-stone-500 font-medium">
               Update the details or replace the document for this SOP.
             </DialogDescription>
           </DialogHeader>
@@ -305,8 +305,8 @@ export default function TeamSopsPage() {
       <Dialog open={isCreateCategoryOpen} onOpenChange={setIsCreateCategoryOpen}>
         <DialogContent className="sm:max-w-md rounded">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40] font-semibold">New Category</DialogTitle>
-            <DialogDescription className="text-zinc-500 font-medium">
+            <DialogTitle className="text-xl text-brand-700 font-semibold">New Category</DialogTitle>
+            <DialogDescription className="text-stone-500 font-medium">
               Create a new category for grouping your Standard Operating Procedures.
             </DialogDescription>
           </DialogHeader>
@@ -323,8 +323,8 @@ export default function TeamSopsPage() {
       <Dialog open={!!editingCategory} onOpenChange={(open) => !open && setEditingCategory(null)}>
         <DialogContent className="sm:max-w-md rounded">
           <DialogHeader>
-            <DialogTitle className="text-xl text-[#004d40] font-semibold">Edit Category</DialogTitle>
-            <DialogDescription className="text-zinc-500 font-medium">
+            <DialogTitle className="text-xl text-brand-700 font-semibold">Edit Category</DialogTitle>
+            <DialogDescription className="text-stone-500 font-medium">
               Update the name or description of this category.
             </DialogDescription>
           </DialogHeader>
@@ -362,7 +362,7 @@ export default function TeamSopsPage() {
               disabled={isToggling}
               className={togglingSop?.is_active 
                 ? "bg-amber-600 hover:bg-amber-700 text-white rounded font-semibold" 
-                : "bg-emerald-600 hover:bg-emerald-700 text-white rounded font-semibold"}
+                : "bg-brand-600 hover:bg-brand-700 text-white rounded font-semibold"}
             >
               {isToggling ? "Updating..." : "Confirm"}
             </AlertDialogAction>
@@ -392,7 +392,7 @@ export default function TeamSopsPage() {
               disabled={isToggling}
               className={togglingCategory?.is_active 
                 ? "bg-amber-600 hover:bg-amber-700 text-white rounded font-semibold" 
-                : "bg-emerald-600 hover:bg-emerald-700 text-white rounded font-semibold"}
+                : "bg-brand-600 hover:bg-brand-700 text-white rounded font-semibold"}
             >
               {isToggling ? "Updating..." : "Confirm"}
             </AlertDialogAction>
