@@ -5,7 +5,12 @@ import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+// Bundle the worker with the app instead of loading it from unpkg.com, so the
+// viewer doesn't depend on a third-party CDN being reachable.
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
 
 interface PDFViewerProps {
   file: string;
@@ -37,6 +42,7 @@ export default function PDFViewer({
               : file?.replace("http://", "https://")
           }
           onLoadSuccess={onDocumentLoadSuccess}
+          onLoadError={(err) => console.error("PDF load failed:", err)}
           loading={
             <div className="flex items-center justify-center h-full text-stone-400">
               <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading Document...
@@ -44,7 +50,7 @@ export default function PDFViewer({
           }
           error={
             <div className="text-red-500 p-4 bg-red-50 rounded-lg border border-red-100">
-              Failed to load the PDF. It may be corrupt or missing. (404 Error indicates the file doesn't exist at the given URL).
+              Couldn't load this PDF. Try again, or switch to another format above.
             </div>
           }
         >

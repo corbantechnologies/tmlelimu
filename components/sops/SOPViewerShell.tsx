@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -35,6 +35,18 @@ interface CustomSession {
   user?: {
     token?: string;
   };
+}
+
+// Video first, then audio, PDF last. Within a type, oldest upload first.
+const ASSET_ORDER: Record<string, number> = { video: 0, audio: 1, pdf: 2 };
+function sortAssets(assets: SOPAsset[]) {
+  return assets
+    .filter((a) => a.is_active)
+    .sort(
+      (a, b) =>
+        (ASSET_ORDER[a.asset_type] ?? 9) - (ASSET_ORDER[b.asset_type] ?? 9) ||
+        (a.created_at || "").localeCompare(b.created_at || "")
+    );
 }
 
 function getAssetIcon(type: string) {
@@ -75,12 +87,21 @@ export default function SOPViewerShell({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const token = session?.user?.token;
+  // The session object is replaced whenever NextAuth refetches it (window
+  // focus, progress updates), so key the load on the token string and pick
+  // the starting format only once. Otherwise the viewer reloads and jumps
+  // back to the first format while someone is watching.
+  const initialisedFor = useRef<string | null>(null);
+
   useEffect(() => {
     const fetchSop = async () => {
-      if (!session?.user?.token || !sop_reference) return;
+      if (!token || !sop_reference) return;
+      if (initialisedFor.current === sop_reference) return;
+      initialisedFor.current = sop_reference as string;
       try {
         const data = await getAuthSop(sop_reference as string, {
-          headers: { Authorization: `Token ${session.user.token}` },
+          headers: { Authorization: `Token ${token}` },
         });
         setSop(data);
 
@@ -92,12 +113,7 @@ export default function SOPViewerShell({
         setIsCompleted(data.progress?.status === "Completed");
         setBadgeRef(data.progress?.badge_reference || null);
 
-        const activeAssets = (data.assets || []).filter((a) => a.is_active);
-        const lastRef = data.progress?.last_asset_reference;
-        const initialAsset =
-          activeAssets.find((a) => a.reference === lastRef) ||
-          activeAssets[0] ||
-          null;
+        const initialAsset = sortAssets(data.assets || [])[0] || null;
 
         if (initialAsset) {
           setSelectedAssetRef(initialAsset.reference);
@@ -123,17 +139,18 @@ export default function SOPViewerShell({
         }
       } catch (err) {
         console.error(err);
+        initialisedFor.current = null;
         setError("Failed to load SOP details.");
       } finally {
         setLoading(false);
       }
     };
     fetchSop();
-  }, [session, sop_reference]);
+  }, [token, sop_reference]);
 
   const activeAssets = useMemo<SOPAsset[]>(() => {
     if (!sop) return [];
-    return (sop.assets || []).filter((a) => a.is_active);
+    return sortAssets(sop.assets || []);
   }, [sop]);
 
   const activeAsset = useMemo<SOPAsset | null>(() => {
@@ -168,11 +185,11 @@ export default function SOPViewerShell({
     highest_second_watched?: number;
     completed?: boolean;
   }) => {
-    if (!session?.user?.token || !sop) return;
+    if (!token || !sop) return;
     setIsUpdatingProgress(true);
     try {
       const res = await updateSOPProgressBySOP(sop.reference, payload, {
-        headers: { Authorization: `Token ${session.user.token}` },
+        headers: { Authorization: `Token ${token}` },
       });
       setOverallPercent(res.completion_percent ?? res.max_scroll_percent ?? overallPercent);
       if (res.status === "Completed") {
