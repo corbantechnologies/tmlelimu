@@ -311,7 +311,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56 p-1 rounded shadow-sm border-stone-200">
-            <DropdownMenuItem onClick={() => setIsUpdateOpen(true)} className="cursor-pointer font-semibold py-2">
+            <DropdownMenuItem onClick={() => router.push(`/hr/departments/${department.reference}/edit`)} className="cursor-pointer font-semibold py-2">
               <Pencil className="mr-2 h-4 w-4" />
               Edit Department
             </DropdownMenuItem>
@@ -426,7 +426,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
             <SOPSTable
               data={filteredDeptSops}
               isLoading={false}
-              onEdit={setEditingSop}
+              onEdit={(s) => router.push(`/hr/sops/${s.reference}/edit`)}
               onToggle={setTogglingSop}
               onRemove={setRemovingSop}
               search={search}
@@ -497,22 +497,6 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         </div>
       </div>
 
-      {/* Update Dialog */}
-      <Dialog open={isUpdateOpen} onOpenChange={setIsUpdateOpen}>
-        <DialogContent className="sm:max-w-[500px] rounded">
-          <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-brand-700">Edit Department Details</DialogTitle>
-            <DialogDescription className="font-medium">
-              Update general information for {department.name}.
-            </DialogDescription>
-          </DialogHeader>
-          <UpdateDepartment
-            department={department}
-            onSuccess={() => { setIsUpdateOpen(false); refetchDept(); }}
-            onCancel={() => setIsUpdateOpen(false)}
-          />
-        </DialogContent>
-      </Dialog>
 
       {/* Associate SOP Dialog */}
       <Dialog open={isAddSopOpen} onOpenChange={setIsAddSopOpen}>
@@ -645,26 +629,6 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         </DialogContent>
       </Dialog>
 
-      {/* Edit SOP Dialog */}
-      <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
-        <DialogContent className="sm:max-w-md rounded">
-          <DialogHeader>
-            <DialogTitle className="text-xl font-semibold text-brand-700">Edit SOP Details</DialogTitle>
-            <DialogDescription className="font-medium">
-              Update information for &quot;{editingSop?.title}&quot;
-            </DialogDescription>
-          </DialogHeader>
-          {editingSop && (
-            <UpdateSop
-              sopData={editingSop}
-              onSuccess={() => {
-                setEditingSop(null);
-                refetchDept();
-              }}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Toggle SOP Confirmation Alert */}
       <AlertDialog open={!!togglingSop} onOpenChange={(open) => {

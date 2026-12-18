@@ -40,7 +40,26 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user }: { token: JWT; user: User }) {
+    async jwt({
+      token,
+      user,
+      trigger,
+      session,
+    }: {
+      token: JWT;
+      user: User;
+      trigger?: "signIn" | "signUp" | "update";
+      session?: any;
+    }) {
+      if (trigger === "update" && session) {
+        // Only let the client refresh display names; roles come from the API.
+        const { first_name, last_name } = session;
+        return {
+          ...token,
+          ...(typeof first_name === "string" ? { first_name } : {}),
+          ...(typeof last_name === "string" ? { last_name } : {}),
+        };
+      }
       return { ...token, ...user };
     },
     async session({ session, token }: { session: Session; token: JWT }) {

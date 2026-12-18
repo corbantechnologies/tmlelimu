@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { useState } from "react";
 import { PlusCircle, Search, Building2, ChevronRight, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { useFetchDepartments } from "@/hooks/departments/actions";
@@ -50,6 +52,7 @@ import CreateDepartment from "@/forms/departments/CreateDepartment";
 import UpdateDepartment from "@/forms/departments/UpdateDepartment";
 
 export default function DepartmentsPage() {
+  const router = useRouter();
   const { data: departments, isLoading, refetch } = useFetchDepartments();
   const token = useAxiosAuth();
 
@@ -193,7 +196,7 @@ export default function DepartmentsPage() {
                                   View Details
                                 </Link>
                               </DropdownMenuItem>
-                              <DropdownMenuItem onSelect={() => setDepartmentToUpdate(dept)} className="cursor-pointer">
+                              <DropdownMenuItem onSelect={() => router.push(`/hr/departments/${dept.reference}/edit`)} className="cursor-pointer">
                                 <Pencil className="mr-2 h-4 w-4" /> Edit Department
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
@@ -225,24 +228,6 @@ export default function DepartmentsPage() {
         )}
       </div>
 
-      {/* Update Dialog */}
-      <Dialog open={!!departmentToUpdate} onOpenChange={(open) => !open && setDepartmentToUpdate(null)}>
-        <DialogContent className="sm:max-w-[500px]">
-          <DialogHeader>
-            <DialogTitle>Edit Department</DialogTitle>
-            <DialogDescription>
-              Update information for {departmentToUpdate?.name}.
-            </DialogDescription>
-          </DialogHeader>
-          {departmentToUpdate && (
-            <UpdateDepartment
-              department={departmentToUpdate}
-              onSuccess={() => { setDepartmentToUpdate(null); refetch(); }}
-              onCancel={() => setDepartmentToUpdate(null)}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={!!departmentToDelete} onOpenChange={(open) => !isDeleting && !open && setDepartmentToDelete(null)}>

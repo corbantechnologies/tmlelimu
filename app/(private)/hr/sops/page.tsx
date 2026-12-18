@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Plus, Settings2, MoreHorizontal, Pencil, EyeOff, Eye, PlusCircle, FolderPlus, Files, ChevronRight } from "lucide-react";
@@ -50,6 +52,7 @@ import SOPSTable from "@/components/sops/SOPSTable";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 
 export default function HRSopsPage() {
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const pageSize = 10;
@@ -136,7 +139,7 @@ export default function HRSopsPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuItem onClick={() => setIsCreateOpen(true)} className="cursor-pointer">
+              <DropdownMenuItem onClick={() => router.push("/hr/sops/new")} className="cursor-pointer">
                 <Plus className="mr-2 h-4 w-4" />
                 Upload New SOP
               </DropdownMenuItem>
@@ -162,7 +165,7 @@ export default function HRSopsPage() {
             <SOPSTable
               data={sopsData?.results}
               isLoading={isLoading}
-              onEdit={setEditingSop}
+              onEdit={(s) => router.push(`/hr/sops/${s.reference}/edit`)}
               onToggle={setTogglingSop}
               search={search}
               onSearch={(val) => {
@@ -249,44 +252,7 @@ export default function HRSopsPage() {
 
       {/* MODALS */}
 
-      {/* Create SOP Dialog */}
-      <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-        <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="text-xl text-brand-700">New SOP Document</DialogTitle>
-            <DialogDescription>
-              Upload a new Standard Operating Procedure to the Elimu system.
-            </DialogDescription>
-          </DialogHeader>
-          <CreateSop
-            onSuccess={() => {
-              setIsCreateOpen(false);
-              refetchSops();
-            }}
-          />
-        </DialogContent>
-      </Dialog>
 
-      {/* Edit SOP Dialog */}
-      <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
-        <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="text-xl text-brand-700">Edit SOP</DialogTitle>
-            <DialogDescription>
-              Update the details or replace the document for this SOP.
-            </DialogDescription>
-          </DialogHeader>
-          {editingSop && (
-            <UpdateSop
-              sopData={editingSop}
-              onSuccess={() => {
-                setEditingSop(null);
-                refetchSops();
-              }}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Create Category Dialog */}
       <Dialog open={isCreateCategoryOpen} onOpenChange={setIsCreateCategoryOpen}>

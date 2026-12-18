@@ -15,6 +15,7 @@ export default function ActivateAccount() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState<boolean>(false);
 
+  const [linkError, setLinkError] = useState<string | null>(null);
   const params = useParams();
   const router = useRouter();
 
@@ -45,13 +46,17 @@ export default function ActivateAccount() {
         toast.success("Account activated successfully! You can now log in.");
         router.push("/login");
       } catch (error: any) {
-        // Handle Django REST framework errors generically
-        if (error.response?.data && typeof error.response.data === "object" && !error.response.data.message) {
-          const firstErrorKey = Object.keys(error.response.data)[0];
-          const firstErrorMsg = error.response.data[firstErrorKey];
-          toast.error(`${firstErrorKey}: ${Array.isArray(firstErrorMsg) ? firstErrorMsg[0] : firstErrorMsg}`);
+        const data = error.response?.data;
+        if (data?.error) {
+          // Backend explains why (link already used, invalid or expired).
+          setLinkError(data.error);
+          toast.error(data.error);
+        } else if (data && typeof data === "object" && !data.message) {
+          const firstErrorKey = Object.keys(data)[0];
+          const firstErrorMsg = data[firstErrorKey];
+          toast.error(Array.isArray(firstErrorMsg) ? firstErrorMsg[0] : String(firstErrorMsg));
         } else {
-          toast.error(error.response?.data?.message || "Failed to activate account. The link may have expired.");
+          toast.error(data?.message || "Failed to activate account. Please try again.");
         }
       } finally {
         setLoading(false);
@@ -80,6 +85,25 @@ export default function ActivateAccount() {
             <h1 className="text-xl font-semibold text-stone-900 mb-2">Activate Account</h1>
             <p className="text-xs font-medium text-stone-500">Set your password to secure and activate your account.</p>
           </div>
+
+          {linkError && (
+            <div className="mb-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <div className="flex gap-2">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <div className="space-y-2">
+                  <p>{linkError}</p>
+                  <div className="flex flex-wrap gap-4 font-medium">
+                    <Link href="/forgot-password" className="text-brand-700 hover:underline">
+                      Set password with Forgot password
+                    </Link>
+                    <Link href="/login" className="text-brand-700 hover:underline">
+                      Go to login
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           <form onSubmit={formik.handleSubmit} className="space-y-6">
             {/* Password Field */}

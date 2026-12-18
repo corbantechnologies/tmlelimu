@@ -218,7 +218,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
             <SOPSTable
               data={filteredCategorySops}
               isLoading={false}
-              onEdit={setEditingSop}
+              onEdit={(s) => router.push(`/hr/sops/${s.reference}/edit`)}
               onToggle={setTogglingSop}
               search={search}
               onSearch={setSearch}
@@ -332,26 +332,6 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
         </DialogContent>
       </Dialog>
 
-      {/* Edit SOP Dialog */}
-      <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
-        <DialogContent className="sm:max-w-md rounded">
-          <DialogHeader>
-            <DialogTitle className="text-xl font-semibold text-brand-700">Edit SOP Details</DialogTitle>
-            <DialogDescription className="font-medium">
-              Update information for &quot;{editingSop?.title}&quot;
-            </DialogDescription>
-          </DialogHeader>
-          {editingSop && (
-            <UpdateSop
-              sopData={editingSop}
-              onSuccess={() => {
-                setEditingSop(null);
-                refetchCategory();
-              }}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Update Category Dialog */}
       <Dialog open={isUpdateOpen} onOpenChange={setIsUpdateOpen}>
