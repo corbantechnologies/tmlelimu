@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
@@ -92,6 +94,7 @@ export default function BadgesView({
 }: {
   isHR?: boolean;
 }) {
+  const router = useRouter();
   const headers = useAxiosAuth();
   const queryClient = useQueryClient();
 
@@ -197,14 +200,14 @@ export default function BadgesView({
           <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
-              onClick={() => setIsCreateOpen(true)}
+              onClick={() => router.push("/hr/badges/new")}
               className="border-stone-200 text-stone-700 hover:text-brand-700"
             >
               <PlusCircle className="w-4 h-4 mr-2" />
               New badge
             </Button>
             <Button
-              onClick={() => setIsAwardOpen(true)}
+              onClick={() => router.push("/hr/badges/award")}
               className="bg-brand-700 hover:bg-brand-800 text-white"
             >
               <Gift className="w-4 h-4 mr-2" />
@@ -459,33 +462,7 @@ export default function BadgesView({
 
       {isHR && (
         <>
-          <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-            <DialogContent className="sm:max-w-lg rounded">
-              <DialogHeader>
-                <DialogTitle className="text-brand-700">
-                  Create Custom Badge
-                </DialogTitle>
-                <DialogDescription>
-                  Define a new recognition badge that HR can award to staff.
-                </DialogDescription>
-              </DialogHeader>
-              <CreateBadge onSuccess={() => setIsCreateOpen(false)} />
-            </DialogContent>
-          </Dialog>
 
-          <Dialog open={isAwardOpen} onOpenChange={setIsAwardOpen}>
-            <DialogContent className="sm:max-w-lg rounded">
-              <DialogHeader>
-                <DialogTitle className="text-brand-700">
-                  Award Badge to Employee
-                </DialogTitle>
-                <DialogDescription>
-                  Recognize an employee with a custom badge, optionally linked to an SOP.
-                </DialogDescription>
-              </DialogHeader>
-              <AwardBadge onSuccess={() => setIsAwardOpen(false)} />
-            </DialogContent>
-          </Dialog>
         </>
       )}
     </div>

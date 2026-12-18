@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { useState } from "react";
 import { MoreHorizontal, ShieldAlert, ShieldCheck, PlusCircle, KeyRound } from "lucide-react";
 import { useFetchEmployees } from "@/hooks/accounts/actions";
@@ -50,6 +52,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 
 export default function EmployeeManagementPage() {
+  const router = useRouter();
   const { data: employeesData, isLoading, refetch } = useFetchEmployees();
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -141,9 +144,6 @@ export default function EmployeeManagementPage() {
             className="rounded bg-white md:w-72 p-2"
           />
 
-          <Dialog open={isCreateHROpen} onOpenChange={setIsCreateHROpen}>
-            <Dialog open={isCreateEmployeeOpen} onOpenChange={setIsCreateEmployeeOpen}>
-              <Dialog open={isCreateBulkEmployeeOpen} onOpenChange={setIsCreateBulkEmployeeOpen}>
                 <Dialog open={isCreateBulkUploadOpen} onOpenChange={setIsCreateBulkUploadOpen}>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -155,17 +155,17 @@ export default function EmployeeManagementPage() {
                     <DropdownMenuContent align="end" className="w-64">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem onSelect={() => setIsCreateEmployeeOpen(true)} className="cursor-pointer">
+                      <DropdownMenuItem onSelect={() => router.push("/hr/employees/new")} className="cursor-pointer">
                         Create Single Employee
                       </DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => setIsCreateBulkEmployeeOpen(true)} className="cursor-pointer">
+                      <DropdownMenuItem onSelect={() => router.push("/hr/employees/bulk")} className="cursor-pointer">
                         Bulk Create Employees (Manual form)
                       </DropdownMenuItem>
                       <DropdownMenuItem onSelect={() => setIsCreateBulkUploadOpen(true)} className="cursor-pointer">
                         Bulk Create Employees (CSV upload)
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem onSelect={() => setIsCreateHROpen(true)} className="cursor-pointer">
+                      <DropdownMenuItem onSelect={() => router.push("/hr/employees/new-hr")} className="cursor-pointer">
                         Create HR Account
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -184,48 +184,6 @@ export default function EmployeeManagementPage() {
                     />
                   </DialogContent>
                 </Dialog>
-
-                <DialogContent className="w-[95vw] sm:max-w-[800px] md:max-w-6xl lg:max-w-7xl max-h-[90vh] overflow-y-auto">
-                  <DialogHeader className="mb-4">
-                    <DialogTitle className="text-xl">Bulk Add Employees</DialogTitle>
-                    <DialogDescription>
-                      Add multiple employees at once to the Tamarind Elimu System. Fill out the rows below.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <CreateEmployeesBulk
-                    onSuccess={() => { setIsCreateBulkEmployeeOpen(false); refetch(); }}
-                    onCancel={() => setIsCreateBulkEmployeeOpen(false)}
-                  />
-                </DialogContent>
-              </Dialog>
-
-              <DialogContent className="sm:max-w-[500px]">
-                <DialogHeader>
-                  <DialogTitle>Create Employee</DialogTitle>
-                  <DialogDescription>
-                    Add a single employee to the Tamarind Elimu System.
-                  </DialogDescription>
-                </DialogHeader>
-                <CreateEmployee
-                  onSuccess={() => { setIsCreateEmployeeOpen(false); refetch(); }}
-                  onCancel={() => setIsCreateEmployeeOpen(false)}
-                />
-              </DialogContent>
-            </Dialog>
-
-            <DialogContent className="sm:max-w-[500px]">
-              <DialogHeader>
-                <DialogTitle>Create HR Account</DialogTitle>
-                <DialogDescription>
-                  Add a new HR Administrator to the system.
-                </DialogDescription>
-              </DialogHeader>
-              <CreateHR
-                onSuccess={() => { setIsCreateHROpen(false); refetch(); }}
-                onCancel={() => setIsCreateHROpen(false)}
-              />
-            </DialogContent>
-          </Dialog>
         </div>
       </div>
 

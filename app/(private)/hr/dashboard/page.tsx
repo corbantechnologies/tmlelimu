@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,6 +29,7 @@ import CreateEmployeesBulk from "@/forms/accounts/CreateEmployeesBulk";
 import CreateEmployeeBulkUpload from "@/forms/accounts/CreateEmployeesBulkUpload";
 
 export default function HRDashboard() {
+  const router = useRouter();
   const headers = useAxiosAuth();
   const { data: hrData, isLoading: isLoadingHr, refetch: refetchAccount } = useFetchAccount();
   const { data: sopsData, isLoading: isSopsLoading } = useFetchAuthSops();
@@ -110,11 +113,11 @@ export default function HRDashboard() {
               <DropdownMenuContent align="end" className="w-64 p-1.5 rounded shadow-sm border-stone-200">
                 <DropdownMenuLabel className="font-semibold text-stone-700 text-xs px-2.5 py-2">Create Users</DropdownMenuLabel>
                 <DropdownMenuSeparator className="bg-stone-100" />
-                <DropdownMenuItem onSelect={() => setIsCreateEmployeeOpen(true)} className="cursor-pointer font-semibold text-stone-600 hover:text-stone-900 rounded py-2">
+                <DropdownMenuItem onSelect={() => router.push("/hr/employees/new")} className="cursor-pointer font-semibold text-stone-600 hover:text-stone-900 rounded py-2">
                   <UserPlus className="w-4 h-4 mr-2 text-stone-400" />
                   Create Single Employee
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setIsCreateBulkEmployeeOpen(true)} className="cursor-pointer font-semibold text-stone-600 hover:text-stone-900 rounded py-2">
+                <DropdownMenuItem onSelect={() => router.push("/hr/employees/bulk")} className="cursor-pointer font-semibold text-stone-600 hover:text-stone-900 rounded py-2">
                   <ListTodo className="w-4 h-4 mr-2 text-stone-400" />
                   Bulk Create Employees (Form)
                 </DropdownMenuItem>
@@ -124,7 +127,7 @@ export default function HRDashboard() {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="bg-stone-100" />
                 <DropdownMenuLabel className="font-semibold text-stone-700 text-xs px-2.5 py-2">Administrators</DropdownMenuLabel>
-                <DropdownMenuItem onSelect={() => setIsCreateHROpen(true)} className="cursor-pointer font-semibold text-brand-700 hover:bg-brand-50 rounded py-2">
+                <DropdownMenuItem onSelect={() => router.push("/hr/employees/new-hr")} className="cursor-pointer font-semibold text-brand-700 hover:bg-brand-50 rounded py-2">
                   <ShieldCheck className="w-4 h-4 mr-2 text-brand-600" />
                   Create HR Account
                 </DropdownMenuItem>
@@ -318,41 +321,8 @@ export default function HRDashboard() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={isCreateBulkEmployeeOpen} onOpenChange={setIsCreateBulkEmployeeOpen}>
-        <DialogContent className="w-[95vw] sm:max-w-[800px] md:max-w-6xl lg:max-w-6xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader className="mb-4">
-            <DialogTitle className="text-xl font-semibold">Bulk Add Employees</DialogTitle>
-            <DialogDescription className="text-xs text-stone-400">
-              Add multiple employees at once to the Tamarind Elimu System. Fill out the rows below.
-            </DialogDescription>
-          </DialogHeader>
-          <CreateEmployeesBulk onSuccess={() => setIsCreateBulkEmployeeOpen(false)} onCancel={() => setIsCreateBulkEmployeeOpen(false)} />
-        </DialogContent>
-      </Dialog>
 
-      <Dialog open={isCreateEmployeeOpen} onOpenChange={setIsCreateEmployeeOpen}>
-        <DialogContent className="sm:max-w-[500px]">
-          <DialogHeader>
-            <DialogTitle className="font-semibold text-lg">Create Employee</DialogTitle>
-            <DialogDescription className="text-xs text-stone-400">
-              Add a single employee to the Tamarind Elimu System.
-            </DialogDescription>
-          </DialogHeader>
-          <CreateEmployee onSuccess={() => setIsCreateEmployeeOpen(false)} onCancel={() => setIsCreateEmployeeOpen(false)} />
-        </DialogContent>
-      </Dialog>
 
-      <Dialog open={isCreateHROpen} onOpenChange={setIsCreateHROpen}>
-        <DialogContent className="sm:max-w-[500px]">
-          <DialogHeader>
-            <DialogTitle className="font-semibold text-lg">Create HR Account</DialogTitle>
-            <DialogDescription className="text-xs text-stone-400">
-              Add a new HR Administrator to the system.
-            </DialogDescription>
-          </DialogHeader>
-          <CreateHR onSuccess={() => setIsCreateHROpen(false)} onCancel={() => setIsCreateHROpen(false)} />
-        </DialogContent>
-      </Dialog>
 
     </div>
   );

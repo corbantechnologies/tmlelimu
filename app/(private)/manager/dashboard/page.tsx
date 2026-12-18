@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import Link from "next/link";
@@ -64,6 +66,7 @@ import SOPReadersModal from "@/components/sops/SOPReadersModal";
 import toast from "react-hot-toast";
 
 export default function ManagerDashboard() {
+  const router = useRouter();
   const { data: manager, isLoading: isLoadingManager, refetch: refetchAccount } = useFetchAccount();
   const [staffQuery, setStaffQuery] = useState("");
   const [sopQuery, setSopQuery] = useState("");
@@ -341,7 +344,7 @@ export default function ManagerDashboard() {
                   />
                 </div>
                 <Button 
-                  onClick={() => setIsCreateOpen(true)}
+                  onClick={() => router.push("/manager/team-sops/new")}
                   size="sm" 
                   className="bg-brand-700 hover:bg-brand-800 text-white h-10 px-4 rounded shadow-md gap-2 font-semibold text-[11px] uppercase tracking-wide"
                 >
@@ -478,7 +481,7 @@ export default function ManagerDashboard() {
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="w-48 p-1 rounded shadow-sm border-stone-200">
                                   <DropdownMenuItem
-                                    onClick={() => setEditingSop(sop)}
+                                    onClick={() => router.push(`/manager/sops/${sop.reference}/edit`)}
                                     className="cursor-pointer font-medium text-stone-700 text-xs"
                                   >
                                     <Pencil className="mr-2 h-4 w-4" />
@@ -517,43 +520,7 @@ export default function ManagerDashboard() {
             </Card>
           </div>
 
-      {/* MODALS */}
-      <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-        <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto rounded">
-          <DialogHeader>
-            <DialogTitle className="text-xl text-brand-700 font-semibold">New SOP Document</DialogTitle>
-            <DialogDescription className="text-stone-500 font-medium">
-              Upload a new Standard Operating Procedure.
-            </DialogDescription>
-          </DialogHeader>
-          <CreateSop
-            onSuccess={() => {
-              setIsCreateOpen(false);
-              refetchAccount();
-            }}
-          />
-        </DialogContent>
-      </Dialog>
 
-      <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
-        <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto rounded">
-          <DialogHeader>
-            <DialogTitle className="text-xl text-brand-700 font-semibold">Edit SOP</DialogTitle>
-            <DialogDescription className="text-stone-500 font-medium">
-              Update the details for this SOP.
-            </DialogDescription>
-          </DialogHeader>
-          {editingSop && (
-            <UpdateSop
-              sopData={editingSop}
-              onSuccess={() => {
-                setEditingSop(null);
-                refetchAccount();
-              }}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
 
       <AlertDialog open={!!togglingSop} onOpenChange={(open) => {
         if (!isToggling && !open) setTogglingSop(null);

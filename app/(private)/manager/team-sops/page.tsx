@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Plus, EyeOff, Eye, MoreHorizontal, Files, PlusCircle, FolderPlus, Pencil, Search, ArrowUpDown, MoreVertical, ExternalLink, Download } from "lucide-react";
@@ -48,6 +50,7 @@ import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchAccount } from "@/hooks/accounts/actions";
 
 export default function TeamSopsPage() {
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [readFilter, setReadFilter] = useState<'all' | 'read' | 'unread'>('all');
   const [page, setPage] = useState(1);
@@ -148,7 +151,7 @@ export default function TeamSopsPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 rounded shadow-sm border-stone-100">
-              <DropdownMenuItem onClick={() => setIsCreateOpen(true)} className="cursor-pointer font-medium py-2">
+              <DropdownMenuItem onClick={() => router.push("/manager/team-sops/new")} className="cursor-pointer font-medium py-2">
                 <Plus className="mr-2 h-4 w-4 text-brand-600" />
                 Upload New SOP
               </DropdownMenuItem>
@@ -174,7 +177,7 @@ export default function TeamSopsPage() {
             <SOPSTable
               data={paginatedSops}
               isLoading={isLoading}
-              onEdit={setEditingSop}
+              onEdit={(s) => router.push(`/manager/sops/${s.reference}/edit`)}
               onToggle={setTogglingSop}
               search={search}
               onSearch={(val) => {
@@ -262,44 +265,7 @@ export default function TeamSopsPage() {
 
       {/* MODALS */}
 
-      {/* Create SOP Dialog */}
-      <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-        <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto rounded">
-          <DialogHeader>
-            <DialogTitle className="text-xl text-brand-700 font-semibold">New SOP Document</DialogTitle>
-            <DialogDescription className="text-stone-500 font-medium">
-              Upload a new Standard Operating Procedure to the Elimu system.
-            </DialogDescription>
-          </DialogHeader>
-          <CreateSop
-            onSuccess={() => {
-              setIsCreateOpen(false);
-              refetchAccount();
-            }}
-          />
-        </DialogContent>
-      </Dialog>
 
-      {/* Edit SOP Dialog */}
-      <Dialog open={!!editingSop} onOpenChange={(open) => !open && setEditingSop(null)}>
-        <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto rounded">
-          <DialogHeader>
-            <DialogTitle className="text-xl text-brand-700 font-semibold">Edit SOP</DialogTitle>
-            <DialogDescription className="text-stone-500 font-medium">
-              Update the details or replace the document for this SOP.
-            </DialogDescription>
-          </DialogHeader>
-          {editingSop && (
-            <UpdateSop
-              sopData={editingSop}
-              onSuccess={() => {
-                setEditingSop(null);
-                refetchAccount();
-              }}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Create Category Dialog */}
       <Dialog open={isCreateCategoryOpen} onOpenChange={setIsCreateCategoryOpen}>
