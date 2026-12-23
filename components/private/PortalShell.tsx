@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -8,32 +8,38 @@ import { useSession } from "next-auth/react";
 import { signOutToLogin } from "@/lib/signOutToLogin";
 import {
   Award,
+  BarChart3,
+  BookOpen,
   Briefcase,
-  Building2,
   ChevronDown,
   FileText,
-  LayoutDashboard,
   LogOut,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
   Search,
   ShieldCheck,
   UserRound,
   Users,
-  X,
   type LucideIcon,
   Network,
 } from "lucide-react";
+import { usePlaces } from "@/hooks/reports/actions";
+import type { PlaceNode } from "@/services/reports";
 import { cn } from "@/lib/utils";
 import { useMyAccess } from "@/hooks/roles/actions";
 import type { Workspace } from "@/services/roles";
 
-/** `needs`: any one of these permissions shows the item. Leave it out to always show it. */
-type NavItem = { href: string; label: string; icon: LucideIcon; needs?: string[] };
-type NavSection = { section: string | null; items: NavItem[] };
+type NavItem = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  /** Any one of these permissions shows the item. Leave it out to always show it. */
+  needs?: string[];
+  /** Only for people who see figures for at least one place. */
+  needsPlaces?: boolean;
+  /** Other pages this item stands for. */
+  also?: string[];
+};
 
-type SessionUser = {
+export type SessionUser = {
   first_name?: string | null;
   last_name?: string | null;
   email?: string | null;
@@ -68,57 +74,37 @@ const ROLE_LABEL: Record<PortalRole, string> = {
   employee: "Employee",
 };
 
-const NAV: Record<PortalRole, NavSection[]> = {
-  hr: [
-    { section: null, items: [{ href: "/hr/dashboard", label: "Overview", icon: LayoutDashboard }] },
-    { section: "Library", items: [{ href: "/hr/sops", label: "SOPs", icon: FileText, needs: ["content.manage", "content.view_all"] }] },
-    {
-      section: "People",
-      items: [
-        { href: "/hr/employees", label: "Employees", icon: Users, needs: ["people.manage", "roles.manage"] },
-        { href: "/hr/organisation", label: "Organisation", icon: Network, needs: ["organisation.manage"] },
-        { href: "/hr/departments", label: "Departments", icon: Building2, needs: ["organisation.manage", "departments.manage_own"] },
-        { href: "/hr/roles", label: "Roles", icon: ShieldCheck, needs: ["roles.manage"] },
-      ],
-    },
-    { section: "Recognition", items: [{ href: "/hr/badges", label: "Badges", icon: Award }] },
-  ],
-  manager: [
-    { section: null, items: [{ href: "/manager/dashboard", label: "Overview", icon: LayoutDashboard }] },
-    { section: "Library", items: [{ href: "/manager/team-sops", label: "Team SOPs", icon: Briefcase }] },
-    { section: "Recognition", items: [{ href: "/manager/badges", label: "Badges", icon: Award }] },
-  ],
-  employee: [
-    { section: null, items: [{ href: "/employee/dashboard", label: "Overview", icon: LayoutDashboard }] },
-    { section: "Library", items: [{ href: "/employee/sops", label: "SOP library", icon: FileText }] },
-    { section: "Recognition", items: [{ href: "/employee/badges", label: "My badges", icon: Award }] },
-  ],
-};
+const MY_SOPS: NavItem = { href: "/employee/dashboard", label: "My SOPs", icon: BookOpen, also: ["/employee/sops"] };
+const MY_BADGES: NavItem = { href: "/employee/badges", label: "Badges", icon: Award };
+const REPORTS: NavItem = { href: "/reports", label: "Reports", icon: BarChart3, needsPlaces: true };
 
-// Sidebar visibility is remembered across pages and visits.
-const SIDEBAR_KEY = "elimu_sidebar_hidden";
-const sidebarListeners = new Set<() => void>();
-function readSidebarHidden() {
-  try {
-    return localStorage.getItem(SIDEBAR_KEY) === "1";
-  } catch {
-    return false;
+/** What the first item is called: people who run one place see it by its kind. */
+function placesLabel(places: PlaceNode[]) {
+  if (places.length !== 1) return "My places";
+  return { group: "Places", area: "My area", unit: "My unit", department: "My department" }[places[0].level];
+}
+
+function navFor(role: PortalRole, places: PlaceNode[]): NavItem[] {
+  if (role === "hr") {
+    return [
+      { href: "/places", label: "Places", icon: Network, needsPlaces: true, also: ["/hr/organisation", "/hr/departments"] },
+      { href: "/hr/sops", label: "SOPs", icon: FileText, needs: ["content.manage", "content.view_all"] },
+      { href: "/hr/employees", label: "People", icon: Users, needs: ["people.manage", "roles.manage"] },
+      { href: "/hr/badges", label: "Badges", icon: Award },
+      { href: "/hr/roles", label: "Roles", icon: ShieldCheck, needs: ["roles.manage"] },
+      REPORTS,
+    ];
   }
+  return [
+    { href: "/places", label: placesLabel(places), icon: Network, needsPlaces: true },
+    ...(role === "manager" ? [{ href: "/manager/team-sops", label: "SOPs", icon: Briefcase, also: ["/manager/sops"] }] : []),
+    MY_SOPS,
+    MY_BADGES,
+    REPORTS,
+  ];
 }
-function setSidebarHidden(hidden: boolean) {
-  try {
-    localStorage.setItem(SIDEBAR_KEY, hidden ? "1" : "0");
-  } catch {
-    /* private window */
-  }
-  sidebarListeners.forEach((l) => l());
-}
-function subscribeSidebar(listener: () => void) {
-  sidebarListeners.add(listener);
-  return () => {
-    sidebarListeners.delete(listener);
-  };
-}
+
+const isUnder = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 function QuickJump({ items }: { items: NavItem[] }) {
   const router = useRouter();
@@ -253,6 +239,16 @@ function UserMenu({ user, role }: { user?: SessionUser | null; role: PortalRole 
           >
             <UserRound className="h-4 w-4 text-stone-400" aria-hidden /> My profile
           </Link>
+          {/* HR's menu bar has no room for these; everyone else has them there. */}
+          {role === "hr" && (
+            <Link
+              href={MY_SOPS.href}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-stone-700 hover:bg-stone-100"
+            >
+              <BookOpen className="h-4 w-4 text-stone-400" aria-hidden /> SOPs I have to read
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => signOutToLogin()}
@@ -274,10 +270,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
   const user = { ...(session?.user as SessionUser | undefined), ...access };
   const role = portalRoleOf(user);
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const sidebarHidden = useSyncExternalStore(subscribeSidebar, readSidebarHidden, () => false);
-
-  useEffect(() => setMenuOpen(false), [pathname]);
+  const { data: places } = usePlaces();
 
   const area = pathname.split("/")[1];
   const needed: PortalRole = area === "hr" || area === "manager" ? area : "employee";
@@ -289,114 +282,89 @@ export default function PortalShell({ children }: { children: React.ReactNode })
   useEffect(() => {
     if (status === "loading") return;
     if (!signedIn || rejected) signOutToLogin();
-    else if (!allowed && !accessLoading) router.replace(`/${role}/dashboard`);
+    else if (!allowed && !accessLoading) router.replace("/home");
   }, [status, signedIn, rejected, allowed, accessLoading, role, router]);
 
   const permissions = user.permissions;
-  const sections = useMemo(
-    () =>
-      NAV[role]
-        .map((s) => ({
-          ...s,
-          items: s.items.filter((i) => !i.needs || !permissions || i.needs.some((p) => permissions.includes(p))),
-        }))
-        .filter((s) => s.items.length > 0),
-    [role, permissions],
+  const items = navFor(role, places ?? []).filter(
+    (i) =>
+      (!i.needs || !permissions || i.needs.some((p) => permissions.includes(p))) &&
+      (!i.needsPlaces || (places?.length ?? 0) > 0),
   );
-  const everyItem = useMemo(() => sections.flatMap((s) => s.items), [sections]);
-  // Only the most specific match lights up.
-  const activeHref = everyItem
-    .map((i) => i.href)
-    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
-    .sort((a, b) => b.length - a.length)[0];
+  const activeHref = items.find((i) => [i.href, ...(i.also ?? [])].some((href) => isUnder(pathname, href)))?.href;
 
   if (!signedIn || rejected || !allowed) {
     return <div className="min-h-screen bg-background" aria-busy="true" />;
   }
 
-  const nav = (
-    <nav className="space-y-4 p-3">
-      {sections.map((section) => (
-        <div key={section.section ?? "main"} className="space-y-0.5">
-          {section.section && (
-            <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wide text-stone-400">{section.section}</p>
-          )}
-          {section.items.map(({ href, label, icon: Icon }) => {
-            const active = href === activeHref;
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm",
-                  active
-                    ? "bg-brand-50 font-medium text-brand-700"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900",
-                )}
-              >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden />
-                <span className="min-w-0 flex-1 truncate">{label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      ))}
-    </nav>
-  );
+  // On a phone, up to five items sit in a bar along the bottom, in reach of a
+  // thumb. HR has more, so theirs stay in a row under the header that scrolls.
+  const bottomBar = items.length <= 5;
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-stone-200 bg-white px-3 sm:px-4 print:hidden">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            className="rounded p-1.5 text-stone-600 hover:bg-stone-100 md:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Menu"}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-          <button
-            type="button"
-            className="hidden rounded p-1.5 text-stone-600 hover:bg-stone-100 md:inline-flex"
-            onClick={() => setSidebarHidden(!sidebarHidden)}
-            aria-label={sidebarHidden ? "Show the menu" : "Hide the menu"}
-            title={sidebarHidden ? "Show the menu" : "Hide the menu"}
-          >
-            {sidebarHidden ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
-          </button>
-          <Link href={NAV[role][0].items[0].href} className="flex shrink-0 items-center gap-2">
-            <Image src="/logo2.png" alt="Tamarind" width={36} height={23} className="h-6 w-auto object-contain" />
-            <span className="hidden leading-none sm:block">
-              <span className="block text-sm font-semibold tracking-tight text-brand-700">TAMARIND</span>
-              <span className="block text-[11px] font-semibold uppercase tracking-wide text-stone-500">Elimu</span>
-            </span>
+    <div className="flex min-h-screen flex-col bg-white">
+      <header className="sticky top-0 z-30 border-b border-stone-200 bg-white px-3 sm:px-5 print:hidden">
+        <div className="flex min-h-13 flex-wrap items-center gap-x-6">
+          <Link href="/home" className="flex h-13 shrink-0 items-center gap-2.5">
+            <Image src="/logo2.png" alt="The Tamarind Group" width={54} height={34} className="h-8 w-auto object-contain" />
+            <span className="text-base font-semibold text-brand-700">Elimu</span>
           </Link>
-          <div className="ml-1 sm:ml-3">
-            <QuickJump items={everyItem} />
+          <nav
+            aria-label="Main"
+            className={cn(
+              "order-last -mx-3 w-[calc(100%+1.5rem)] overflow-x-auto border-t border-stone-100 px-1 sm:mx-0 sm:w-full md:order-none md:block md:w-auto md:border-0 md:px-0",
+              bottomBar && "hidden",
+            )}
+          >
+            <ul className="flex">
+              {items.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={href === activeHref ? "page" : undefined}
+                    className={cn(
+                      "flex h-11 items-center whitespace-nowrap border-b-2 px-3 text-sm md:h-13",
+                      href === activeHref
+                        ? "border-brand-700 font-semibold text-brand-700"
+                        : "border-transparent font-medium text-stone-600 hover:text-stone-900",
+                    )}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="ml-auto flex items-center gap-2">
+            <QuickJump items={items} />
+            <UserMenu user={user} role={role} />
           </div>
         </div>
-        <UserMenu user={user} role={role} />
       </header>
 
-      <div className="flex">
-        {!sidebarHidden && (
-          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto border-r border-stone-200 bg-white md:block print:hidden">
-            {nav}
-          </aside>
-        )}
-        {menuOpen && (
-          <div className="fixed inset-0 top-14 z-40 md:hidden">
-            <button type="button" aria-label="Close menu" className="absolute inset-0 bg-stone-900/30" onClick={() => setMenuOpen(false)} />
-            <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto border-r border-stone-200 bg-white shadow-xl">
-              {nav}
-            </aside>
-          </div>
-        )}
-        <div className="min-w-0 flex-1 px-3 py-5 sm:px-4 sm:py-4 lg:px-8">{children}</div>
-      </div>
+      <div className={cn("min-w-0 flex-1 px-3 py-5 sm:px-4 sm:py-4 lg:px-8", bottomBar && "pb-24 md:pb-4")}>{children}</div>
+
+      {bottomBar && (
+        <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white md:hidden print:hidden">
+          <ul className="flex">
+            {items.map(({ href, label, icon: Icon }) => (
+              <li key={href} className="min-w-0 flex-1">
+                <Link
+                  href={href}
+                  aria-current={href === activeHref ? "page" : undefined}
+                  className={cn(
+                    "flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                    href === activeHref ? "text-brand-700" : "text-stone-600",
+                  )}
+                >
+                  <Icon className="h-5 w-5" aria-hidden />
+                  <span className="max-w-full truncate px-0.5">{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   );
 }

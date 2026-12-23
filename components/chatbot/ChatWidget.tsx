@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { MessageSquare, X, Send, Bot, User as UserIcon, Loader2, Maximize2, Minimize2 } from "lucide-react";
 import { sendChatMessage, ChatMessage } from "@/services/chatbot";
@@ -16,6 +17,9 @@ interface CustomSession extends Session {
 
 export const ChatWidget = () => {
     const { data: session } = useSession() as { data: CustomSession | null };
+    const pathname = usePathname();
+    // The reader has its Next button in this corner, so sit above it there.
+    const isReading = /\/sops\/[^/]+$/.test(pathname);
     const [isOpen, setIsOpen] = useState(false);
     const [isExpanded, setIsExpanded] = useState(false);
     const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -85,9 +89,9 @@ export const ChatWidget = () => {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div className={`fixed right-4 z-40 flex flex-col items-end md:right-6 print:hidden ${isReading ? "bottom-44 md:bottom-24" : "bottom-20 md:bottom-6"}`}>
             {isOpen && (
-                <div className={`bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg shadow-sm flex flex-col overflow-hidden mb-4 transition-all duration-300 ease-in-out ${isExpanded ? "w-[90vw] h-[85vh] sm:w-[600px] sm:h-[700px]" : "w-[380px] h-[550px]"}`}>
+                <div className={`bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg shadow-sm flex flex-col overflow-hidden mb-4 transition-all duration-300 ease-in-out ${isExpanded ? "w-[90vw] h-[85vh] sm:w-[600px] sm:h-[700px]" : "w-[calc(100vw-2rem)] h-[60dvh] sm:w-[380px] sm:h-[550px]"}`}>
                     {/* Header */}
                     <div className="bg-brand-700 p-4 flex justify-between items-center text-white shadow-md">
                         <div className="flex items-center gap-2">
@@ -180,7 +184,7 @@ export const ChatWidget = () => {
             {!isOpen && (
                 <button
                     onClick={() => setIsOpen(true)}
-                    className="w-14 h-14 bg-brand-700 hover:bg-brand-800 rounded-full shadow-sm flex items-center justify-center text-white hover:scale-105 hover:shadow-sm transition-all duration-300"
+                    className="w-12 h-12 bg-brand-700 hover:bg-brand-800 rounded-full shadow-sm flex items-center justify-center text-white hover:scale-105 hover:shadow-sm transition-all duration-300"
                 >
                     <MessageSquare size={24} />
                 </button>

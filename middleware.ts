@@ -14,5 +14,5 @@ export async function middleware(req: NextRequest) {
 // Route groups such as (private) are not part of the URL, so list the real paths.
 // A new top-level folder in app/(private) must be added here.
 export const config = {
-  matcher: ["/hr/:path*", "/manager/:path*", "/employee/:path*", "/hod/:path*", "/trainer/:path*", "/sops/:path*"],
+  matcher: ["/hr/:path*", "/manager/:path*", "/employee/:path*", "/hod/:path*", "/trainer/:path*", "/sops/:path*", "/home/:path*", "/places/:path*", "/reports/:path*"],
 };

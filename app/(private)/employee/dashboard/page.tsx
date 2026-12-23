@@ -1,115 +1,106 @@
 "use client";
 
-import { PageHeader, StatCard } from "@/components/private/PageHeader";
-import { useState } from "react";
-import { useFetchAccount } from "@/hooks/accounts/actions";
-import { Building2, FileText, Users, ShieldCheck } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import SOPSTable from "@/components/sops/SOPSTable";
+import { PlaceHeader, Section, plural } from "@/components/places/parts";
+import { useFetchAccount } from "@/hooks/accounts/actions";
 import { useFetchAssignedSops } from "@/hooks/sops/actions";
-import { createSOPReadRecord } from "@/services/sopsreadrecords";
-import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
-import toast from "react-hot-toast";
-import { SopsMinified } from "@/services/sops";
+import type { Sops } from "@/services/sops";
 
-export default function EmployeeDashboard() {
-  const headers = useAxiosAuth();
-  const { data: employee, isLoading: isLoadingEmployee, refetch: refetchAccount } = useFetchAccount();
-  const { data: assignedSops, refetch: refetchAssigned } = useFetchAssignedSops();
-  const [sopSearch, setSopSearch] = useState("");
-  const [sopReadFilter, setSopReadFilter] = useState<'all' | 'read' | 'unread'>('all');
-  const [sopPage, setSopPage] = useState(1);
-  const pageSize = 5;
+const started = (sop: Sops) => !sop.has_read && sop.progress?.status === "Reading";
 
-  if (isLoadingEmployee) {
-    return (
-      <div className="w-full space-y-4">
-        <div className="space-y-4">
-          <Skeleton className="h-10 w-64 rounded" />
-          <Skeleton className="h-4 w-96 rounded" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-32 rounded" />
-          ))}
-        </div>
-        <Skeleton className="h-96 rounded" />
-      </div>
-    );
+/** "PDF and video, you stopped at page 4 of 9". */
+function facts(sop: Sops) {
+  const assets = (sop.assets ?? []).filter((a) => a.is_active);
+  const kinds = [...new Set(assets.map((a) => a.asset_type))].sort();
+  const names = kinds.length ? kinds : sop.file ? ["pdf"] : [];
+  if (names.length === 0) return "No file yet";
+  const list = names.map((n) => (n === "pdf" ? "PDF" : n)).join(" and ").replace(/^./, (c) => c.toUpperCase());
+
+  const pages = assets.find((a) => a.asset_type === "pdf")?.total_pages || (names.includes("pdf") ? sop.total_pages : 0);
+  if (started(sop)) {
+    const page = sop.progress.highest_page_read;
+    const readingPdf = !sop.progress.last_asset_type || sop.progress.last_asset_type === "pdf";
+    if (readingPdf && page && pages) return `${list}, you stopped at page ${page} of ${pages}`;
+    return `${list}, ${sop.progress.completion_percent ?? 0}% done`;
   }
+  return pages ? `${list}, ${plural(pages, "page")}` : list;
+}
 
-  const department = employee?.departments?.[0];
-  const sops = assignedSops ?? [];
-  const unitName = department?.unit_detail?.name;
-  const team = department?.staff || [];
+function SopRow({ sop, main }: { sop: Sops; main?: boolean }) {
+  const href = `/employee/sops/${sop.reference}`;
+  return (
+    <li className="flex items-center gap-4 border-b border-stone-200 py-3.5">
+      <div className="min-w-0 flex-1">
+        <h3 className="text-base font-medium text-stone-900">
+          {sop.has_read ? <Link href={href} className="hover:text-brand-700 hover:underline">{sop.title}</Link> : sop.title}
+        </h3>
+        <p className="text-sm text-stone-600">{sop.code}, {facts(sop)}</p>
+      </div>
+      {sop.has_read ? (
+        <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-700">
+          <Check className="h-[18px] w-[18px]" aria-hidden /> Read
+        </span>
+      ) : (
+        <Button asChild variant={main ? "default" : "outline"} className="h-11 shrink-0 rounded-md px-4.5 sm:h-10">
+          <Link href={href} aria-label={`${started(sop) ? "Continue" : "Start"} ${sop.title}`}>
+            {started(sop) ? "Continue" : "Start"}
+          </Link>
+        </Button>
+      )}
+    </li>
+  );
+}
 
-  const filteredSops = sops.filter((s: any) => {
-    const matchesSearch = s.title.toLowerCase().includes(sopSearch.toLowerCase()) ||
-                          s.code.toLowerCase().includes(sopSearch.toLowerCase());
-    const matchesRead = sopReadFilter === 'all' ? true : 
-                        sopReadFilter === 'read' ? s.has_read : !s.has_read;
-    return matchesSearch && matchesRead;
-  });
+export default function MySopsPage() {
+  const { data: account } = useFetchAccount();
+  const { data: sops, isError } = useFetchAssignedSops();
 
-  const paginatedSops = filteredSops.slice((sopPage - 1) * pageSize, sopPage * pageSize);
+  if (isError) return <p className="text-sm text-stone-600">Your SOPs couldn&apos;t be loaded. Refresh the page to try again.</p>;
+  if (!sops) return <Skeleton className="mx-auto h-64 w-full max-w-5xl rounded-lg" />;
 
-  const handleMarkAsRead = async (sop: SopsMinified) => {
-    try {
-      await createSOPReadRecord(headers, { sop: sop.title });
-      toast.success("SOP marked as read successfully!");
-      refetchAccount();
-      refetchAssigned();
-    } catch (error: any) {
-      toast.error(error.response?.data?.detail || "Failed to mark SOP as read.");
-    }
-  };
+  // SOPs already started come first, so "Continue" is the first thing to press.
+  const left = sops.filter((s) => !s.has_read).sort((a, b) => Number(started(b)) - Number(started(a)));
+  const done = sops.filter((s) => s.has_read);
+  const name = account?.first_name;
+  const departments = account?.member_of?.join(" and ");
+  const headline =
+    sops.length === 0
+      ? "you have no SOPs to read yet"
+      : left.length === 0
+        ? "you have read all your SOPs"
+        : `you have ${plural(left.length, "SOP")} left to read`;
 
   return (
-    <div className="w-full space-y-4">
-      <PageHeader
-        title={`Welcome back, ${employee?.first_name ?? ""}`}
-        description={department ? `${department.name}${unitName ? ` · ${unitName}` : ""}${employee?.payroll_no ? ` · payroll no. ${employee.payroll_no}` : ""}` : "You haven't been added to a department yet. Ask HR to add you."}
+    <div className="mx-auto max-w-5xl space-y-5">
+      <PlaceHeader
+        title={name ? `${name}, ${headline}` : headline.replace(/^./, (c) => c.toUpperCase())}
+        facts={account?.member_of && (departments || "You aren't in a department yet, so you only see SOPs for the whole group. Ask HR to add you.")}
       />
-
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <StatCard label="Department" icon={Building2} value={<span className="text-lg">{department?.name || "Not assigned"}</span>} />
-        <StatCard label="Assigned SOPs" icon={FileText} value={sops.length} />
-        <StatCard label="Completed" icon={ShieldCheck} tone="green" value={`${sops.filter((s: any) => s.has_read).length} of ${sops.length}`} />
-        <StatCard label="Team members" icon={Users} tone="amber" value={team.length} />
-      </div>
-
-      <div>
-        {/* SOP Oversight Section */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-brand-700" />
-              Your SOPs
-            </h2>
+      {sops.length > 0 && (
+        <div className="flex items-center gap-3.5 text-sm font-medium text-stone-900">
+          <div aria-hidden className="h-2 flex-1 overflow-hidden rounded-full bg-stone-200">
+            <div className="h-full rounded-full bg-brand-700" style={{ width: `${(100 * done.length) / sops.length}%` }} />
           </div>
-
-          <Card className="gap-0 overflow-hidden rounded-lg border-stone-200 bg-white py-0 shadow-sm">
-            <SOPSTable
-              data={paginatedSops}
-              isLoading={false}
-              search={sopSearch}
-              onSearch={(val) => {
-                setSopSearch(val);
-                setSopPage(1);
-              }}
-              page={sopPage}
-              onPageChange={setSopPage}
-              totalCount={filteredSops.length}
-              pageSize={pageSize}
-              onMarkAsRead={handleMarkAsRead}
-              readFilter={sopReadFilter}
-              onReadFilterChange={setSopReadFilter}
-              detailBasePath="/employee/sops"
-            />
-          </Card>
+          {done.length} of {sops.length} read
         </div>
-      </div>
+      )}
+      {left.length > 0 && (
+        <Section title="To read">
+          <ul className="border-t border-stone-300">
+            {left.map((sop, i) => <SopRow key={sop.reference} sop={sop} main={i === 0} />)}
+          </ul>
+        </Section>
+      )}
+      {done.length > 0 && (
+        <Section title="Done">
+          <ul className="border-t border-stone-300">
+            {done.map((sop) => <SopRow key={sop.reference} sop={sop} />)}
+          </ul>
+        </Section>
+      )}
     </div>
   );
 }

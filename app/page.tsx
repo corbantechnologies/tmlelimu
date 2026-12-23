@@ -48,7 +48,7 @@ const FEATURES = [
 
 const STEPS = [
   { icon: ShieldCheck, title: "Activate your account", body: "HR sends you an invitation. Set your password from the link in the email." },
-  { icon: FileText, title: "Open your department's SOPs", body: "Your dashboard lists the procedures assigned to your department first." },
+  { icon: FileText, title: "Open your department's SOPs", body: "Your home page lists the procedures you have to read." },
   { icon: CheckCircle, title: "Read to the end", body: "Progress saves as you go. Reaching the end marks the SOP complete." },
   { icon: Award, title: "Collect your badge", body: "Completion badges appear on your profile for you and your manager to see." },
 ];
@@ -64,7 +64,7 @@ const FAQS = [
   },
   {
     q: "Which SOPs do I need to read?",
-    a: "Your dashboard shows the SOPs assigned to your department. You can also browse the wider library to learn how other teams work.",
+    a: "Your home page lists them: SOPs for the whole group, your unit and your department.",
   },
   {
     q: "Who can see my progress?",
