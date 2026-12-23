@@ -5,10 +5,13 @@ import { AxiosResponse } from "axios";
 import { PaginatedResponse } from "./general";
 import { SopsMinified } from "./sops";
 import { StaffMinified } from "./accounts";
+import { UnitSummary } from "./organisation";
 
 export interface Department {
   id: string;
   name: string;
+  unit?: string | null;
+  unit_detail?: UnitSummary | null;
   email: string;
   description: string;
   head: string;
@@ -26,6 +29,7 @@ export interface Department {
 
 export interface DepartmentMinified {
   name: string;
+  unit_detail?: UnitSummary | null;
   email: string;
   description: string;
   head: string;
@@ -41,6 +45,7 @@ export interface DepartmentMinified {
 // step by step creation
 interface createDepartment {
   name: string;
+  unit?: string;
   email: string;
   description: string;
 }
@@ -55,6 +60,7 @@ interface addStaffToDepartment {
 
 interface updateDepartment {
   name?: string;
+  unit?: string;
   email?: string;
   description?: string;
   is_active?: boolean;

@@ -117,7 +117,7 @@ export default function CreateEmployeesBulk({ onSuccess, onCancel }: CreateEmplo
           <div>First Name*</div>
           <div>Last Name*</div>
           <div>Email*</div>
-          <div>Payroll No*</div>
+          <div>Payroll No</div>
           <div className="w-10 text-center">Act</div>
         </div>
 
@@ -178,11 +178,10 @@ export default function CreateEmployeesBulk({ onSuccess, onCancel }: CreateEmplo
                 />
               </div>
               <div className="space-y-1 md:space-y-0">
-                <Label className="text-xs md:hidden">Payroll No*</Label>
+                <Label className="text-xs md:hidden">Payroll No</Label>
                 <Input
                   value={employee.payroll_no}
                   onChange={(e) => handleInputChange(index, "payroll_no", e.target.value)}
-                  required
                   disabled={isPending}
                   className="h-10 px-3 w-full"
                   placeholder="PAY-001"

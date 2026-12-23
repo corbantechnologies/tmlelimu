@@ -3,8 +3,7 @@
 import { PageHeader } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import { Files, Compass, BookOpen } from "lucide-react";
-import { useFetchAuthSops } from "@/hooks/sops/actions";
-import { useFetchAccount } from "@/hooks/accounts/actions";
+import { useFetchAuthSops, useFetchAssignedSops } from "@/hooks/sops/actions";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -16,7 +15,6 @@ import { SopsMinified } from "@/services/sops";
 
 export default function EmployeeSopsPage() {
   const headers = useAxiosAuth();
-  const { data: user, isLoading: isUserLoading, refetch: refetchAccount } = useFetchAccount();
   const [deptSearch, setDeptSearch] = useState("");
   const [deptReadFilter, setDeptReadFilter] = useState<'all' | 'read' | 'unread'>('all');
   const [deptPage, setDeptPage] = useState(1);
@@ -26,14 +24,9 @@ export default function EmployeeSopsPage() {
   const [explorePage, setExplorePage] = useState(1);
   const explorePageSize = 10;
 
-  // 1. Get Department SOPs (Local from Account)
-  const departmentSops = useMemo(() => {
-    if (!user?.departments) return [];
-    // Aggregate SOPs from all departments the employee belongs to
-    const allSops = user.departments.flatMap(dept => dept.sops || []);
-    // Remove duplicates by reference
-    return Array.from(new Map(allSops.map(sop => [sop.reference, sop])).values());
-  }, [user]);
+  // 1. SOPs assigned to this employee: whole group, their units and departments
+  const { data: assigned, isLoading: isAssignedLoading, refetch: refetchAssigned } = useFetchAssignedSops();
+  const departmentSops = useMemo(() => assigned ?? [], [assigned]);
 
   const filteredDeptSops = useMemo(() => {
     return departmentSops.filter(s => {
@@ -58,7 +51,7 @@ export default function EmployeeSopsPage() {
     try {
       await createSOPReadRecord(headers, { sop: sop.title });
       toast.success("SOP marked as read successfully!");
-      refetchAccount();
+      refetchAssigned();
       refetchExplore();
     } catch (error: any) {
       toast.error(error.response?.data?.detail || "Failed to mark SOP as read.");
@@ -69,7 +62,7 @@ export default function EmployeeSopsPage() {
     <div className="w-full space-y-4">
       <PageHeader
         title="SOP library"
-        description="Procedures for your department, plus everything else published across Tamarind Group."
+        description="SOPs you need to read for the group, your unit and your department, plus everything else published across Tamarind Group."
       />
 
       {/* Section 1: Departmental SOPs */}
@@ -79,7 +72,7 @@ export default function EmployeeSopsPage() {
             <Files className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-stone-900">My Department Documents</h2>
+            <h2 className="text-base font-semibold text-stone-900">Assigned to you</h2>
             <p className="text-xs text-stone-400 font-semibold uppercase tracking-wide">Core Procedures</p>
           </div>
         </div>
@@ -87,7 +80,7 @@ export default function EmployeeSopsPage() {
         <Card className="gap-0 overflow-hidden rounded-lg border-stone-200 bg-white py-0 shadow-sm">
           <SOPSTable
             data={paginatedDeptSops}
-            isLoading={isUserLoading}
+            isLoading={isAssignedLoading}
             search={deptSearch}
             onSearch={(val) => {
               setDeptSearch(val);

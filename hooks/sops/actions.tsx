@@ -1,6 +1,6 @@
 "use client";
 
-import { getSops, getSop, getAuthSop, getAuthSops, SOPFetchParams } from "@/services/sops";
+import { getSops, getSop, getAuthSop, getAuthSops, getAssignedSops, SOPFetchParams } from "@/services/sops";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosAuth from "../authentication/useAxiosAuth";
 
@@ -43,5 +43,15 @@ export function useFetchAuthSop(reference: string) {
     queryKey: ["auth-sop", reference],
     queryFn: () => getAuthSop(reference, headers),
     enabled: !!headers && !!reference,
+  });
+}
+
+/** SOPs the signed-in user must read: whole group, their units and their departments. */
+export function useFetchAssignedSops() {
+  const headers = useAxiosAuth();
+  return useQuery({
+    queryKey: ["assigned-sops"],
+    queryFn: () => getAssignedSops(headers),
+    enabled: !!headers,
   });
 }

@@ -233,6 +233,14 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               {fmt}
                             </span>
                           ))}
+                          {"audience_label" in sop && sop.audience_label && (
+                            <span
+                              className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-100 truncate max-w-[220px]"
+                              title={`For: ${sop.audience_label}`}
+                            >
+                              {sop.audience_label}
+                            </span>
+                          )}
                         </div>
                       </TableCell>
                       <TableCell className="px-4 py-2.5 text-center align-top">

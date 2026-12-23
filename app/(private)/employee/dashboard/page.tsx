@@ -22,6 +22,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import SOPSTable from "@/components/sops/SOPSTable";
+import { useFetchAssignedSops } from "@/hooks/sops/actions";
 import { createSOPReadRecord } from "@/services/sopsreadrecords";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import toast from "react-hot-toast";
@@ -30,6 +31,7 @@ import { SopsMinified } from "@/services/sops";
 export default function EmployeeDashboard() {
   const headers = useAxiosAuth();
   const { data: employee, isLoading: isLoadingEmployee, refetch: refetchAccount } = useFetchAccount();
+  const { data: assignedSops, refetch: refetchAssigned } = useFetchAssignedSops();
   const [sopSearch, setSopSearch] = useState("");
   const [sopReadFilter, setSopReadFilter] = useState<'all' | 'read' | 'unread'>('all');
   const [sopPage, setSopPage] = useState(1);
@@ -61,7 +63,8 @@ export default function EmployeeDashboard() {
   }
 
   const department = employee?.departments?.[0];
-  const sops = department?.sops || [];
+  const sops = assignedSops ?? [];
+  const unitName = department?.unit_detail?.name;
   const team = department?.staff || [];
   const userInitial = employee?.first_name?.[0] || "U";
 
@@ -80,6 +83,7 @@ export default function EmployeeDashboard() {
       await createSOPReadRecord(headers, { sop: sop.title });
       toast.success("SOP marked as read successfully!");
       refetchAccount();
+      refetchAssigned();
     } catch (error: any) {
       toast.error(error.response?.data?.detail || "Failed to mark SOP as read.");
     }
@@ -89,7 +93,7 @@ export default function EmployeeDashboard() {
     <div className="w-full space-y-4">
       <PageHeader
         title={`Welcome back, ${employee?.first_name ?? ""}`}
-        description={department ? `${department.name} · payroll no. ${employee?.payroll_no ?? ""}` : "You haven't been added to a department yet. Ask HR to add you."}
+        description={department ? `${department.name}${unitName ? ` · ${unitName}` : ""}${employee?.payroll_no ? ` · payroll no. ${employee.payroll_no}` : ""}` : "You haven't been added to a department yet. Ask HR to add you."}
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
@@ -105,7 +109,7 @@ export default function EmployeeDashboard() {
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-brand-700" />
-              Departmental Procedures
+              Your SOPs
             </h2>
           </div>
 
@@ -142,7 +146,7 @@ export default function EmployeeDashboard() {
                 {department?.name || "Department Info"}
               </CardTitle>
               <CardDescription className="text-brand-100/60 font-medium text-xs mt-1">
-                Your primary operational base
+                {unitName ? `${unitName} · ${department?.unit_detail?.area.name}` : "Your department"}
               </CardDescription>
             </CardHeader>
             <CardContent className="px-4 py-4 space-y-4">

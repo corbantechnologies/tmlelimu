@@ -14,14 +14,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -48,7 +40,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
-import CreateDepartment from "@/forms/departments/CreateDepartment";
 import UpdateDepartment from "@/forms/departments/UpdateDepartment";
 
 export default function DepartmentsPage() {
@@ -57,7 +48,6 @@ export default function DepartmentsPage() {
   const token = useAxiosAuth();
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [departmentToUpdate, setDepartmentToUpdate] = useState<Department | null>(null);
   const [departmentToDelete, setDepartmentToDelete] = useState<Department | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -79,6 +69,7 @@ export default function DepartmentsPage() {
 
   const filteredDepartments = departments?.filter(dept =>
     dept.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (dept.unit_detail?.name ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
     (dept.email && dept.email.toLowerCase().includes(searchTerm.toLowerCase()))
   ) || [];
 
@@ -106,26 +97,13 @@ export default function DepartmentsPage() {
             />
           </div>
 
-          <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-            <DialogTrigger asChild>
-              <Button className="bg-brand-700 hover:bg-brand-700/90 text-white rounded px-5 whitespace-nowrap">
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Add Department
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[500px]">
-              <DialogHeader>
-                <DialogTitle>Create New Department</DialogTitle>
-                <DialogDescription>
-                  Define a new organizational unit within the system.
-                </DialogDescription>
-              </DialogHeader>
-              <CreateDepartment
-                onSuccess={() => { setIsCreateOpen(false); refetch(); }}
-                onCancel={() => setIsCreateOpen(false)}
-              />
-            </DialogContent>
-          </Dialog>
+          <Button
+            onClick={() => router.push("/hr/departments/new")}
+            className="bg-brand-700 hover:bg-brand-700/90 text-white rounded px-4 whitespace-nowrap"
+          >
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add Department
+          </Button>
         </div>
       </div>
 
@@ -142,7 +120,7 @@ export default function DepartmentsPage() {
               <TableHeader className="bg-stone-50/50">
                 <TableRow>
                   <TableHead className="pl-6 w-[25%]">Name</TableHead>
-                  <TableHead className="w-[20%]">Email</TableHead>
+                  <TableHead className="w-[20%]">Unit</TableHead>
                   <TableHead className="w-[10%]">Status</TableHead>
                   <TableHead className="w-[15%]">Head</TableHead>
                   <TableHead className="w-[10%]">Staff Count</TableHead>
@@ -159,7 +137,14 @@ export default function DepartmentsPage() {
                         </Link>
                       </TableCell>
                       <TableCell className="text-stone-600">
-                        {dept.email || <span className="text-stone-400 italic">Not set</span>}
+                        {dept.unit_detail ? (
+                          <span>
+                            {dept.unit_detail.name}
+                            <span className="text-stone-400"> · {dept.unit_detail.area.name}</span>
+                          </span>
+                        ) : (
+                          <span className="text-stone-400 italic">No unit</span>
+                        )}
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline" className={dept.is_active ? 'bg-brand-50 text-brand-700 border-brand-200' : 'bg-red-50 text-red-700 border-red-200'}>

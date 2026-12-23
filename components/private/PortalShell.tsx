@@ -22,6 +22,7 @@ import {
   Users,
   X,
   type LucideIcon,
+  Network,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -63,6 +64,7 @@ const NAV: Record<PortalRole, NavSection[]> = {
       section: "People",
       items: [
         { href: "/hr/employees", label: "Employees", icon: Users },
+        { href: "/hr/organisation", label: "Organisation", icon: Network },
         { href: "/hr/departments", label: "Departments", icon: Building2 },
       ],
     },
