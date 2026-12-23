@@ -54,6 +54,7 @@ export default function UpdateSop({
 
   const initialValues = {
     title: sopData.title || "",
+    code: sopData.code || "",
     description: sopData.description || "",
     pdfFile: null as File | null,
     videoFile: null as File | null,
@@ -91,7 +92,7 @@ export default function UpdateSop({
 
   const handleSubmit = async (
     values: typeof initialValues,
-    { setSubmitting }: any
+    { setSubmitting, setFieldError }: any
   ) => {
     const audienceProblem = audienceError(values);
     if (audienceProblem) {
@@ -103,6 +104,7 @@ export default function UpdateSop({
       setUploadStatus("Updating SOP details...");
       const formData = new FormData();
       formData.append("title", values.title);
+      formData.append("code", values.code.trim());
       formData.append("description", values.description);
       formData.append("is_active", String(values.is_active));
       appendAudience(formData, values);
@@ -154,7 +156,11 @@ export default function UpdateSop({
       toast.success("SOP updated successfully");
       onSuccess();
     } catch (error: any) {
-      toast.error(error?.response?.data?.detail || "Failed to update SOP");
+      const codeError = error?.response?.data?.code?.[0];
+      if (codeError) setFieldError("code", codeError);
+      toast.error(
+        codeError || error?.response?.data?.title?.[0] || error?.response?.data?.detail || "Failed to update SOP"
+      );
     } finally {
       setUploadStatus("");
       setUploadProgress(0);
@@ -199,6 +205,32 @@ export default function UpdateSop({
             />
             {errors.title && touched.title && (
               <p className="text-sm text-red-500">{errors.title}</p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="code" className="text-stone-700">
+              SOP code
+            </Label>
+            <Input
+              id="code"
+              name="code"
+              type="text"
+              maxLength={50}
+              placeholder="e.g. TML-GKC-001"
+              onChange={handleChange}
+              onBlur={handleBlur}
+              value={values.code}
+              className={
+                errors.code && touched.code
+                  ? "border-red-500 focus-visible:ring-red-500"
+                  : "border-stone-200 focus-visible:ring-brand-700"
+              }
+            />
+            {errors.code && touched.code ? (
+              <p className="text-sm text-red-500">{errors.code}</p>
+            ) : (
+              <p className="text-xs text-stone-500">Leave blank to keep the current code.</p>
             )}
           </div>
 
