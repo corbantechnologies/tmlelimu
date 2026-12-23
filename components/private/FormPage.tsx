@@ -34,7 +34,7 @@ export default function FormPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <div>
         <Link
           href={backHref}
@@ -47,7 +47,7 @@ export default function FormPage({
         {description && <p className="mt-1 text-sm text-stone-600">{description}</p>}
       </div>
       <div
-        className={`rounded-lg border border-stone-200 bg-white p-5 shadow-sm sm:p-8 ${
+        className={`rounded-lg border border-stone-200 bg-white p-5 shadow-sm sm:p-5 ${
           wide ? "max-w-5xl" : "max-w-3xl"
         }`}
       >

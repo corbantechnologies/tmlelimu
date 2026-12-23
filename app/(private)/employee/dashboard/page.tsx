@@ -37,17 +37,17 @@ export default function EmployeeDashboard() {
 
   if (isLoadingEmployee) {
     return (
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-4">
         <div className="space-y-4">
           <Skeleton className="h-10 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-32 rounded" />
           ))}
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-4">
             <Skeleton className="h-96 rounded" />
           </div>
@@ -86,7 +86,7 @@ export default function EmployeeDashboard() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <PageHeader
         title={`Welcome back, ${employee?.first_name ?? ""}`}
         description={department ? `${department.name} · payroll no. ${employee?.payroll_no ?? ""}` : "You haven't been added to a department yet. Ask HR to add you."}
@@ -99,9 +99,9 @@ export default function EmployeeDashboard() {
         <StatCard label="Team members" icon={Users} tone="amber" value={team.length} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* SOP Oversight Section */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-brand-700" />
@@ -131,21 +131,21 @@ export default function EmployeeDashboard() {
         </div>
 
         {/* Sidebar Sections */}
-        <div className="space-y-8">
+        <div className="space-y-5">
           {/* Department Profile */}
           <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
-            <CardHeader className="bg-brand-700 text-white px-5 py-5">
-              <div className="w-12 h-12 bg-white/10 rounded flex items-center justify-center mb-4 backdrop-blur-md border border-white/10">
-                <Building2 className="w-6 h-6 text-brand-100" />
+            <CardHeader className="bg-brand-700 text-white px-4 py-4">
+              <div className="w-9 h-9 bg-white/10 rounded flex items-center justify-center mb-3 backdrop-blur-md border border-white/10">
+                <Building2 className="w-5 h-5 text-brand-100" />
               </div>
-              <CardTitle className="text-xl font-semibold leading-tight">
+              <CardTitle className="text-base font-semibold leading-tight">
                 {department?.name || "Department Info"}
               </CardTitle>
               <CardDescription className="text-brand-100/60 font-medium text-xs mt-1">
                 Your primary operational base
               </CardDescription>
             </CardHeader>
-            <CardContent className="px-5 py-5 space-y-6">
+            <CardContent className="px-4 py-4 space-y-4">
               <div className="space-y-2">
                 <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Mission Statement</p>
                 <p className="text-sm text-stone-600 leading-relaxed italic">

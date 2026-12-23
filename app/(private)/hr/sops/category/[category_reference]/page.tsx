@@ -110,9 +110,9 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
 
   if (isCategoryLoading) {
     return (
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-4">
         <Skeleton className="h-10 w-32 mb-6" />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <Skeleton className="h-[400px] w-full lg:col-span-2 rounded" />
           <Skeleton className="h-[400px] w-full rounded" />
         </div>
@@ -122,8 +122,8 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
 
   if (!category) {
     return (
-      <div className="p-8 mx-auto text-center space-y-4">
-        <Folder className="mx-auto h-12 w-12 text-stone-300" />
+      <div className="p-5 mx-auto text-center space-y-4">
+        <Folder className="mx-auto h-9 w-9 text-stone-300" />
         <h2 className="text-lg font-semibold text-stone-700">Category Not Found</h2>
         <Button onClick={() => router.back()} variant="outline">Go Back</Button>
       </div>
@@ -143,7 +143,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
     })) as unknown as Sops[];
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Header */}
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded hover:bg-stone-100">
@@ -161,18 +161,18 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
         <Button
           variant="outline"
           onClick={() => setIsUpdateOpen(true)}
-          className="border-brand-700/20 text-brand-700 hover:bg-brand-50 rounded px-6"
+          className="border-brand-700/20 text-brand-700 hover:bg-brand-50 rounded px-4"
         >
           <Pencil className="mr-2 h-4 w-4" />
           Edit Category
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Main Content */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-2 space-y-5">
           {/* Category Information */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
             <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Building2 className="h-5 w-5 text-brand-700" />
               Category Information
@@ -185,7 +185,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
                   {category.description || "No description provided for this category."}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-6 pt-6 border-t border-stone-100">
+              <div className="grid grid-cols-2 gap-4 pt-6 border-t border-stone-100">
                 <div>
                   <h3 className="text-xs font-semibold text-stone-400 uppercase tracking-wide mb-1 text-center">Reference Code</h3>
                   <p className="text-stone-900 font-mono font-semibold text-center bg-stone-50 py-2 rounded border border-stone-100">
@@ -208,7 +208,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
 
           {/* Associated SOPs Table Card */}
           <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden min-h-[400px]">
-            <div className="p-6 border-b border-stone-100">
+            <div className="p-4 border-b border-stone-100">
               <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <Files className="h-5 w-5 text-brand-700" />
                 Associated SOPs ({(category.sops_detail || []).length})
@@ -231,8 +231,8 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
         </div>
 
         {/* Sidebar */}
-        <div className="space-y-8">
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
+        <div className="space-y-5">
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
             <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Settings2 className="h-5 w-5 text-amber-600" />
               Management
@@ -245,7 +245,7 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
 
               <Button
                 onClick={() => setIsAddSopOpen(true)}
-                className="w-full bg-brand-700 hover:bg-brand-800 text-white rounded font-semibold shadow-md"
+                className="w-full bg-brand-700 hover:bg-brand-800 text-white rounded font-semibold shadow-xs"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 Add SOP to Category

@@ -66,14 +66,14 @@ export default function EmployeeSopsPage() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <PageHeader
         title="SOP library"
         description="Procedures for your department, plus everything else published across Tamarind Group."
       />
 
       {/* Section 1: Departmental SOPs */}
-      <section className="space-y-6">
+      <section className="space-y-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded bg-brand-700 flex items-center justify-center shadow-sm">
             <Files className="w-5 h-5 text-white" />
@@ -110,14 +110,14 @@ export default function EmployeeSopsPage() {
           <Separator className="w-full bg-stone-100" />
         </div>
         <div className="relative flex justify-center">
-          <span className="bg-[#fafafa] px-6 text-stone-300">
+          <span className="bg-[#fafafa] px-4 text-stone-300">
             <Compass className="w-6 h-6" />
           </span>
         </div>
       </div>
 
       {/* Section 2: Explore Library */}
-      <section className="space-y-6">
+      <section className="space-y-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded bg-stone-100 flex items-center justify-center border border-stone-200">
             <BookOpen className="w-5 h-5 text-stone-400" />

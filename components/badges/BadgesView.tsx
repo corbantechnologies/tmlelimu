@@ -162,7 +162,7 @@ export default function BadgesView({
 
   if (isLoading) {
     return (
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-4">
         <div className="space-y-3">
           <Skeleton className="h-8 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
@@ -182,7 +182,7 @@ export default function BadgesView({
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
@@ -262,7 +262,7 @@ export default function BadgesView({
         </div>
       </div>
 
-      <Tabs defaultValue="earned" className="space-y-6">
+      <Tabs defaultValue="earned" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {isHR ? (
             <TabsList>

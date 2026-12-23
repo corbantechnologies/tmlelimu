@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
+import { signOutToLogin } from "@/lib/signOutToLogin";
 import {
   Award,
   Briefcase,
@@ -182,7 +183,7 @@ function QuickJump({ items }: { items: NavItem[] }) {
                   </Link>
                 </li>
               ))}
-              {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-stone-500">No pages match.</li>}
+              {results.length === 0 && <li className="px-3 py-4 text-center text-sm text-stone-500">No pages match.</li>}
             </ul>
           </div>
         </div>
@@ -239,7 +240,7 @@ function UserMenu({ user, role }: { user?: SessionUser | null; role: PortalRole 
           </Link>
           <button
             type="button"
-            onClick={() => signOut({ callbackUrl: "/login" })}
+            onClick={() => signOutToLogin()}
             className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm text-red-600 hover:bg-red-50"
           >
             <LogOut className="h-4 w-4" aria-hidden /> Sign out
@@ -349,7 +350,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
             </aside>
           </div>
         )}
-        <div className="min-w-0 flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8">{children}</div>
+        <div className="min-w-0 flex-1 px-3 py-5 sm:px-4 sm:py-4 lg:px-8">{children}</div>
       </div>
     </div>
   );

@@ -83,7 +83,7 @@ export default function DepartmentsPage() {
   ) || [];
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-brand-100 rounded">
@@ -131,7 +131,7 @@ export default function DepartmentsPage() {
 
       <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden flex flex-col min-h-[500px]">
         {isLoading ? (
-          <div className="p-6 space-y-4">
+          <div className="p-4 space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
               <Skeleton key={i} className="h-16 w-full rounded" />
             ))}

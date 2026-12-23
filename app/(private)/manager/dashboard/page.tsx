@@ -148,17 +148,17 @@ export default function ManagerDashboard() {
 
   if (isLoadingManager) {
     return (
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-4">
         <div className="space-y-4">
           <Skeleton className="h-10 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-32 rounded" />
           ))}
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-4">
             <Skeleton className="h-96 rounded" />
           </div>
@@ -172,7 +172,7 @@ export default function ManagerDashboard() {
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <PageHeader
         title={`Good day, ${manager?.first_name ?? ""}`}
         description={managedDept ? `Overview of ${managedDept.name}: your team's SOPs and reading progress.` : "You don't head a department yet. Ask HR to assign one."}
@@ -185,9 +185,9 @@ export default function ManagerDashboard() {
         <StatCard label="SOPs you've completed" icon={CheckCircle2} tone="green" value={`${sops.filter((s: any) => s.has_read).length} of ${sops.length}`} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
         {/* Team Management Section */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="lg:col-span-3 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-brand-700" />
@@ -209,16 +209,16 @@ export default function ManagerDashboard() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-stone-50/50 border-b border-stone-100">
-                    <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Member</th>
-                    <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Contact</th>
-                    <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
+                    <th className="px-4 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Member</th>
+                    <th className="px-4 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Contact</th>
+                    <th className="px-4 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-50">
                   {filteredStaff.length > 0 ? (
                     filteredStaff.map((member: any) => (
                       <tr key={member.reference} className="hover:bg-stone-50/30 transition-colors group">
-                        <td className="px-6 py-4">
+                        <td className="px-4 py-4">
                           <div className="flex items-center gap-3">
                             <div className="w-9 h-9 bg-stone-100 text-stone-500 rounded flex items-center justify-center font-semibold text-sm border border-stone-200 shadow-inner group-hover:bg-white transition-colors">
                               {member.first_name?.[0] || "U"}
@@ -233,7 +233,7 @@ export default function ManagerDashboard() {
                             </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-4 py-4">
                           <div className="flex flex-col">
                             <span className="text-xs font-medium text-stone-600 flex items-center gap-1.5">
                               <Mail className="w-3 h-3 text-stone-300" />
@@ -241,7 +241,7 @@ export default function ManagerDashboard() {
                             </span>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-right">
+                        <td className="px-4 py-4 text-right">
                           <Button 
                             onClick={() => setSelectedStaffReference(member.reference)}
                             variant="ghost" 
@@ -256,7 +256,7 @@ export default function ManagerDashboard() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={3} className="px-6 py-12 text-center text-stone-400 text-sm font-medium">
+                      <td colSpan={3} className="px-4 py-12 text-center text-stone-400 text-sm font-medium">
                         {staffQuery ? `No results for "${staffQuery}"` : "No team members registered under your department."}
                       </td>
                     </tr>
@@ -272,7 +272,7 @@ export default function ManagerDashboard() {
           {/* Department Profile */}
           <Card className="border-stone-100 shadow rounded-lg overflow-hidden bg-white">
             <CardHeader className="bg-brand-700 text-white pt-4 pb-4 px-4">
-              <CardTitle className="text-xl font-semibold leading-tight">
+              <CardTitle className="text-base font-semibold leading-tight">
                 {managedDept?.name || "Department Profile"}
               </CardTitle>
             </CardHeader>
@@ -346,7 +346,7 @@ export default function ManagerDashboard() {
                 <Button 
                   onClick={() => router.push("/manager/team-sops/new")}
                   size="sm" 
-                  className="bg-brand-700 hover:bg-brand-800 text-white h-10 px-4 rounded shadow-md gap-2 font-semibold text-[11px] uppercase tracking-wide"
+                  className="bg-brand-700 hover:bg-brand-800 text-white h-10 px-4 rounded shadow-xs gap-2 font-semibold text-[11px] uppercase tracking-wide"
                 >
                   <PlusCircle className="w-4 h-4" />
                   New SOP
@@ -359,17 +359,17 @@ export default function ManagerDashboard() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-stone-50/50 border-b border-stone-100">
-                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Document</th>
-                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Code</th>
-                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Status</th>
-                      <th className="px-6 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
+                      <th className="px-4 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Document</th>
+                      <th className="px-4 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Code</th>
+                      <th className="px-4 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide">Status</th>
+                      <th className="px-4 py-4 text-[11px] font-semibold text-stone-400 uppercase tracking-wide text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-stone-50">
                     {filteredSops.length > 0 ? (
                       filteredSops.map((sop: any) => (
                         <tr key={sop.code} className="hover:bg-stone-50/30 transition-colors group">
-                          <td className="px-6 py-4">
+                          <td className="px-4 py-4">
                             <div className="flex items-center gap-3">
                               <div className="w-9 h-9 bg-brand-50 text-brand-700 rounded flex items-center justify-center border border-brand-100 shadow-inner group-hover:bg-brand-700 group-hover:text-white transition-all">
                                 <FileText className="w-5 h-5" />
@@ -386,12 +386,12 @@ export default function ManagerDashboard() {
                               </div>
                             </div>
                           </td>
-                          <td className="px-6 py-4">
+                          <td className="px-4 py-4">
                             <Badge variant="outline" className="bg-stone-50 text-stone-500 border-stone-200 text-[11px] font-semibold py-0.5 rounded px-2">
                               {sop.code}
                             </Badge>
                           </td>
-                          <td className="px-6 py-4">
+                          <td className="px-4 py-4">
                             <div className="flex flex-col items-start gap-2">
                               <Badge
                                 variant="outline"
@@ -429,7 +429,7 @@ export default function ManagerDashboard() {
                               )}
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-right">
+                          <td className="px-4 py-4 text-right">
                             <div className="flex items-center justify-end gap-1">
                               <Link href={`/manager/sops/${sop.reference}`}>
                                 <Button variant="ghost" size="sm" className="h-8 px-2 rounded text-stone-400 hover:text-brand-700 hover:bg-brand-50 text-[11px] uppercase font-semibold">
@@ -509,7 +509,7 @@ export default function ManagerDashboard() {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={4} className="px-6 py-12 text-center text-stone-400 text-sm font-medium">
+                        <td colSpan={4} className="px-4 py-12 text-center text-stone-400 text-sm font-medium">
                           {sopQuery ? `No results for "${sopQuery}"` : "No department-specific SOPs found."}
                         </td>
                       </tr>

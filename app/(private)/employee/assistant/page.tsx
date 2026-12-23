@@ -79,21 +79,21 @@ export default function AssistantPage() {
     return (
         <div className="flex h-[calc(100vh-7rem)] w-full flex-col">
             <div className="mb-6 flex items-center gap-3">
-                <div className="w-12 h-12 bg-brand-700 rounded flex items-center justify-center text-white shadow-sm">
+                <div className="w-9 h-9 bg-brand-700 rounded flex items-center justify-center text-white shadow-sm">
                     <Bot size={28} />
                 </div>
                 <div>
-                    <h1 className="text-2xl font-semibold text-stone-900">Elimu AI</h1>
+                    <h1 className="text-xl font-semibold text-stone-900">Elimu AI</h1>
                     <p className="text-stone-500">Your intelligent knowledge base for SOPs</p>
                 </div>
             </div>
 
             <div className="flex-1 bg-white border border-stone-200 rounded-lg shadow-sm flex flex-col overflow-hidden">
                 {/* Messages Area */}
-                <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                <div className="flex-1 overflow-y-auto p-4 space-y-4">
                     {messages.map((msg, idx) => (
                         <div key={idx} className={`flex gap-4 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === "user" ? "bg-brand-50 text-brand-700" : "bg-brand-800 text-white shadow-md"}`}>
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === "user" ? "bg-brand-50 text-brand-700" : "bg-brand-800 text-white shadow-xs"}`}>
                                 {msg.role === "user" ? <UserIcon size={20} /> : <Bot size={20} />}
                             </div>
                             <div className={`max-w-[80%] px-5 py-4 rounded-lg text-[15px] leading-relaxed shadow-sm ${msg.role === "user" ? "bg-brand-700 text-white rounded-tr-sm" : "bg-stone-50 border border-stone-100 text-stone-800 rounded-tl-sm overflow-hidden"}`}>
@@ -122,7 +122,7 @@ export default function AssistantPage() {
                     )}
                     {isLoading && (
                         <div className="flex gap-4">
-                            <div className="w-10 h-10 rounded-full bg-brand-800 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                            <div className="w-10 h-10 rounded-full bg-brand-800 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
                                 <Bot size={20} />
                             </div>
                             <div className="bg-stone-50 border border-stone-100 px-5 py-4 rounded-lg rounded-tl-sm shadow-sm flex items-center gap-2">
@@ -149,7 +149,7 @@ export default function AssistantPage() {
                         <button 
                             type="submit" 
                             disabled={!input.trim() || isLoading}
-                            className="absolute right-2 bg-brand-700 hover:bg-brand-800 disabled:bg-stone-300 disabled:hover:bg-stone-300 text-white p-2.5 rounded-full transition-all flex items-center justify-center shadow-md hover:shadow-sm"
+                            className="absolute right-2 bg-brand-700 hover:bg-brand-800 disabled:bg-stone-300 disabled:hover:bg-stone-300 text-white p-2.5 rounded-full transition-all flex items-center justify-center shadow-xs hover:shadow-sm"
                         >
                             {isLoading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} className="ml-0.5" />}
                         </button>

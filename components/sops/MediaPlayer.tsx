@@ -117,7 +117,7 @@ export default function MediaPlayer({
   };
 
   return (
-    <div className="flex-1 bg-stone-50 rounded-b border-t border-stone-100 flex flex-col justify-between p-4 md:p-6 gap-4 overflow-y-auto">
+    <div className="flex-1 bg-stone-50 rounded-b border-t border-stone-100 flex flex-col justify-between p-4 md:p-4 gap-4 overflow-y-auto">
       <div className="flex-1 flex flex-col items-center justify-center">
         {type === "video" ? (
           <div className="w-full max-w-4xl bg-black rounded-lg overflow-hidden shadow-sm border border-stone-800">
@@ -136,7 +136,7 @@ export default function MediaPlayer({
             />
           </div>
         ) : (
-          <div className="w-full max-w-2xl bg-white rounded-lg border border-stone-200 shadow-sm p-8 flex flex-col items-center gap-6">
+          <div className="w-full max-w-2xl bg-white rounded-lg border border-stone-200 shadow-sm p-5 flex flex-col items-center gap-4">
             <div className="w-20 h-20 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700 shadow-inner">
               <Headphones className="w-10 h-10" />
             </div>

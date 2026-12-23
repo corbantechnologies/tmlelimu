@@ -132,9 +132,9 @@ export default function TeamSopsPage() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Header & Management Controls */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-xl font-semibold text-stone-900">Team SOPs</h1>
           <p className="mt-1 text-sm text-stone-600">
@@ -165,9 +165,9 @@ export default function TeamSopsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
         {/* SOPs Section - 3/4 Width */}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="lg:col-span-3 space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <Files className="w-5 h-5 text-brand-700" />
             <h2 className="text-base font-semibold text-brand-700">Operational Documents</h2>
@@ -199,7 +199,7 @@ export default function TeamSopsPage() {
         </div>
 
         {/* Categories Section - 1/4 Width */}
-        <div className="lg:col-span-1 space-y-6">
+        <div className="lg:col-span-1 space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <PlusCircle className="w-5 h-5 text-amber-600" />
             <h2 className="text-base font-semibold text-brand-700">Categories</h2>

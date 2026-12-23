@@ -263,9 +263,9 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
 
   if (isLoadingDept || isLoadingEmployees) {
     return (
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-4">
         <Skeleton className="h-10 w-32 mb-6" />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <Skeleton className="h-[400px] w-full lg:col-span-2 rounded" />
           <Skeleton className="h-[400px] w-full rounded" />
         </div>
@@ -275,8 +275,8 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
 
   if (!department) {
     return (
-      <div className="p-8 mx-auto text-center space-y-4">
-        <Building2 className="mx-auto h-12 w-12 text-stone-300" />
+      <div className="p-5 mx-auto text-center space-y-4">
+        <Building2 className="mx-auto h-9 w-9 text-stone-300" />
         <h2 className="text-lg font-semibold text-stone-700">Department Not Found</h2>
         <Button onClick={() => router.back()} variant="outline">Go Back</Button>
       </div>
@@ -284,7 +284,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Header */}
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded">
@@ -304,7 +304,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              className="border-brand-700/20 text-brand-700 hover:bg-brand-50 rounded px-6 font-semibold"
+              className="border-brand-700/20 text-brand-700 hover:bg-brand-50 rounded px-4 font-semibold"
             >
               Actions
               <ChevronDown className="ml-2 h-4 w-4" />
@@ -324,11 +324,11 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         </DropdownMenu>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Main Details and Staff Management */}
-        <div className="lg:col-span-2 space-y-8">
+        <div className="lg:col-span-2 space-y-5">
           {/* Department Information */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
             <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Building2 className="h-5 w-5 text-brand-700" />
               Department Information
@@ -353,7 +353,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
           </div>
 
           {/* Staff Allocation */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <Users className="h-5 w-5 text-brand-700" />
@@ -399,7 +399,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                 </div>
               ))}
               {(!department.staff || department.staff.length === 0) && (
-                <div className="text-center p-6 border border-dashed rounded border-stone-200 text-stone-500">
+                <div className="text-center p-4 border border-dashed rounded border-stone-200 text-stone-500">
                   No staff members currently assigned to this department.
                 </div>
               )}
@@ -408,7 +408,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
 
           {/* Associated SOPs Table Card */}
           <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden min-h-[400px]">
-            <div className="p-6 border-b border-stone-100 flex items-center justify-between">
+            <div className="p-4 border-b border-stone-100 flex items-center justify-between">
               <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <Files className="h-5 w-5 text-brand-700" />
                 Associated SOPs ({(department.sops_detail || []).length})
@@ -442,9 +442,9 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         </div>
 
         {/* Sidebar */}
-        <div className="space-y-8">
+        <div className="space-y-5">
           {/* Department Head Assignment */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-6 space-y-6">
+          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
             <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
               <Shield className="h-5 w-5 text-amber-600" />
               Department Head
@@ -605,7 +605,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
                   </label>
                 ))
               ) : (
-                <div className="py-8 text-center space-y-2">
+                <div className="py-5 text-center space-y-2">
                   <Users className="mx-auto h-8 w-8 text-stone-300" />
                   <p className="text-stone-500 font-semibold text-sm">
                     {employees ? "No available staff found." : "Loading staff..."}
