@@ -146,9 +146,9 @@ export default function HRDashboard() {
 
       {/* Main split-layout section */}
       {!hrDept ? (
-        <div className="bg-stone-50/50 border border-stone-200/80 rounded p-16 flex flex-col items-center justify-center text-center backdrop-blur-sm shadow-inner">
-          <div className="w-16 h-16 bg-white rounded shadow-xs flex items-center justify-center text-brand-700 mb-5 border border-stone-100">
-            <Building2 className="w-8 h-8" />
+        <div className="bg-stone-50/50 border border-stone-200/80 rounded p-6 flex flex-col items-center justify-center text-center backdrop-blur-sm shadow-inner">
+          <div className="w-10 h-10 bg-white rounded shadow-xs flex items-center justify-center text-brand-700 mb-2 border border-stone-100">
+            <Building2 className="w-5 h-5" />
           </div>
           <h2 className="text-base font-semibold text-stone-900 mb-2">Welcome to Tamarind Elimu</h2>
           <p className="text-stone-500 max-w-md mx-auto text-sm leading-relaxed">
@@ -156,7 +156,7 @@ export default function HRDashboard() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           
           {/* Left Side: Department Documents list (2/3 Width) */}
           <div className="lg:col-span-2 space-y-4">
@@ -192,13 +192,13 @@ export default function HRDashboard() {
           </div>
 
           {/* Right Side Panels (1/3 Width) */}
-          <div className="space-y-5">
+          <div className="space-y-4">
             
             {/* Recent Staff list */}
             <Card className="border-stone-200/80 shadow-xs rounded-lg overflow-hidden bg-white">
-              <CardHeader className="pb-4 border-b border-stone-100 flex flex-row items-center justify-between">
+              <CardHeader className="px-3 pb-2 border-b border-stone-100 flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-base font-semibold text-stone-800">Recent Staff</CardTitle>
+                  <CardTitle className="text-sm font-semibold text-stone-800">Recent Staff</CardTitle>
                   <p className="text-xs text-stone-400 font-medium">Newly added team members</p>
                 </div>
                 <Link href="/hr/employees">
@@ -207,12 +207,12 @@ export default function HRDashboard() {
                   </Button>
                 </Link>
               </CardHeader>
-              <CardContent className="p-4">
+              <CardContent className="px-3">
                 {isEmployeesLoading ? (
                   <div className="space-y-4">
                     {[1, 2, 3].map((i) => (
                       <div key={i} className="flex items-center gap-3">
-                        <Skeleton className="w-9 h-9 rounded-full" />
+                        <Skeleton className="w-7 h-7 rounded-full" />
                         <div className="space-y-1.5 flex-1">
                           <Skeleton className="h-4 w-24" />
                           <Skeleton className="h-3 w-16" />
@@ -234,7 +234,7 @@ export default function HRDashboard() {
                       return (
                         <div key={employee.reference} className="flex items-center justify-between pt-2.5 first:pt-0 group/emp">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded bg-brand-50 border border-brand-100 flex items-center justify-center font-semibold text-xs text-brand-700 group-hover/emp:bg-brand-700 group-hover/emp:text-white transition-all duration-350">
+                            <div className="w-7 h-7 rounded bg-brand-50 border border-brand-100 flex items-center justify-center font-semibold text-xs text-brand-700 group-hover/emp:bg-brand-700 group-hover/emp:text-white transition-all duration-350">
                               {initial}
                             </div>
                             <div className="flex flex-col">
@@ -262,11 +262,11 @@ export default function HRDashboard() {
 
             {/* Departments Progress Overview */}
             <Card className="border-stone-200/80 shadow-xs rounded-lg overflow-hidden bg-white">
-              <CardHeader className="pb-4 border-b border-stone-100">
-                <CardTitle className="text-base font-semibold text-stone-800">Departments</CardTitle>
+              <CardHeader className="px-3 pb-2 border-b border-stone-100">
+                <CardTitle className="text-sm font-semibold text-stone-800">Departments</CardTitle>
                 <p className="text-xs text-stone-400 font-medium">Compliance & training coverage</p>
               </CardHeader>
-              <CardContent className="p-4">
+              <CardContent className="px-3">
                 {isDepartmentsLoading ? (
                   <div className="space-y-4">
                     {[1, 2].map((i) => (

@@ -3,6 +3,7 @@
 import { useState, use, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { addHeadToDepartment, addStaffToDepartment, addSOPToDepartment } from "@/services/departments";
+import Panel from "@/components/private/Panel";
 import HeadSelect from "@/components/private/HeadSelect";
 import { useFetchEmployees } from "@/hooks/accounts/actions";
 import { useFetchAuthSops } from "@/hooks/sops/actions";
@@ -17,7 +18,6 @@ import {
   ArrowLeft,
   Building2,
   Users,
-  Shield,
   Pencil,
   Check,
   Loader2,
@@ -262,9 +262,9 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
     return (
       <div className="w-full space-y-4">
         <Skeleton className="h-10 w-32 mb-6" />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <Skeleton className="h-[400px] w-full lg:col-span-2 rounded" />
-          <Skeleton className="h-[400px] w-full rounded" />
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <Skeleton className="h-48 w-full rounded-lg" />
+          <Skeleton className="h-32 w-full rounded-lg" />
         </div>
       </div>
     );
@@ -283,9 +283,9 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
   return (
     <div className="w-full space-y-4">
       {/* Header */}
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded">
-          <ArrowLeft className="h-5 w-5" />
+      <div className="flex items-start gap-2">
+        <Button variant="ghost" size="icon-sm" onClick={() => router.back()} className="rounded">
+          <ArrowLeft className="h-4 w-4" />
         </Button>
         <div className="flex-1">
           <div className="flex items-center gap-3">
@@ -294,13 +294,19 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
               {department.is_active ? 'Active' : 'Inactive'}
             </Badge>
           </div>
-          {department.email && <p className="text-stone-500 font-medium">Department: {department.email}</p>}
+          <p className="text-xs text-stone-500">
+            <span className="font-mono">{department.code || "No code"}</span>
+            {" · "}Created {new Date(department.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+            {department.email && <> · {department.email}</>}
+          </p>
+          {department.description && <p className="mt-1 max-w-3xl text-sm text-stone-600">{department.description}</p>}
         </div>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
+              size="sm"
               className="border-brand-700/20 text-brand-700 hover:bg-brand-50 rounded px-4 font-semibold"
             >
               Actions
@@ -321,168 +327,98 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
         </DropdownMenu>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Main Details and Staff Management */}
-        <div className="lg:col-span-2 space-y-5">
-          {/* Department Information */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
-            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-brand-700" />
-              Department Information
-            </h2>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <Panel
+          title="SOPs"
+          count={(department.sops_detail || []).length}
+          action={
+            <Button onClick={() => setIsAddSopOpen(true)} size="sm" className="h-7 gap-1 px-2 text-xs">
+              <Plus className="h-3.5 w-3.5" />
+              Add SOP
+            </Button>
+          }
+        >
+          <SOPSTable
+            data={filteredDeptSops}
+            isLoading={false}
+            onEdit={(s) => router.push(`/hr/sops/${s.reference}/edit`)}
+            onToggle={setTogglingSop}
+            onRemove={setRemovingSop}
+            search={search}
+            onSearch={setSearch}
+            page={page}
+            onPageChange={setPage}
+            totalCount={filteredDeptSops.length}
+            pageSize={pageSize}
+            showReaders={true}
+            departmentStaff={departmentStaff}
+          />
+        </Panel>
 
-            <div className="space-y-4">
-              <div>
-                <h3 className="text-sm font-medium text-stone-500 mb-1">Description</h3>
-                <p className="text-stone-900">{department.description || "No description provided."}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-stone-100">
-                <div>
-                  <h3 className="text-sm font-medium text-stone-500 mb-1">Department Code</h3>
-                  <p className="text-stone-900 font-mono">{department.code || "N/A"}</p>
+        <div className="space-y-4">
+          <Panel title="Head">
+            <div className="space-y-2 p-3">
+              <p className={`text-sm break-all ${department.head ? "font-medium text-stone-900" : "text-stone-500"}`}>
+                {department.head || "No head assigned"}
+              </p>
+              <div className="flex items-start gap-2">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <HeadSelect
+                    level="department"
+                    value={selectedHead}
+                    onChange={setSelectedHead}
+                    placeholder={department.head ? "Change head" : "Choose a person"}
+                  />
                 </div>
-                <div>
-                  <h3 className="text-sm font-medium text-stone-500 mb-1">Created At</h3>
-                  <p className="text-stone-900">{new Date(department.created_at).toLocaleDateString()}</p>
-                </div>
+                <Button onClick={handleAssignHead} disabled={!selectedHead || isAddingHead} className="h-9 px-3">
+                  {isAddingHead && <Loader2 className="h-4 w-4 animate-spin" />}
+                  Assign
+                </Button>
               </div>
             </div>
-          </div>
+          </Panel>
 
-          {/* Staff Allocation */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-                <Users className="h-5 w-5 text-brand-700" />
-                Staff Members ({department.staff?.length || 0})
-              </h2>
-              <Button
-                onClick={handleAddStaffClick}
-                className="bg-brand-700 hover:bg-brand-800 text-white rounded shadow-sm gap-2"
-                size="sm"
-              >
-                <UserPlus className="h-4 w-4" />
-                Add Staff
+          <Panel
+            title="Staff"
+            count={department.staff?.length || 0}
+            action={
+              <Button onClick={handleAddStaffClick} size="sm" className="h-7 gap-1 px-2 text-xs">
+                <UserPlus className="h-3.5 w-3.5" />
+                Add staff
               </Button>
-            </div>
-
-            {/* Current Staff List */}
-            <div className="space-y-2 max-h-[400px] overflow-y-auto pr-2">
-              {employees?.filter(e => department.staff?.includes(e.email)).map(user => (
-                <div key={user.reference} className="flex items-center justify-between p-3 rounded border border-stone-100 bg-stone-50/50 group hover:border-brand-700/30 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded bg-brand-100 flex items-center justify-center text-brand-700 font-semibold text-sm">
-                      {user.first_name?.[0]}{user.last_name?.[0]}
+            }
+          >
+            {departmentStaff.length === 0 ? (
+              <p className="px-3 py-2.5 text-sm text-stone-500">No staff yet.</p>
+            ) : (
+              <ul className="max-h-80 divide-y divide-stone-100 overflow-y-auto">
+                {departmentStaff.map((user) => (
+                  <li key={user.reference} className="flex items-center gap-2 px-3 py-1.5 hover:bg-stone-50">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-stone-900">{user.first_name} {user.last_name}</p>
+                      <p className="truncate text-xs text-stone-500">{user.email}</p>
                     </div>
-                    <div>
-                      <p className="font-medium text-sm text-stone-900">{user.first_name} {user.last_name}</p>
-                      <p className="text-xs text-stone-500">{user.email}</p>
-                    </div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleRemoveStaff(user.email)}
-                    disabled={removingStaffId === user.email}
-                    className="h-8 w-8 text-stone-400 hover:text-red-600 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity"
-                    title="Remove staff"
-                  >
-                    {removingStaffId === user.email ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-red-500" />
-                    ) : (
-                      <X className="h-4 w-4" />
-                    )}
-                  </Button>
-                </div>
-              ))}
-              {(!department.staff || department.staff.length === 0) && (
-                <div className="text-center p-4 border border-dashed rounded border-stone-200 text-stone-500">
-                  No staff members currently assigned to this department.
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Associated SOPs Table Card */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden min-h-[400px]">
-            <div className="p-4 border-b border-stone-100 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-                <Files className="h-5 w-5 text-brand-700" />
-                Associated SOPs ({(department.sops_detail || []).length})
-              </h2>
-              <Button
-                onClick={() => setIsAddSopOpen(true)}
-                className="bg-brand-700 hover:bg-brand-800 text-white rounded shadow-sm gap-2"
-                size="sm"
-              >
-                <Plus className="h-4 w-4" />
-                Add SOP
-              </Button>
-            </div>
-
-            <SOPSTable
-              data={filteredDeptSops}
-              isLoading={false}
-              onEdit={(s) => router.push(`/hr/sops/${s.reference}/edit`)}
-              onToggle={setTogglingSop}
-              onRemove={setRemovingSop}
-              search={search}
-              onSearch={setSearch}
-              page={page}
-              onPageChange={setPage}
-              totalCount={filteredDeptSops.length}
-              pageSize={pageSize}
-              showReaders={true}
-              departmentStaff={departmentStaff}
-            />
-          </div>
-        </div>
-
-        {/* Sidebar */}
-        <div className="space-y-5">
-          {/* Department Head Assignment */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
-            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-              <Shield className="h-5 w-5 text-amber-600" />
-              Department Head
-            </h2>
-
-            <div className="space-y-4">
-              {department.head ? (
-                <div className="p-4 rounded border border-amber-100 bg-amber-50/50 flex items-center gap-4">
-                  <div className="h-10 w-10 rounded bg-amber-100 flex items-center justify-center text-amber-700 font-semibold">
-                    H
-                  </div>
-                  <div>
-                    <p className="font-semibold text-amber-900">Current Head</p>
-                    <p className="text-sm text-amber-700/80 break-all">{department.head}</p>
-                  </div>
-                </div>
-              ) : (
-                <div className="p-4 rounded border border-dashed border-stone-200 bg-stone-50 text-center text-sm text-stone-500">
-                  No department head assigned
-                </div>
-              )}
-
-              <div className="pt-4 border-t border-stone-100 space-y-3">
-                <label className="text-sm font-medium text-stone-700">Assign New Head</label>
-                <div className="flex flex-col gap-3">
-                  <HeadSelect level="department" value={selectedHead} onChange={setSelectedHead} placeholder="Choose a person" />
-                  <Button
-                    onClick={handleAssignHead}
-                    disabled={!selectedHead || isAddingHead}
-                    className="w-full"
-                  >
-                    {isAddingHead && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Assign
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleRemoveStaff(user.email)}
+                      disabled={removingStaffId === user.email}
+                      className="h-7 w-7 shrink-0 text-stone-400 hover:bg-red-50 hover:text-red-600"
+                      title="Remove staff"
+                    >
+                      {removingStaffId === user.email ? (
+                        <Loader2 className="h-4 w-4 animate-spin text-red-500" />
+                      ) : (
+                        <X className="h-4 w-4" />
+                      )}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
         </div>
       </div>
-
 
       {/* Associate SOP Dialog */}
       <Dialog open={isAddSopOpen} onOpenChange={setIsAddSopOpen}>

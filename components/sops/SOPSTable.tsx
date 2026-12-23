@@ -101,7 +101,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3 border-b border-stone-200 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-3 border-b border-stone-200 px-3 py-2">
         <Search className="w-4 h-4 text-stone-400 shrink-0" />
         <Input
           placeholder="Search SOPs by title..."
@@ -165,18 +165,18 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
           <Table>
             <TableHeader className="bg-stone-50/50">
               <TableRow className="hover:bg-transparent border-stone-100">
-                <TableHead className="w-[50%] px-4 py-2 font-medium text-stone-500">
+                <TableHead className="w-[50%] h-8 px-3 py-1 font-medium text-stone-500">
                   Title
                 </TableHead>
-                <TableHead className="px-4 py-2 font-medium text-stone-500 text-center">
+                <TableHead className="h-8 px-3 py-1 font-medium text-stone-500 text-center">
                   Status
                 </TableHead>
                 {onEdit || onToggle || onRemove || onMarkAsRead ? (
-                  <TableHead className="text-right px-4 py-2 font-medium text-stone-500">
+                  <TableHead className="text-right h-8 px-3 py-1 font-medium text-stone-500">
                     Actions
                   </TableHead>
                 ) : (
-                  <TableHead className="text-right px-4 py-2 font-medium text-stone-500">
+                  <TableHead className="text-right h-8 px-3 py-1 font-medium text-stone-500">
                     Progress
                   </TableHead>
                 )}
@@ -200,7 +200,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                       key={sop.reference}
                       className="group border-stone-100 hover:bg-stone-50/50 transition-colors"
                     >
-                      <TableCell className="px-4 py-2.5 align-top">
+                      <TableCell className="px-3 py-2 align-top">
                         <div className="text-sm font-medium text-brand-700 leading-tight mb-1">
                           {detailBasePath ? (
                             <Link
@@ -243,7 +243,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="px-4 py-2.5 text-center align-top">
+                      <TableCell className="px-3 py-2 text-center align-top">
                         <div className="flex flex-wrap items-center justify-center gap-1.5">
                           <Badge
                             variant="outline"
@@ -285,7 +285,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="px-4 py-2.5 text-right align-top">
+                      <TableCell className="px-3 py-2 text-right align-top">
                         <div className="flex items-center justify-end gap-2">
                           {detailBasePath &&
                             (sop.progress?.status === "Completed" ? (
@@ -428,7 +428,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                 <TableRow>
                   <TableCell
                     colSpan={3}
-                    className="h-32 text-center text-stone-500"
+                    className="py-4 text-center text-sm text-stone-500"
                   >
                     No Standard Operating Procedures found.
                   </TableCell>
@@ -439,23 +439,23 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
         )}
       </div>
 
-      <div className="flex items-center justify-between px-4 py-4 border-t border-stone-100 bg-stone-50/50">
+      <div className="flex items-center justify-between min-h-9 px-3 py-1.5 border-t border-stone-100 bg-stone-50/50">
         <p className="text-xs text-stone-500 font-medium whitespace-nowrap">
           Showing{" "}
           <span className="text-brand-700">{data?.length || 0}</span> of{" "}
           <span className="text-brand-700">{totalCount}</span> SOPs
         </p>
-        <div className="flex items-center gap-2">
+        {totalPages > 1 && <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1 || isLoading}
-            className="h-8 w-8 p-0 rounded text-stone-500 border-stone-200"
+            className="h-7 w-7 p-0 rounded text-stone-500 border-stone-200"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <div className="flex items-center justify-center h-8 px-3 rounded border border-stone-200 bg-white text-xs font-semibold text-brand-700">
+          <div className="flex items-center justify-center h-7 px-2.5 rounded border border-stone-200 bg-white text-xs font-semibold text-brand-700">
             Page {page} of {totalPages || 1}
           </div>
           <Button
@@ -463,11 +463,11 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
             size="sm"
             onClick={() => onPageChange(page + 1)}
             disabled={page >= totalPages || isLoading}
-            className="h-8 w-8 p-0 rounded text-stone-500 border-stone-200"
+            className="h-7 w-7 p-0 rounded text-stone-500 border-stone-200"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>
-        </div>
+        </div>}
       </div>
 
       {showReaders && viewingReaders && (

@@ -52,9 +52,6 @@ export default function DepartmentsPage() {
     <div className="w-full space-y-4">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-brand-100 rounded">
-            <Building2 className="w-8 h-8 text-brand-700" />
-          </div>
           <div>
             <h1 className="text-xl font-semibold text-stone-900">Departments</h1>
             <p className="mt-1 text-sm text-stone-600">Departments, their heads and staff, and the SOPs assigned to them</p>
@@ -82,11 +79,11 @@ export default function DepartmentsPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden flex flex-col min-h-[500px]">
+      <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-4 space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
-              <Skeleton key={i} className="h-16 w-full rounded" />
+              <Skeleton key={i} className="h-9 w-full rounded" />
             ))}
           </div>
         ) : (

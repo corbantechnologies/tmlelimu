@@ -2,7 +2,7 @@
 
 import { useState, use } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Files, Folder, Plus, Settings2, MoreHorizontal, Pencil, EyeOff, Eye, Search, ArrowLeft, Loader2, Building2 } from "lucide-react";
+import { ChevronLeft, Files, Folder, Plus, MoreHorizontal, Pencil, EyeOff, Eye, Search, ArrowLeft, Loader2 } from "lucide-react";
 import { useFetchCategory } from "@/hooks/categories/actions";
 import { useFetchAuthSops } from "@/hooks/sops/actions";
 import { Sops, SopsMinified, updateSops } from "@/services/sops";
@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/alert-dialog";
 // Removed unused Card import
 
+import Panel from "@/components/private/Panel";
 import SOPSTable from "@/components/sops/SOPSTable";
 import UpdateSop from "@/forms/sops/UpdateSop";
 import UpdateCategory from "@/forms/categories/UpdateCategory";
@@ -112,9 +113,9 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
     return (
       <div className="w-full space-y-4">
         <Skeleton className="h-10 w-32 mb-6" />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <Skeleton className="h-[400px] w-full lg:col-span-2 rounded" />
-          <Skeleton className="h-[400px] w-full rounded" />
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <Skeleton className="h-48 w-full rounded-lg" />
+          <Skeleton className="h-32 w-full rounded-lg" />
         </div>
       </div>
     );
@@ -145,9 +146,9 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
   return (
     <div className="w-full space-y-4">
       {/* Header */}
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded hover:bg-stone-100">
-          <ArrowLeft className="h-5 w-5" />
+      <div className="flex items-start gap-2">
+        <Button variant="ghost" size="icon-sm" onClick={() => router.back()} className="rounded hover:bg-stone-100">
+          <ArrowLeft className="h-4 w-4" />
         </Button>
         <div className="flex-1">
           <div className="flex items-center gap-3">
@@ -156,10 +157,16 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
               {category.is_active ? 'Active' : 'Inactive'}
             </Badge>
           </div>
-          <p className="text-stone-500 font-medium">SOP Category Details</p>
+          <p className="text-xs text-stone-500">
+            <span className="font-mono">{category.code || "No code"}</span>
+            {" · "}Created {new Date(category.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+            {category.created_by && <> by {category.created_by}</>}
+          </p>
+          {category.description && <p className="mt-1 max-w-3xl text-sm text-stone-600">{category.description}</p>}
         </div>
         <Button
           variant="outline"
+          size="sm"
           onClick={() => setIsUpdateOpen(true)}
           className="border-brand-700/20 text-brand-700 hover:bg-brand-50 rounded px-4"
         >
@@ -168,99 +175,29 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ categ
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Main Content */}
-        <div className="lg:col-span-2 space-y-5">
-          {/* Category Information */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
-            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-brand-700" />
-              Category Information
-            </h2>
-
-            <div className="space-y-4">
-              <div>
-                <h3 className="text-xs font-semibold text-stone-400 uppercase tracking-wide mb-1">Description</h3>
-                <p className="text-stone-700 leading-relaxed font-medium">
-                  {category.description || "No description provided for this category."}
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-4 pt-6 border-t border-stone-100">
-                <div>
-                  <h3 className="text-xs font-semibold text-stone-400 uppercase tracking-wide mb-1 text-center">Reference Code</h3>
-                  <p className="text-stone-900 font-mono font-semibold text-center bg-stone-50 py-2 rounded border border-stone-100">
-                    {category.code || "UNCATEGORIZED"}
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-xs font-semibold text-stone-400 uppercase tracking-wide mb-1 text-center">Creation Date</h3>
-                  <p className="text-brand-700 font-semibold text-center bg-brand-50/50 py-2 rounded border border-brand-100">
-                    {new Date(category.created_at).toLocaleDateString(undefined, {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric'
-                    })}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Associated SOPs Table Card */}
-          <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden min-h-[400px]">
-            <div className="p-4 border-b border-stone-100">
-              <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-                <Files className="h-5 w-5 text-brand-700" />
-                Associated SOPs ({(category.sops_detail || []).length})
-              </h2>
-            </div>
-
-            <SOPSTable
-              data={filteredCategorySops}
-              isLoading={false}
-              onEdit={(s) => router.push(`/hr/sops/${s.reference}/edit`)}
-              onToggle={setTogglingSop}
-              search={search}
-              onSearch={setSearch}
-              page={page}
-              onPageChange={setPage}
-              totalCount={filteredCategorySops.length}
-              pageSize={pageSize}
-            />
-          </div>
-        </div>
-
-        {/* Sidebar */}
-        <div className="space-y-5">
-          <div className="bg-white rounded border border-stone-200 shadow-sm p-4 space-y-4">
-            <h2 className="text-base font-semibold text-stone-900 flex items-center gap-2">
-              <Settings2 className="h-5 w-5 text-amber-600" />
-              Management
-            </h2>
-
-            <div className="p-4 rounded border border-brand-100 bg-brand-50/30 flex flex-col gap-4">
-              <p className="text-sm font-medium text-brand-800 leading-snug">
-                Organize your SOPs by adding existing ones to this category or removing them as needed.
-              </p>
-
-              <Button
-                onClick={() => setIsAddSopOpen(true)}
-                className="w-full bg-brand-700 hover:bg-brand-800 text-white rounded font-semibold shadow-xs"
-              >
-                <Plus className="mr-2 h-4 w-4" />
-                Add SOP to Category
-              </Button>
-            </div>
-
-            <div className="pt-4 border-t border-stone-100">
-              <div className="text-center p-4 rounded bg-stone-50 border border-transparent">
-                <p className="text-xs font-semibold text-stone-400 uppercase tracking-wide mb-1">Created By</p>
-                <p className="text-sm font-semibold text-stone-800">{category.created_by || "System Admin"}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Panel
+        title="SOPs"
+        count={(category.sops_detail || []).length}
+        action={
+          <Button onClick={() => setIsAddSopOpen(true)} size="sm" className="h-7 gap-1 px-2 text-xs">
+            <Plus className="h-3.5 w-3.5" />
+            Add SOP
+          </Button>
+        }
+      >
+        <SOPSTable
+          data={filteredCategorySops}
+          isLoading={false}
+          onEdit={(s) => router.push(`/hr/sops/${s.reference}/edit`)}
+          onToggle={setTogglingSop}
+          search={search}
+          onSearch={setSearch}
+          page={page}
+          onPageChange={setPage}
+          totalCount={filteredCategorySops.length}
+          pageSize={pageSize}
+        />
+      </Panel>
 
       {/* Add SOP Dialog */}
       <Dialog open={isAddSopOpen} onOpenChange={setIsAddSopOpen}>
