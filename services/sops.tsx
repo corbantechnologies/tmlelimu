@@ -7,6 +7,9 @@ import { Department } from "./departments";
 import { Category } from "./categories";
 import { StaffMinified } from "./accounts";
 import { AssetType, SOPAsset } from "./sopassets";
+import { UnitSummary } from "./organisation";
+
+export type SOPAudience = "group" | "units" | "departments";
 
 export interface AssetProgressEntry {
   asset_type: AssetType;
@@ -48,6 +51,9 @@ export interface Sops {
   progress: SOPProgressSummary;
   is_active: boolean;
   is_all_departments: boolean;
+  audience?: SOPAudience;
+  audience_label?: string;
+  units?: UnitSummary[];
   departments: Department[];
   categories: Category[];
   read_by: StaffMinified[];
@@ -77,8 +83,9 @@ interface createSops {
   description: string;
   file?: File | null;
   is_active: boolean;
-  is_all_departments: boolean;
-  department_names: string[];
+  audience: SOPAudience;
+  unit_refs?: string[];
+  department_refs?: string[];
 }
 
 interface updateSops {
@@ -171,4 +178,16 @@ export const getAuthSop = async (
     headers
   );
   return response.data;
+};
+
+
+/** SOPs the signed-in user is expected to read (group, their units, their departments). */
+export const getAssignedSops = async (
+  headers: { headers: { Authorization: string } }
+): Promise<Sops[]> => {
+  const response: AxiosResponse<PaginatedResponse<Sops>> = await apiActions.get(
+    `/api/v1/sops/assigned/`,
+    headers
+  );
+  return response.data.results ?? [];
 };

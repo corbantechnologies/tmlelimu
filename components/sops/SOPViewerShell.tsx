@@ -443,7 +443,7 @@ export default function SOPViewerShell({
             handlePageChange={handlePageChange}
           />
         ) : (
-          <div className="flex-1 flex items-center justify-center text-sm text-stone-500 p-8">
+          <div className="flex-1 flex items-center justify-center text-sm text-stone-500 p-5">
             No media file is attached to this SOP yet.
           </div>
         )}

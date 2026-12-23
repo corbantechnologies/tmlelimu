@@ -87,7 +87,7 @@ export default function HRDashboard() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       
       {/* Top Breadcrumb & Header row */}
       <div className="space-y-4">
@@ -147,7 +147,7 @@ export default function HRDashboard() {
       {/* Main split-layout section */}
       {!hrDept ? (
         <div className="bg-stone-50/50 border border-stone-200/80 rounded p-16 flex flex-col items-center justify-center text-center backdrop-blur-sm shadow-inner">
-          <div className="w-16 h-16 bg-white rounded shadow-md flex items-center justify-center text-brand-700 mb-5 border border-stone-100">
+          <div className="w-16 h-16 bg-white rounded shadow-xs flex items-center justify-center text-brand-700 mb-5 border border-stone-100">
             <Building2 className="w-8 h-8" />
           </div>
           <h2 className="text-base font-semibold text-stone-900 mb-2">Welcome to Tamarind Elimu</h2>
@@ -156,10 +156,10 @@ export default function HRDashboard() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           
           {/* Left Side: Department Documents list (2/3 Width) */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-stone-850 flex items-center gap-2">
@@ -192,10 +192,10 @@ export default function HRDashboard() {
           </div>
 
           {/* Right Side Panels (1/3 Width) */}
-          <div className="space-y-8">
+          <div className="space-y-5">
             
             {/* Recent Staff list */}
-            <Card className="border-stone-200/80 shadow-md rounded-lg overflow-hidden bg-white">
+            <Card className="border-stone-200/80 shadow-xs rounded-lg overflow-hidden bg-white">
               <CardHeader className="pb-4 border-b border-stone-100 flex flex-row items-center justify-between">
                 <div>
                   <CardTitle className="text-base font-semibold text-stone-800">Recent Staff</CardTitle>
@@ -221,7 +221,7 @@ export default function HRDashboard() {
                     ))}
                   </div>
                 ) : (
-                  <div className="divide-y divide-stone-50 space-y-3.5">
+                  <div className="divide-y divide-stone-50 space-y-2.5">
                     {employeesData?.slice(0, 5).map((employee: any) => {
                       const initial = employee.first_name ? employee.first_name.charAt(0).toUpperCase() : "U";
                       
@@ -232,7 +232,7 @@ export default function HRDashboard() {
                       const deptName = matchingDept ? matchingDept.name : (employee.departments?.[0]?.name || "Unassigned");
                       
                       return (
-                        <div key={employee.reference} className="flex items-center justify-between pt-3.5 first:pt-0 group/emp">
+                        <div key={employee.reference} className="flex items-center justify-between pt-2.5 first:pt-0 group/emp">
                           <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded bg-brand-50 border border-brand-100 flex items-center justify-center font-semibold text-xs text-brand-700 group-hover/emp:bg-brand-700 group-hover/emp:text-white transition-all duration-350">
                               {initial}
@@ -261,7 +261,7 @@ export default function HRDashboard() {
             </Card>
 
             {/* Departments Progress Overview */}
-            <Card className="border-stone-200/80 shadow-md rounded-lg overflow-hidden bg-white">
+            <Card className="border-stone-200/80 shadow-xs rounded-lg overflow-hidden bg-white">
               <CardHeader className="pb-4 border-b border-stone-100">
                 <CardTitle className="text-base font-semibold text-stone-800">Departments</CardTitle>
                 <p className="text-xs text-stone-400 font-medium">Compliance & training coverage</p>

@@ -156,27 +156,27 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
 
       <div className="overflow-x-auto">
         {isLoading ? (
-          <div className="p-8 space-y-4">
+          <div className="p-4 space-y-2">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-16 w-full rounded" />
+              <Skeleton key={i} className="h-10 w-full rounded" />
             ))}
           </div>
         ) : (
           <Table>
             <TableHeader className="bg-stone-50/50">
               <TableRow className="hover:bg-transparent border-stone-100">
-                <TableHead className="w-[50%] px-6 py-4 font-semibold text-stone-900">
+                <TableHead className="w-[50%] px-4 py-2 font-medium text-stone-500">
                   Title
                 </TableHead>
-                <TableHead className="px-6 py-4 font-semibold text-stone-900 text-center">
+                <TableHead className="px-4 py-2 font-medium text-stone-500 text-center">
                   Status
                 </TableHead>
                 {onEdit || onToggle || onRemove || onMarkAsRead ? (
-                  <TableHead className="text-right px-6 py-4 font-semibold text-stone-900">
+                  <TableHead className="text-right px-4 py-2 font-medium text-stone-500">
                     Actions
                   </TableHead>
                 ) : (
-                  <TableHead className="text-right px-6 py-4 font-semibold text-stone-900">
+                  <TableHead className="text-right px-4 py-2 font-medium text-stone-500">
                     Progress
                   </TableHead>
                 )}
@@ -200,8 +200,8 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                       key={sop.reference}
                       className="group border-stone-100 hover:bg-stone-50/50 transition-colors"
                     >
-                      <TableCell className="px-6 py-5 align-top">
-                        <div className="font-semibold text-brand-700 leading-tight mb-1.5">
+                      <TableCell className="px-4 py-2.5 align-top">
+                        <div className="text-sm font-medium text-brand-700 leading-tight mb-1">
                           {detailBasePath ? (
                             <Link
                               href={`${detailBasePath}/${sop.reference}`}
@@ -233,10 +233,18 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               {fmt}
                             </span>
                           ))}
+                          {"audience_label" in sop && sop.audience_label && (
+                            <span
+                              className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-100 truncate max-w-[220px]"
+                              title={`For: ${sop.audience_label}`}
+                            >
+                              {sop.audience_label}
+                            </span>
+                          )}
                         </div>
                       </TableCell>
-                      <TableCell className="px-6 py-5 text-center align-top">
-                        <div className="flex flex-col items-center gap-2">
+                      <TableCell className="px-4 py-2.5 text-center align-top">
+                        <div className="flex flex-wrap items-center justify-center gap-1.5">
                           <Badge
                             variant="outline"
                             className={
@@ -249,7 +257,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                           </Badge>
                           {showReaders && sop.read_by && (
                             <div
-                              className="flex items-center -space-x-2 mt-1 cursor-pointer hover:scale-105 transition-transform bg-stone-50 border border-stone-100 rounded-full px-1.5 py-0.5"
+                              className="flex items-center -space-x-2 cursor-pointer hover:scale-105 transition-transform bg-stone-50 border border-stone-100 rounded-full px-1.5 py-0.5"
                               onClick={() => setViewingReaders(sop)}
                               title="View Readers"
                             >
@@ -277,7 +285,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="px-6 py-5 text-right align-top">
+                      <TableCell className="px-4 py-2.5 text-right align-top">
                         <div className="flex items-center justify-end gap-2">
                           {detailBasePath &&
                             (sop.progress?.status === "Completed" ? (
@@ -342,10 +350,10 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
                               <DropdownMenuTrigger asChild>
                                 <Button
                                   variant="ghost"
-                                  className="h-9 w-9 p-0 rounded hover:bg-stone-100 transition-colors"
+                                  className="h-7 w-7 p-0 rounded hover:bg-stone-100 transition-colors"
                                 >
                                   <span className="sr-only">Open menu</span>
-                                  <MoreHorizontal className="h-5 w-5 text-stone-500" />
+                                  <MoreHorizontal className="h-4 w-4 text-stone-500" />
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent
@@ -431,7 +439,7 @@ export default function SOPSTable<T extends Sops | SopsMinified>({
         )}
       </div>
 
-      <div className="flex items-center justify-between px-6 py-4 border-t border-stone-100 bg-stone-50/50">
+      <div className="flex items-center justify-between px-4 py-4 border-t border-stone-100 bg-stone-50/50">
         <p className="text-xs text-stone-500 font-medium whitespace-nowrap">
           Showing{" "}
           <span className="text-brand-700">{data?.length || 0}</span> of{" "}

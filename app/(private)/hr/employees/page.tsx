@@ -129,7 +129,7 @@ export default function EmployeeManagementPage() {
   }) || [];
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-xl font-semibold text-stone-900">Employees</h1>
@@ -189,7 +189,7 @@ export default function EmployeeManagementPage() {
 
       <div className="bg-white rounded border border-stone-200 shadow-sm overflow-hidden">
         {isLoading ? (
-          <div className="p-6 space-y-4">
+          <div className="p-4 space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="flex gap-4">
                 <Skeleton className="h-12 w-full" />

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { useSession, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
+import { signOutToLogin } from "@/lib/signOutToLogin";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, Clock } from "lucide-react";
 
@@ -100,7 +101,7 @@ export default function SessionTimeoutProvider({ children }: { children: React.R
       // If inactivity time exceeds total timeout, log out
       if (elapsed >= TIMEOUT) {
         clearInterval(interval);
-        signOut({ callbackUrl: "/login?reason=timeout" });
+        signOutToLogin("/login?reason=timeout");
         return;
       }
 
@@ -169,7 +170,7 @@ export default function SessionTimeoutProvider({ children }: { children: React.R
                   Keep Active
                 </Button>
                 <Button
-                  onClick={() => signOut({ callbackUrl: "/login" })}
+                  onClick={() => signOutToLogin()}
                   variant="outline"
                   className="w-full h-11 sm:h-10 border-zinc-200 text-zinc-600 hover:text-zinc-900 rounded-lg font-semibold text-xs uppercase tracking-wider"
                 >

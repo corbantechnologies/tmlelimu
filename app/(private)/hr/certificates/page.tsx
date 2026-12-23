@@ -28,7 +28,7 @@ export default function SOPCertificatesPage() {
 
   if (isLoading) {
     return (
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-4">
         <div className="space-y-3">
           <Skeleton className="h-8 w-64 rounded" />
           <Skeleton className="h-4 w-96 rounded" />
@@ -57,7 +57,7 @@ export default function SOPCertificatesPage() {
     : "No issuances";
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       {/* Header */}
       <div className="space-y-2">
         <div className="flex items-center gap-2 mb-1">
@@ -148,7 +148,7 @@ export default function SOPCertificatesPage() {
                 <button
                   onClick={() => handleDownloadCertificate(cert.reference)}
                   disabled={downloadingCert === cert.reference}
-                  className="w-full h-10 bg-brand-700 hover:bg-brand-800 text-white rounded text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-md cursor-pointer disabled:opacity-50"
+                  className="w-full h-10 bg-brand-700 hover:bg-brand-800 text-white rounded text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {downloadingCert === cert.reference ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

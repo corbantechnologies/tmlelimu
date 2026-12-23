@@ -58,7 +58,7 @@ export default function CreateEmployee({ onSuccess, onCancel }: CreateEmployeePr
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
         <div className="space-y-2">
@@ -70,7 +70,7 @@ export default function CreateEmployee({ onSuccess, onCancel }: CreateEmployeePr
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
       </div>
@@ -86,19 +86,18 @@ export default function CreateEmployee({ onSuccess, onCancel }: CreateEmployeePr
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="payroll_no">Payroll Number</Label>
+          <Label htmlFor="payroll_no">Payroll number (optional)</Label>
           <Input
             id="payroll_no"
             name="payroll_no"
             value={formik.values.payroll_no}
             onChange={formik.handleChange}
-            required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
       </div>

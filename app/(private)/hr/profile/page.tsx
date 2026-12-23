@@ -9,15 +9,15 @@ export default function HRProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="w-full space-y-6">
-        <div className="flex items-center gap-6">
+      <div className="w-full space-y-4">
+        <div className="flex items-center gap-4">
           <Skeleton className="h-20 w-20 rounded" />
           <div className="space-y-2">
             <Skeleton className="h-8 w-64 rounded" />
             <Skeleton className="h-4 w-48 rounded" />
           </div>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2">
             <Skeleton className="h-96 rounded" />
           </div>

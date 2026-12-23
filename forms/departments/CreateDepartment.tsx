@@ -4,6 +4,7 @@ import { useFormik } from "formik";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import UnitSelect from "@/components/private/UnitSelect";
 import { Textarea } from "@/components/ui/textarea";
 import { createDepartment } from "@/services/departments";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
@@ -11,16 +12,18 @@ import toast from "react-hot-toast";
 import { Loader2 } from "lucide-react";
 
 interface CreateDepartmentProps {
+  defaultUnit?: string;
   onSuccess?: () => void;
   onCancel?: () => void;
 }
 
-export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartmentProps) {
+export default function CreateDepartment({ defaultUnit, onSuccess, onCancel }: CreateDepartmentProps) {
   const token = useAxiosAuth();
 
   const formik = useFormik({
     initialValues: {
       name: "",
+      unit: defaultUnit ?? "",
       email: "",
       description: "",
     },
@@ -31,7 +34,8 @@ export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartme
         formik.resetForm();
         if (onSuccess) onSuccess();
       } catch (error: any) {
-        toast.error(error.response?.data?.detail || error.response?.data?.name?.[0] || "Failed to create department");
+        toast.error(error.response?.data?.detail || error.response?.data?.name?.[0] ||
+          error.response?.data?.unit?.[0] || "Failed to create department");
       } finally {
         setSubmitting(false);
       }
@@ -41,7 +45,7 @@ export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartme
   const isPending = formik.isSubmitting;
 
   return (
-    <form onSubmit={formik.handleSubmit} className="space-y-4 pt-4">
+    <form onSubmit={formik.handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="name">Department Name*</Label>
         <Input
@@ -53,8 +57,19 @@ export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartme
           required
           disabled={isPending}
           placeholder="e.g. Human Resources"
-          className="w-full p-2"
+          className="w-full"
         />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="unit">Unit*</Label>
+        <UnitSelect
+          value={formik.values.unit}
+          onChange={(ref) => formik.setFieldValue("unit", ref)}
+          disabled={isPending}
+          required
+        />
+        <p className="text-xs text-stone-500">Department names only need to be unique within a unit.</p>
       </div>
 
       <div className="space-y-2">
@@ -67,7 +82,7 @@ export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartme
           value={formik.values.email}
           disabled={isPending}
           placeholder="hr@tamarind.co.ke"
-          className="w-full p-2"
+          className="w-full"
         />
       </div>
 

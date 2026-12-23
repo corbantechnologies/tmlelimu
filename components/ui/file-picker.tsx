@@ -67,17 +67,17 @@ export function FilePicker({
       <div
         onClick={() => inputRef.current?.click()}
         className={cn(
-          "flex min-h-[88px] cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed border-stone-200 bg-stone-50/50 p-4 transition-all hover:border-brand-700 hover:bg-brand-700/5",
+          "flex min-h-[52px] cursor-pointer items-center justify-start gap-3 rounded-md border border-dashed border-stone-300 bg-stone-50/50 px-3 py-2 transition-all hover:border-brand-700 hover:bg-brand-700/5",
           value && "border-brand-700 bg-brand-700/5",
           error && "border-red-500 bg-red-50"
         )}
       >
         {!value ? (
           <>
-            <div className="mb-2 rounded bg-stone-100 p-2 text-stone-500 group-hover:bg-brand-700/10 group-hover:text-brand-700">
+            <div className="rounded bg-stone-100 p-1.5 text-stone-500 group-hover:bg-brand-700/10 group-hover:text-brand-700">
               <Upload className="h-4 w-4" />
             </div>
-            <div className="text-center">
+            <div className="text-left">
               <p className="text-xs font-medium text-stone-700">
                 {placeholder || "Click to upload"}
               </p>

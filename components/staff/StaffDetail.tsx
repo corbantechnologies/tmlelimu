@@ -32,7 +32,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="space-y-6 p-2">
+        <div className="space-y-4 p-2">
           <div className="flex items-center gap-4">
             <Skeleton className="h-20 w-20 rounded" />
             <div className="space-y-2">
@@ -41,7 +41,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
             </div>
           </div>
           <Separator />
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-4">
             <Skeleton className="h-24 rounded" />
             <Skeleton className="h-24 rounded" />
             <Skeleton className="h-24 rounded" />
@@ -66,11 +66,11 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
     const initials = `${employee.first_name?.[0] || ""}${employee.last_name?.[0] || ""}`.toUpperCase();
 
     return (
-      <div className="space-y-8">
+      <div className="space-y-5">
         {/* Profile Identity Section */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-8 relative">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-5 relative">
           <div className="relative group">
-            <div className="w-12 h-12 bg-gradient-to-br from-brand-700 to-brand-950 text-white rounded flex items-center justify-center border-4 border-white transform transition-transform duration-300">
+            <div className="w-9 h-9 bg-gradient-to-br from-brand-700 to-brand-950 text-white rounded flex items-center justify-center border-4 border-white transform transition-transform duration-300">
               {initials || <UserIcon className="w-6 h-6" />}
             </div>
             {employee.is_active && (
@@ -120,7 +120,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
         <Separator className="bg-stone-100" />
 
         {/* Info Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="space-y-4">
             <h3 className="text-xs font-semibold text-brand-700   flex items-center gap-2">
               <Building2 className="w-4 h-4" />
@@ -140,7 +140,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
                   </Card>
                 ))
               ) : (
-                <div className="bg-stone-50 rounded border border-dashed border-stone-200 p-6 text-center">
+                <div className="bg-stone-50 rounded border border-dashed border-stone-200 p-4 text-center">
                   <p className="text-xs text-stone-400 font-medium italic">No direct department assignments found.</p>
                 </div>
               )}
@@ -182,8 +182,8 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
 
         {/* Premium Footer Branding */}
         <Card className="bg-brand-700 border-none shadow-sm overflow-hidden rounded">
-          <div className="p-4 flex flex-col md:flex-row items-center justify-between gap-6 relative">
-            <div className="absolute top-0 right-0 p-8 opacity-5">
+          <div className="p-4 flex flex-col md:flex-row items-center justify-between gap-4 relative">
+            <div className="absolute top-0 right-0 p-5 opacity-5">
               <ShieldCheck className="w-16 h-16 text-white" />
             </div>
             <div className="space-y-1 text-center md:text-left relative z-10">
@@ -203,7 +203,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-5">
       {/* Backdrop with aggressive blur and dark tint */}
       <div 
         className="absolute inset-0 bg-stone-950/70 backdrop-blur-md cursor-pointer" 
@@ -214,7 +214,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
       <div className="relative w-full max-w-4xl bg-white shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] rounded overflow-hidden border border-stone-200 flex flex-col max-h-[90vh]">
         
         {/* Modal Header: Deep Emerald & Distinct */}
-        <div className="bg-brand-700 px-8 py-6 flex items-center justify-between shrink-0 border-b border-brand-900/20">
+        <div className="bg-brand-700 px-8 py-4 flex items-center justify-between shrink-0 border-b border-brand-900/20">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center border border-white/10 backdrop-blur-sm">
               <UserIcon className="w-5 h-5 text-white opacity-80" />
@@ -233,7 +233,7 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
         </div>
         
         {/* Modal Content: Deep padding and vertical scrolling */}
-        <div className="p-8 md:p-12 overflow-y-auto custom-scrollbar bg-[#fafafa]">
+        <div className="p-5 md:p-12 overflow-y-auto custom-scrollbar bg-[#fafafa]">
           {renderContent()}
         </div>
       </div>

@@ -4,6 +4,7 @@ import { useFormik } from "formik";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import UnitSelect from "@/components/private/UnitSelect";
 import { Textarea } from "@/components/ui/textarea";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { Department, updateDepartment } from "@/services/departments";
@@ -23,6 +24,7 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
   const formik = useFormik({
     initialValues: {
       name: department.name || "",
+      unit: department.unit || "",
       email: department.email || "",
       description: department.description || "",
       is_active: department.is_active ?? true,
@@ -33,7 +35,8 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
         toast.success("Department updated successfully");
         if (onSuccess) onSuccess();
       } catch (error: any) {
-        toast.error(error.response?.data?.detail || error.response?.data?.name?.[0] || "Failed to update department");
+        toast.error(error.response?.data?.detail || error.response?.data?.name?.[0] ||
+          error.response?.data?.unit?.[0] || "Failed to update department");
       } finally {
         setSubmitting(false);
       }
@@ -54,8 +57,19 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
           value={formik.values.name}
           required
           disabled={isPending}
-          className="w-full p-2"
+          className="w-full"
         />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="unit">Unit*</Label>
+        <UnitSelect
+          value={formik.values.unit}
+          onChange={(ref) => formik.setFieldValue("unit", ref)}
+          disabled={isPending}
+          required
+        />
+        <p className="text-xs text-stone-500">Department names only need to be unique within a unit.</p>
       </div>
 
       <div className="space-y-2">
@@ -67,7 +81,7 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
           onChange={formik.handleChange}
           value={formik.values.email}
           disabled={isPending}
-          className="w-full p-2"
+          className="w-full"
         />
       </div>
 

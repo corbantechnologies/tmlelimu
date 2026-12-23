@@ -21,11 +21,9 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { FilePicker } from "@/components/ui/file-picker";
-import { Checkbox } from "@/components/ui/checkbox";
-import { useFetchDepartments } from "@/hooks/departments/actions";
+import AudiencePicker, { appendAudience, audienceError } from "@/components/sops/AudiencePicker";
+import type { SOPAudience } from "@/services/sops";
 import {
-  Building2,
-  Search,
   FileText,
   Video,
   Headphones,
@@ -47,13 +45,11 @@ export default function UpdateSop({
 }) {
   const [uploadStatus, setUploadStatus] = useState("");
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [deptSearch, setDeptSearch] = useState("");
+  const [audienceErr, setAudienceErr] = useState<string | null>(null);
   const [existingAssets, setExistingAssets] = useState<SOPAsset[]>(
     sopData.assets || []
   );
   const [removingAssetRef, setRemovingAssetRef] = useState<string | null>(null);
-  const { data: departments, isLoading: isLoadingDepartments } =
-    useFetchDepartments();
   const queryClient = useQueryClient();
 
   const initialValues = {
@@ -63,11 +59,15 @@ export default function UpdateSop({
     videoFile: null as File | null,
     audioFile: null as File | null,
     is_active: sopData.is_active !== undefined ? sopData.is_active : true,
-    is_all_departments:
-      "is_all_departments" in sopData ? sopData.is_all_departments : false,
-    department_names:
+    audience: (("audience" in sopData && sopData.audience) ||
+      (sopData.is_all_departments ? "group" : "departments")) as SOPAudience,
+    unit_refs:
+      "units" in sopData && Array.isArray(sopData.units)
+        ? sopData.units.map((u) => u.reference)
+        : ([] as string[]),
+    department_refs:
       "departments" in sopData && Array.isArray(sopData.departments)
-        ? sopData.departments.map((d: any) => d.name)
+        ? sopData.departments.map((d) => d.reference)
         : ([] as string[]),
   };
 
@@ -93,17 +93,19 @@ export default function UpdateSop({
     values: typeof initialValues,
     { setSubmitting }: any
   ) => {
+    const audienceProblem = audienceError(values);
+    if (audienceProblem) {
+      setAudienceErr(audienceProblem);
+      setSubmitting(false);
+      return;
+    }
     try {
       setUploadStatus("Updating SOP details...");
       const formData = new FormData();
       formData.append("title", values.title);
       formData.append("description", values.description);
       formData.append("is_active", String(values.is_active));
-      formData.append("is_all_departments", String(values.is_all_departments));
-
-      values.department_names.forEach((name: string) => {
-        formData.append("department_names", name);
-      });
+      appendAudience(formData, values);
 
       await updateSops(sopData.reference, formData, headers);
 
@@ -309,8 +311,22 @@ export default function UpdateSop({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-row items-center justify-between rounded border border-stone-200 bg-stone-50 p-3 shadow-sm">
+          <AudiencePicker
+            value={{
+              audience: values.audience,
+              unit_refs: values.unit_refs,
+              department_refs: values.department_refs,
+            }}
+            onChange={(v) => {
+              setFieldValue("audience", v.audience);
+              setFieldValue("unit_refs", v.unit_refs);
+              setFieldValue("department_refs", v.department_refs);
+              setAudienceErr(null);
+            }}
+            error={audienceErr}
+          />
+
+          <div className="flex flex-row items-center justify-between rounded border border-stone-200 bg-stone-50 p-3 shadow-sm">
               <div className="space-y-0.5">
                 <Label
                   htmlFor="is_active"
@@ -329,92 +345,6 @@ export default function UpdateSop({
                 className="data-[state=checked]:bg-brand-700"
               />
             </div>
-
-            <div className="flex flex-row items-center justify-between rounded border border-stone-200 bg-stone-50 p-3 shadow-sm">
-              <div className="space-y-0.5">
-                <Label
-                  htmlFor="is_all_departments"
-                  className="text-sm text-stone-700 font-semibold"
-                >
-                  All Departments
-                </Label>
-                <p className="text-[11px] text-stone-500 leading-tight pr-2">
-                  Link to all departments automatically.
-                </p>
-              </div>
-              <Switch
-                id="is_all_departments"
-                checked={values.is_all_departments}
-                onCheckedChange={(checked) =>
-                  setFieldValue("is_all_departments", checked)
-                }
-                className="data-[state=checked]:bg-brand-700"
-              />
-            </div>
-          </div>
-
-          {!values.is_all_departments && (
-            <div className="space-y-3">
-              <Label className="text-stone-700 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-brand-700" />
-                Target Departments
-              </Label>
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-stone-400" />
-                <Input
-                  type="text"
-                  placeholder="Search departments..."
-                  className="pl-9 h-9 text-sm focus-visible:ring-brand-700 border-stone-200"
-                  value={deptSearch}
-                  onChange={(e) => setDeptSearch(e.target.value)}
-                />
-              </div>
-              <div className="max-h-40 overflow-y-auto border border-stone-200 rounded p-2 bg-stone-50/50 space-y-1">
-                {isLoadingDepartments ? (
-                  <p className="text-sm text-stone-500 p-2 text-center">
-                    Loading departments...
-                  </p>
-                ) : departments && departments.length > 0 ? (
-                  departments
-                    .filter((d) =>
-                      d.name.toLowerCase().includes(deptSearch.toLowerCase())
-                    )
-                    .map((dept) => (
-                      <label
-                        key={dept.reference}
-                        className="flex items-center space-x-3 p-2 hover:bg-white rounded cursor-pointer transition-colors border border-transparent hover:border-stone-200 shadow-sm hover:shadow"
-                      >
-                        <Checkbox
-                          checked={values.department_names.includes(dept.name)}
-                          onCheckedChange={(checked) => {
-                            const current = values.department_names;
-                            if (checked) {
-                              setFieldValue("department_names", [
-                                ...current,
-                                dept.name,
-                              ]);
-                            } else {
-                              setFieldValue(
-                                "department_names",
-                                current.filter((name: string) => name !== dept.name)
-                              );
-                            }
-                          }}
-                          className="data-[state=checked]:bg-brand-700 data-[state=checked]:border-brand-700"
-                        />
-                        <span className="text-sm font-medium text-stone-700">
-                          {dept.name}
-                        </span>
-                      </label>
-                    ))
-                ) : (
-                  <p className="text-sm text-stone-500 p-2 text-center">
-                    No departments available.
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
 
           {uploadStatus && (
             <div className="space-y-1.5 rounded border border-brand-100 bg-brand-50/60 p-3">

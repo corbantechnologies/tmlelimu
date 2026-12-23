@@ -141,7 +141,7 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-xl max-h-[85vh] flex flex-col gap-0 p-0 rounded overflow-hidden">
-        <DialogHeader className="p-6 pb-4 bg-white border-b border-stone-100">
+        <DialogHeader className="p-4 pb-4 bg-white border-b border-stone-100">
           <DialogTitle className="text-xl font-semibold text-brand-700">
             SOP Tracking & Progress
           </DialogTitle>
@@ -157,7 +157,7 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
           </div>
         ) : (
           <Tabs defaultValue="in-progress" className="flex flex-col flex-1 overflow-hidden">
-            <div className="px-6 pt-4 pb-2 bg-stone-50/50">
+            <div className="px-4 pt-4 pb-2 bg-stone-50/50">
               <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="completed" className="text-xs font-semibold uppercase tracking-wide flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -180,14 +180,14 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
 
             <div className="flex-1 overflow-hidden">
               <TabsContent value="completed" className="h-full m-0 p-0">
-                <div className="h-[400px] w-full overflow-y-auto p-6 pt-2">
+                <div className="h-[400px] w-full overflow-y-auto p-4 pt-2">
                   {completed.length > 0 ? (
                     <div className="space-y-3">
                       {completed.map(prog => renderProgressItem(prog))}
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center h-48 text-center space-y-3">
-                      <div className="w-12 h-12 rounded bg-stone-100 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded bg-stone-100 flex items-center justify-center">
                         <CheckCircle2 className="w-6 h-6 text-stone-400" />
                       </div>
                       <div>
@@ -200,14 +200,14 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
               </TabsContent>
 
               <TabsContent value="in-progress" className="h-full m-0 p-0">
-                <div className="h-[400px] w-full overflow-y-auto p-6 pt-2">
+                <div className="h-[400px] w-full overflow-y-auto p-4 pt-2">
                   {inProgress.length > 0 ? (
                     <div className="space-y-3">
                       {inProgress.map(prog => renderProgressItem(prog))}
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center h-48 text-center space-y-3">
-                      <div className="w-12 h-12 rounded bg-stone-100 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded bg-stone-100 flex items-center justify-center">
                         <BookOpen className="w-6 h-6 text-stone-400" />
                       </div>
                       <div>
@@ -220,14 +220,14 @@ export default function SOPReadersModal({ isOpen, onClose, sop, departmentStaff 
               </TabsContent>
 
               <TabsContent value="unread" className="h-full m-0 p-0">
-                <div className="h-[400px] w-full overflow-y-auto p-6 pt-2">
+                <div className="h-[400px] w-full overflow-y-auto p-4 pt-2">
                   {unreadStaff.length > 0 ? (
                     <div className="space-y-2">
                       {unreadStaff.map(staff => renderStaffItem(staff))}
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center h-48 text-center space-y-3">
-                      <div className="w-12 h-12 rounded bg-brand-50 flex items-center justify-center border border-brand-100">
+                      <div className="w-9 h-9 rounded bg-brand-50 flex items-center justify-center border border-brand-100">
                         <CheckCircle2 className="w-6 h-6 text-brand-600" />
                       </div>
                       <div>

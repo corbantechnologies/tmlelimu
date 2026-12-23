@@ -59,7 +59,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <div className="flex items-center gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-700 text-lg font-semibold text-white">
           {user.first_name?.[0]}{user.last_name?.[0]}
@@ -74,9 +74,9 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Profile Form */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-4">
           <Card className="border-stone-100 shadow-sm rounded-lg overflow-hidden bg-white">
             <CardHeader className="border-b border-stone-50 bg-stone-50/30">
               <CardTitle className="text-base font-semibold text-stone-900 flex items-center gap-2">
@@ -85,15 +85,15 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
               </CardTitle>
               <CardDescription className="text-xs font-medium">Update your name as it appears in company records.</CardDescription>
             </CardHeader>
-            <CardContent className="px-5 py-5">
+            <CardContent className="px-4 py-4">
               <Formik
                 initialValues={initialValues}
                 validationSchema={ProfileSchema}
                 onSubmit={handleSubmit}
               >
                 {({ values, errors, touched, handleChange, handleBlur }) => (
-                  <Form className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Form className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="first_name" className="text-sm font-medium text-stone-700">First Name</Label>
                         <Input
@@ -156,7 +156,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
             <CardContent className="p-0">
               <div className="divide-y divide-stone-50">
                 {user.departments?.map((dept) => (
-                  <div key={dept.reference} className="p-6 flex items-center justify-between group hover:bg-stone-50/50 transition-colors">
+                  <div key={dept.reference} className="p-4 flex items-center justify-between group hover:bg-stone-50/50 transition-colors">
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded bg-amber-50 flex items-center justify-center border border-amber-100/30">
                         <ShieldCheck className="w-5 h-5 text-amber-600" />
@@ -172,7 +172,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
                   </div>
                 ))}
                 {(!user.departments || user.departments.length === 0) && (
-                  <div className="p-8 text-center text-stone-400 text-sm italic">
+                  <div className="p-5 text-center text-stone-400 text-sm italic">
                     No departmental associations found.
                   </div>
                 )}
@@ -182,12 +182,12 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
         </div>
 
         {/* Institutional Data Sidebar */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           <Card className="border-none shadow-sm bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded overflow-hidden">
             <CardHeader className="pb-4">
               <CardTitle className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">System Registry</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6 pt-2 pb-8">
+            <CardContent className="space-y-4 pt-2 pb-8">
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded bg-white/10 flex items-center justify-center border border-white/10 shrink-0">
@@ -231,7 +231,7 @@ export default function ProfileUpdate({ user, onUpdate }: { user: User; onUpdate
           </Card>
 
           {/* Quick Stats or Footer */}
-          <div className="bg-stone-50 rounded border border-dashed border-stone-200 p-6 text-center">
+          <div className="bg-stone-50 rounded border border-dashed border-stone-200 p-4 text-center">
             <p className="text-[11px] font-semibold text-stone-400 uppercase tracking-[0.2em] mb-2">Member Since</p>
             <p className="text-sm font-semibold text-stone-900">
               {new Date(user.created_at).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}

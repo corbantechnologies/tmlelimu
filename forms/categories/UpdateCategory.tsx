@@ -67,7 +67,7 @@ export default function UpdateCategory({
               value={values.name}
               required
               disabled={isSubmitting}
-              className="border-stone-300 p-2"
+              className="border-stone-300"
             />
           </div>
 

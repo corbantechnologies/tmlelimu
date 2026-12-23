@@ -123,7 +123,7 @@ export default function HRSopsPage() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-xl font-semibold text-stone-900">SOPs</h1>
@@ -153,7 +153,7 @@ export default function HRSopsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
         {/* SOPs Section - 3/4 Width */}
         <div className="lg:col-span-3 space-y-4">
           <div className="flex items-center gap-2 mb-2">
@@ -242,7 +242,7 @@ export default function HRSopsPage() {
                 </Card>
               ))
             ) : (
-              <div className="bg-stone-50 border border-dashed border-stone-200 rounded p-8 text-center">
+              <div className="bg-stone-50 border border-dashed border-stone-200 rounded p-5 text-center">
                 <p className="text-xs text-stone-500">No categories created yet.</p>
               </div>
             )}
