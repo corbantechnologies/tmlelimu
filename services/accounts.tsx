@@ -4,8 +4,9 @@ import { apiActions, apiMultipartActions } from "@/tools/axios"
 import { AxiosResponse } from "axios";
 import { PaginatedResponse } from "./general";
 import { DepartmentMinified } from "./departments";
+import type { Access, HeadLevel } from "./roles";
 
-export interface User {
+export interface User extends Access {
     id: string;
     email: string;
     payroll_no: string;
@@ -22,6 +23,7 @@ export interface User {
     is_trainer: boolean;
     is_hod: boolean;
     is_hr: boolean;
+    is_director: boolean;
     created_at: string;
     updated_at: string;
     deleted_at: string;
@@ -84,11 +86,8 @@ interface createBulkEmployeeByHRCSV {
 }
 
 export interface UpdateUserByHRPayload {
-    is_employee?: boolean;
-    is_manager?: boolean;
-    is_trainer?: boolean;
-    is_hod?: boolean;
-    is_hr?: boolean;
+    /** The person's roles become exactly this list. */
+    role_references?: string[];
 }
 
 export interface resetMemberPassword {
@@ -152,6 +151,12 @@ export const createBulkEmployeeByHRCSV = async (data: createBulkEmployeeByHRCSV,
 
 export const getEmployees = async (headers: { headers: { Authorization: string } }): Promise<User[]> => {
     const response: AxiosResponse<PaginatedResponse<User>> = await apiActions.get(`/api/v1/auth/`, headers)
+    return response.data.results ?? [];
+}
+
+/** Active people whose role lets them head an area, unit or department. */
+export const getPossibleHeads = async (level: HeadLevel, headers: { headers: { Authorization: string } }): Promise<User[]> => {
+    const response: AxiosResponse<PaginatedResponse<User>> = await apiActions.get(`/api/v1/auth/?can_head=${level}`, headers)
     return response.data.results ?? [];
 }
 

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import DepartmentSwitch from "@/components/private/DepartmentSwitch";
 import { useFetchAccount } from "@/hooks/accounts/actions";
 import { 
   Building2, 
@@ -87,7 +88,9 @@ export default function ManagerDashboard() {
 
   const headers = useAxiosAuth();
 
-  const managedDept = manager?.departments_headed?.[0];
+  const managedDepts = manager?.departments_headed ?? [];
+  const [deptRef, setDeptRef] = useState("");
+  const managedDept = managedDepts.find((d) => d.reference === deptRef) ?? managedDepts[0];
   const sops = managedDept?.sops || [];
   const staff = managedDept?.staff || [];
   const managerInitial = manager?.first_name?.[0] || "M";
@@ -176,6 +179,7 @@ export default function ManagerDashboard() {
       <PageHeader
         title={`Good day, ${manager?.first_name ?? ""}`}
         description={managedDept ? `Overview of ${managedDept.name}: your team's SOPs and reading progress.` : "You don't head a department yet. Ask HR to assign one."}
+        actions={<DepartmentSwitch departments={managedDepts} value={managedDept?.reference} onChange={setDeptRef} />}
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">

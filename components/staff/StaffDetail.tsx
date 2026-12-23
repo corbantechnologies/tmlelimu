@@ -108,11 +108,9 @@ export default function StaffDetail({ reference, onClose }: StaffDetailProps) {
             </div>
 
             <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-2">
-              {employee.is_manager && <Badge className="bg-brand-700 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">MANAGER</Badge>}
-              {employee.is_hr && <Badge className="bg-amber-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">HR</Badge>}
-              {employee.is_hod && <Badge className="bg-blue-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">HOD</Badge>}
-              {employee.is_trainer && <Badge className="bg-purple-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">TRAINER</Badge>}
-              {employee.is_employee && <Badge className="bg-stone-600 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">EMPLOYEE</Badge>}
+              {employee.roles.map((r) => (
+                <Badge key={r.reference} className="bg-brand-700 text-white rounded-sm font-semibold text-[11px] px-2 py-0.5">{r.name}</Badge>
+              ))}
             </div>
           </div>
         </div>

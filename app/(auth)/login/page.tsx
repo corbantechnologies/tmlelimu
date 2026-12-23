@@ -20,6 +20,7 @@ interface CustomUser extends User {
   is_hod?: boolean;
   is_hr?: boolean;
   is_superuser?: boolean;
+  workspace?: "hr" | "manager" | "employee";
 }
 
 interface CustomSession extends Session {

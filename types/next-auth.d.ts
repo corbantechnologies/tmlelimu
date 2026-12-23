@@ -14,6 +14,9 @@ declare module "next-auth" {
             is_trainer?: boolean;
             is_hod?: boolean;
             is_superuser?: boolean;
+            workspace?: "hr" | "manager" | "employee";
+            permissions?: string[];
+            roles?: { name: string; reference: string }[];
             username?: string | null;
         } & DefaultSession["user"];
     }
@@ -28,6 +31,9 @@ declare module "next-auth" {
         is_trainer?: boolean;
         is_hod?: boolean;
         is_superuser?: boolean;
+            workspace?: "hr" | "manager" | "employee";
+            permissions?: string[];
+            roles?: { name: string; reference: string }[];
         username?: string | null;
     }
 }

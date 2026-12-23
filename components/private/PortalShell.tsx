@@ -18,6 +18,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
+  ShieldCheck,
   UserRound,
   Users,
   X,
@@ -25,8 +26,11 @@ import {
   Network,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useMyAccess } from "@/hooks/roles/actions";
+import type { Workspace } from "@/services/roles";
 
-type NavItem = { href: string; label: string; icon: LucideIcon };
+/** `needs`: any one of these permissions shows the item. Leave it out to always show it. */
+type NavItem = { href: string; label: string; icon: LucideIcon; needs?: string[] };
 type NavSection = { section: string | null; items: NavItem[] };
 
 type SessionUser = {
@@ -39,12 +43,17 @@ type SessionUser = {
   is_hod?: boolean;
   is_trainer?: boolean;
   is_superuser?: boolean;
+  workspace?: Workspace;
+  permissions?: string[];
+  roles?: { name: string; reference: string }[];
 };
 
-export type PortalRole = "hr" | "manager" | "employee";
+export type PortalRole = Workspace;
 
-/** Which portal a user lands in. HOD and trainer have no screens of their own yet. */
+/** Which portal a user lands in. The API works it out from their roles. */
 export function portalRoleOf(user?: SessionUser | null): PortalRole {
+  if (user?.workspace) return user.workspace;
+  // Sessions from before roles were configurable only carry these flags.
   if (user?.is_hr || user?.is_superuser) return "hr";
   if (user?.is_manager) return "manager";
   return "employee";
@@ -59,13 +68,14 @@ const ROLE_LABEL: Record<PortalRole, string> = {
 const NAV: Record<PortalRole, NavSection[]> = {
   hr: [
     { section: null, items: [{ href: "/hr/dashboard", label: "Overview", icon: LayoutDashboard }] },
-    { section: "Library", items: [{ href: "/hr/sops", label: "SOPs", icon: FileText }] },
+    { section: "Library", items: [{ href: "/hr/sops", label: "SOPs", icon: FileText, needs: ["content.manage", "content.view_all"] }] },
     {
       section: "People",
       items: [
-        { href: "/hr/employees", label: "Employees", icon: Users },
-        { href: "/hr/organisation", label: "Organisation", icon: Network },
-        { href: "/hr/departments", label: "Departments", icon: Building2 },
+        { href: "/hr/employees", label: "Employees", icon: Users, needs: ["people.manage", "roles.manage"] },
+        { href: "/hr/organisation", label: "Organisation", icon: Network, needs: ["organisation.manage"] },
+        { href: "/hr/departments", label: "Departments", icon: Building2, needs: ["organisation.manage", "departments.manage_own"] },
+        { href: "/hr/roles", label: "Roles", icon: ShieldCheck, needs: ["roles.manage"] },
       ],
     },
     { section: "Recognition", items: [{ href: "/hr/badges", label: "Badges", icon: Award }] },
@@ -223,7 +233,7 @@ function UserMenu({ user, role }: { user?: SessionUser | null; role: PortalRole 
         </span>
         <span className="hidden text-left md:block">
           <span className="block max-w-40 truncate text-sm font-medium leading-tight text-stone-800">{name}</span>
-          <span className="block text-xs leading-tight text-stone-500">{ROLE_LABEL[role]}</span>
+          <span className="block max-w-40 truncate text-xs leading-tight text-stone-500">{user?.roles?.map((r) => r.name).join(", ") || ROLE_LABEL[role]}</span>
         </span>
         <ChevronDown className="hidden h-4 w-4 text-stone-400 md:block" aria-hidden />
       </button>
@@ -255,7 +265,9 @@ function UserMenu({ user, role }: { user?: SessionUser | null; role: PortalRole 
 
 export default function PortalShell({ children }: { children: React.ReactNode }) {
   const { data: session } = useSession();
-  const user = session?.user as SessionUser | undefined;
+  const { data: access } = useMyAccess();
+  // The session keeps the roles from sign-in; `access` has the current ones.
+  const user = { ...(session?.user as SessionUser | undefined), ...access };
   const role = portalRoleOf(user);
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -263,7 +275,17 @@ export default function PortalShell({ children }: { children: React.ReactNode })
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
-  const sections = NAV[role];
+  const permissions = user.permissions;
+  const sections = useMemo(
+    () =>
+      NAV[role]
+        .map((s) => ({
+          ...s,
+          items: s.items.filter((i) => !i.needs || !permissions || i.needs.some((p) => permissions.includes(p))),
+        }))
+        .filter((s) => s.items.length > 0),
+    [role, permissions],
+  );
   const everyItem = useMemo(() => sections.flatMap((s) => s.items), [sections]);
   // Only the most specific match lights up.
   const activeHref = everyItem
