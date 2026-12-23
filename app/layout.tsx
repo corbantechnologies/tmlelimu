@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   title: "Tamarind Elimu | SOPs and learning for Tamarind Group",
   description:
     "The official learning platform for Tamarind Group employees: standard operating procedures, progress tracking and badges.",
-  icons: { icon: "/favicon.ico" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
