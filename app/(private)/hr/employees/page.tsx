@@ -3,12 +3,13 @@
 import { useRouter } from "next/navigation";
 
 import { useState } from "react";
-import { MoreHorizontal, ShieldCheck, PlusCircle, KeyRound } from "lucide-react";
+import { MoreHorizontal, ShieldCheck, PlusCircle, KeyRound, UserCheck, UserX } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import AssignRoles from "@/forms/roles/AssignRoles";
 import { useMyAccess } from "@/hooks/roles/actions";
 import { useFetchEmployees } from "@/hooks/accounts/actions";
-import { User, resetMemberPassword } from "@/services/accounts";
+import ConfirmActive, { type ActiveTarget } from "@/components/private/ConfirmActive";
+import { User, updateUserByHR, resetMemberPassword } from "@/services/accounts";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import toast from "react-hot-toast";
 
@@ -49,6 +50,7 @@ export default function EmployeeManagementPage() {
   const { data: employeesData, isLoading, refetch } = useFetchEmployees();
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [toggling, setToggling] = useState<ActiveTarget | null>(null);
   const [rolesUser, setRolesUser] = useState<User | null>(null);
   const queryClient = useQueryClient();
   const { data: access } = useMyAccess();
@@ -197,6 +199,7 @@ export default function EmployeeManagementPage() {
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-2">
+                          {!user.is_active && <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">Inactive</Badge>}
                           {user.is_superuser && <Badge className="bg-purple-100 text-purple-700 hover:bg-purple-200 border-none">Superuser</Badge>}
                           {user.roles.map((r) => (
                             <Badge key={r.reference} className="bg-brand-100 text-brand-700 hover:bg-brand-200 border-none">{r.name}</Badge>
@@ -228,6 +231,22 @@ export default function EmployeeManagementPage() {
                               <KeyRound className="mr-2 h-4 w-4 text-amber-600" />
                               Reset Password
                             </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={() =>
+                                setToggling({
+                                  name: `${user.first_name} ${user.last_name}`,
+                                  isActive: user.is_active,
+                                  description: user.is_active
+                                    ? "They're signed out and can't sign in. Their reading history and badges are kept. You can reactivate them later."
+                                    : "They can sign in again with their old password.",
+                                  save: (is_active) => updateUserByHR(user.reference, { is_active }, headers),
+                                })
+                              }
+                              className={`cursor-pointer font-medium ${user.is_active ? "text-red-600" : ""}`}
+                            >
+                              {user.is_active ? <UserX className="mr-2 h-4 w-4 text-red-600" /> : <UserCheck className="mr-2 h-4 w-4" />}
+                              {user.is_active ? "Deactivate" : "Reactivate"}
+                            </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </TableCell>
@@ -245,6 +264,8 @@ export default function EmployeeManagementPage() {
           </div>
         )}
       </div>
+
+      <ConfirmActive target={toggling} onClose={() => setToggling(null)} />
 
       {/* Roles */}
       <Dialog open={!!rolesUser} onOpenChange={(open) => !open && setRolesUser(null)}>

@@ -226,6 +226,18 @@ export default function SOPViewerShell({
     }
   };
 
+  const handlePdfLoaded = ({ numPages: total }: { numPages: number }) => {
+    setNumPages(total);
+    // Record page 1 on opening. Without this a one-page PDF could never be completed.
+    if (highestPageRead < 1) {
+      setHighestPageRead(1);
+      syncProgress({
+        ...(activeAsset ? { asset_reference: activeAsset.reference } : {}),
+        highest_page_read: 1,
+      });
+    }
+  };
+
   const handlePageChange = async (newPage: number) => {
     if (newPage < 1 || newPage > numPages) return;
     setPageNumber(newPage);
@@ -439,7 +451,7 @@ export default function SOPViewerShell({
             pageNumber={pageNumber}
             windowWidth={windowWidth}
             isUpdatingProgress={isUpdatingProgress}
-            onDocumentLoadSuccess={({ numPages }) => setNumPages(numPages)}
+            onDocumentLoadSuccess={handlePdfLoaded}
             handlePageChange={handlePageChange}
           />
         ) : (

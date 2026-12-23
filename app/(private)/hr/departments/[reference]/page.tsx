@@ -178,7 +178,9 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
     if (selectedSops.length === 0) return;
     setIsAddingSops(true);
     try {
-      await addSOPToDepartment(reference, { sops: selectedSops }, token);
+      // The API replaces the whole list, so keep the SOPs already here.
+      const current = department?.sops_detail?.map((s) => s.title) ?? [];
+      await addSOPToDepartment(reference, { sops: [...current, ...selectedSops] }, token);
       toast.success("SOPs added to department successfully");
       setIsAddSopOpen(false);
       setSelectedSops([]);
@@ -209,7 +211,8 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
   };
 
   const availableSops = allSopsData?.results.filter(
-    (sop) => !department?.sops_detail?.some(s => s.title === sop.title) &&
+    // Group and unit SOPs already reach people through their own audience.
+    (sop) => sop.audience === "departments" && !department?.sops_detail?.some(s => s.title === sop.title) &&
       sop.title.toLowerCase().includes(addSearch.toLowerCase())
   ) || [];
 
@@ -231,7 +234,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
     emp => 
       !department?.staff?.includes(emp.email) && 
       emp.email !== department?.head && 
-      !emp.is_manager &&
+      emp.is_active &&
       (emp.first_name.toLowerCase().includes(staffSearch.toLowerCase()) || 
        emp.last_name.toLowerCase().includes(staffSearch.toLowerCase()) || 
        emp.email.toLowerCase().includes(staffSearch.toLowerCase()))

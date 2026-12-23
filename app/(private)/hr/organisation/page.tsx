@@ -3,12 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { Building2, ChevronRight, MapPin, Network, Pencil, Plus, Search, Users } from "lucide-react";
+import { Building2, ChevronRight, Eye, EyeOff, MapPin, Network, Pencil, Plus, Search, Users } from "lucide-react";
 import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/checkbox";
+import ConfirmActive, { type ActiveTarget } from "@/components/private/ConfirmActive";
+import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
+import { updateArea } from "@/services/organisation";
 import AreaForm from "@/forms/organisation/AreaForm";
 import UnitForm from "@/forms/organisation/UnitForm";
 import { useFetchOrganisationTree } from "@/hooks/organisation/actions";
@@ -19,14 +23,48 @@ type DialogState =
   | { kind: "unit"; unit?: OrgTreeUnit; areaRef?: string }
   | null;
 
+function InactiveTag() {
+  return <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-stone-500">Inactive</span>;
+}
+
 export default function OrganisationPage() {
   const { data: tree, isLoading } = useFetchOrganisationTree();
   const queryClient = useQueryClient();
   const [dialog, setDialog] = useState<DialogState>(null);
   const [search, setSearch] = useState("");
 
+  const headers = useAxiosAuth();
+  const [showInactive, setShowInactive] = useState(false);
+  const [toggling, setToggling] = useState<ActiveTarget | null>(null);
+
+  // Everything inactive, for the "Show inactive" count.
+  const inactiveCount = (tree ?? []).reduce(
+    (n, a) =>
+      n + (a.is_active ? 0 : 1) +
+      a.units.reduce((m, u) => m + (u.is_active ? 0 : 1) + u.departments.filter((d) => !d.is_active).length, 0),
+    0
+  );
+  const visible = (tree ?? [])
+    .filter((a) => showInactive || a.is_active)
+    .map((a) => ({
+      ...a,
+      units: a.units
+        .filter((u) => showInactive || u.is_active)
+        .map((u) => ({ ...u, departments: u.departments.filter((d) => showInactive || d.is_active) })),
+    }));
+
+  const toggleArea = (area: OrgTreeArea) =>
+    setToggling({
+      name: area.name,
+      isActive: area.is_active,
+      description: area.is_active
+        ? "It's hidden from the Organisation page. Its units must be inactive or moved first. You can reactivate it later."
+        : "It shows on the Organisation page again. Reactivate its units separately.",
+      save: (is_active) => updateArea(area.reference, { is_active }, headers),
+    });
+
   const q = search.trim().toLowerCase();
-  const areas = (tree ?? [])
+  const areas = visible
     .map((area) => {
       if (!q || area.name.toLowerCase().includes(q)) return area;
       const units = area.units.filter(
@@ -36,8 +74,9 @@ export default function OrganisationPage() {
     })
     .filter((area) => !q || area.units.length > 0 || area.name.toLowerCase().includes(q));
 
-  const unitCount = (tree ?? []).reduce((n, a) => n + a.units.length, 0);
-  const deptCount = (tree ?? []).reduce((n, a) => n + a.units.reduce((m, u) => m + u.departments.length, 0), 0);
+  const activeAreas = (tree ?? []).filter((a) => a.is_active);
+  const activeUnits = activeAreas.flatMap((a) => a.units.filter((u) => u.is_active));
+  const deptCount = activeUnits.reduce((n, u) => n + u.departments.filter((d) => d.is_active).length, 0);
 
   const done = () => {
     setDialog(null);
@@ -64,14 +103,22 @@ export default function OrganisationPage() {
       />
 
       <div className="grid grid-cols-3 gap-3">
-        <StatCard label="Areas" value={tree?.length ?? "–"} icon={MapPin} />
-        <StatCard label="Units" value={unitCount} icon={Network} />
+        <StatCard label="Areas" value={tree ? activeAreas.length : "–"} icon={MapPin} />
+        <StatCard label="Units" value={activeUnits.length} icon={Network} />
         <StatCard label="Departments" value={deptCount} icon={Building2} />
       </div>
 
-      <div className="relative max-w-sm">
+      <div className="flex flex-wrap items-center gap-4">
+      <div className="relative w-full max-w-sm">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-stone-400" />
         <Input placeholder="Search areas, units or departments..." className="pl-8" value={search} onChange={(e) => setSearch(e.target.value)} />
+      </div>
+      {inactiveCount > 0 && (
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-stone-600">
+          <Checkbox checked={showInactive} onCheckedChange={(on) => setShowInactive(on === true)} />
+          Show inactive ({inactiveCount})
+        </label>
+      )}
       </div>
 
       {isLoading ? (
@@ -85,10 +132,11 @@ export default function OrganisationPage() {
       ) : (
         <div className="space-y-3">
           {areas.map((area) => (
-            <section key={area.reference} className="rounded-lg border border-stone-200 bg-white shadow-xs">
+            <section key={area.reference} className={`rounded-lg border border-stone-200 bg-white shadow-xs ${area.is_active ? "" : "opacity-70"}`}>
               <header className="flex items-center gap-2 border-b border-stone-100 px-4 py-2.5">
                 <MapPin className="h-4 w-4 text-brand-700" />
                 <h2 className="text-sm font-semibold text-stone-900">{area.name}</h2>
+                {!area.is_active && <InactiveTag />}
                 <span className="text-xs text-stone-500">
                   {area.units.length} {area.units.length === 1 ? "unit" : "units"}
                   {area.head && <> · Head: {area.head}</>}
@@ -99,6 +147,16 @@ export default function OrganisationPage() {
                   </Button>
                   <Button variant="ghost" size="sm" className="h-7 w-7 p-0" aria-label={`Edit ${area.name}`} onClick={() => setDialog({ kind: "area", area })}>
                     <Pencil className="h-3.5 w-3.5" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 w-7 p-0"
+                    aria-label={`${area.is_active ? "Deactivate" : "Reactivate"} ${area.name}`}
+                    title={area.is_active ? "Deactivate" : "Reactivate"}
+                    onClick={() => toggleArea(area)}
+                  >
+                    {area.is_active ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   </Button>
                 </div>
               </header>
@@ -113,6 +171,7 @@ export default function OrganisationPage() {
                         <Link href={`/hr/organisation/units/${unit.reference}`} className="group flex min-w-44 items-center gap-2">
                           <Network className="h-4 w-4 text-stone-400" />
                           <span className="text-sm font-medium text-stone-900 group-hover:text-brand-700 group-hover:underline">{unit.name}</span>
+                          {!unit.is_active && <InactiveTag />}
                           <span className="flex items-center gap-1 text-xs text-stone-500">
                             <Users className="h-3 w-3" /> {staff}
                           </span>
@@ -123,7 +182,7 @@ export default function OrganisationPage() {
                             <Link
                               key={d.reference}
                               href={`/hr/departments/${d.reference}`}
-                              className="rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-xs text-stone-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                              className={`rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-xs hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 ${d.is_active ? "text-stone-700" : "text-stone-400 line-through"}`}
                             >
                               {d.name} <span className="text-stone-400">{d.staff_count}</span>
                             </Link>
@@ -144,6 +203,8 @@ export default function OrganisationPage() {
           ))}
         </div>
       )}
+
+      <ConfirmActive target={toggling} onClose={() => setToggling(null)} />
 
       <Dialog open={dialog !== null} onOpenChange={(open) => !open && setDialog(null)}>
         <DialogContent className="sm:max-w-md">

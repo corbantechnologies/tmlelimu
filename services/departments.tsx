@@ -152,13 +152,6 @@ export const updateDepartment = async (
   return response.data;
 };
 
-export const deleteDepartment = async (
-  reference: string,
-  headers: { headers: { Authorization: string } }
-): Promise<void> => {
-  await apiActions.delete(`/api/v1/departments/${reference}/`, headers);
-};
-
 export const getAuthDepartments = async (headers: { headers: { Authorization: string } }): Promise<Department[]> => {
   const response: AxiosResponse<PaginatedResponse<Department>> =
     await apiActions.get(`/api/v1/departments/`, headers);
