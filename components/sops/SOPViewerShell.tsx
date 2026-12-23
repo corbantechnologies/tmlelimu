@@ -9,24 +9,22 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
   Loader2,
-  CheckCircle,
+  Check,
   FileText,
   Video,
   Headphones,
-  Award,
 } from "lucide-react";
 
 import { getAuthSop, Sops } from "@/services/sops";
 import { SOPAsset } from "@/services/sopassets";
 import { updateSOPProgressBySOP } from "@/services/sopprogress";
-import { Badge } from "@/components/ui/badge";
 import MediaPlayer from "@/components/sops/MediaPlayer";
 
 const PDFViewer = dynamic(() => import("@/components/sops/PDFViewer"), {
   ssr: false,
   loading: () => (
     <div className="flex-1 bg-stone-50 rounded-lg flex items-center justify-center text-stone-400 border border-stone-200">
-      <Loader2 className="h-6 w-6 animate-spin mr-2" /> Initializing PDF Viewer...
+      <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading the document...
     </div>
   ),
 });
@@ -55,6 +53,32 @@ function getAssetIcon(type: string) {
   return <FileText className="w-3.5 h-3.5" />;
 }
 
+// Past this many pages, a block for each would be too thin to see.
+const MAX_BLOCKS = 40;
+
+/** How far into the document someone is: a block for each page, filled once read. */
+function PageBar({ pages, read, current }: { pages: number; read: number; current: number }) {
+  if (pages > MAX_BLOCKS) {
+    return (
+      <div aria-hidden className="h-1.5 shrink-0 overflow-hidden rounded-full bg-stone-200">
+        <div className="h-full bg-brand-700" style={{ width: `${(100 * read) / pages}%` }} />
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden className="flex shrink-0 gap-1">
+      {Array.from({ length: pages }, (_, i) => (
+        <span
+          key={i}
+          className={`h-1.5 flex-1 rounded-full ${i < read ? "bg-brand-700" : "bg-stone-200"} ${
+            i + 1 === current ? "ring-2 ring-brand-700/30" : ""
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function SOPViewerShell({
   badgesPath = "/employee/badges",
 }: {
@@ -81,7 +105,7 @@ export default function SOPViewerShell({
 
   useEffect(() => {
     const handleResize = () =>
-      setWindowWidth(Math.min(window.innerWidth - 64, 800));
+      setWindowWidth(Math.min(window.innerWidth - 42, 800));
     window.addEventListener("resize", handleResize);
     handleResize();
     return () => window.removeEventListener("resize", handleResize);
@@ -175,6 +199,8 @@ export default function SOPViewerShell({
     queryClient.invalidateQueries({ queryKey: ["account"] });
     queryClient.invalidateQueries({ queryKey: ["auth-sops"] });
     queryClient.invalidateQueries({ queryKey: ["sops"] });
+    queryClient.invalidateQueries({ queryKey: ["assigned-sops"] });
+    queryClient.invalidateQueries({ queryKey: ["reports"] });
     queryClient.invalidateQueries({ queryKey: ["employees"] });
     queryClient.invalidateQueries({ queryKey: ["sopbadges"] });
   };
@@ -297,134 +323,67 @@ export default function SOPViewerShell({
   const pdfFileUrl =
     activeAsset?.asset_type === "pdf" ? activeAsset.file : sop.file;
 
-  return (
-    <div className="w-full space-y-3 h-[calc(100vh-7rem)] flex flex-col">
-      {/* Header */}
-      <div className="flex flex-wrap justify-between items-end gap-3 flex-shrink-0">
-        <div>
-          <div className="flex items-center gap-3 mb-1.5">
-            <button
-              onClick={() => router.back()}
-              className="text-stone-400 hover:text-brand-700 flex items-center text-[11px] font-semibold uppercase tracking-wide transition-colors group"
-            >
-              <div className="w-5 h-5 rounded bg-stone-100 flex items-center justify-center mr-1.5 group-hover:bg-brand-50 group-hover:text-brand-700 transition-colors">
-                <ArrowLeft className="h-3 w-3" />
-              </div>
-              Back
-            </button>
-            <div className="h-3 w-px bg-stone-200" />
-            <Badge className="bg-brand-50 text-brand-700 border-brand-100 font-semibold uppercase tracking-wide text-[11px] px-1.5 py-0 rounded">
-              {activeAsset ? activeAsset.asset_type.toUpperCase() : "PDF"} Viewer
-            </Badge>
-            <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">
-              {sop.code}
-            </span>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <h1 className="text-lg font-semibold tracking-tight text-brand-700 leading-none">
-              {sop.title}
-            </h1>
-            <p className="text-stone-500 font-medium text-xs truncate max-w-sm hidden md:block">
-              {sop.description}
-            </p>
-          </div>
-        </div>
+  const isPdf = !activeAsset || activeAsset.asset_type === "pdf";
 
-        <div className="flex items-center gap-2">
-          {isCompleted && badgeRef && (
-            <Link
-              href={badgesPath}
-              className="flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-2 rounded text-xs font-semibold transition-colors"
-            >
-              <Award className="w-4 h-4 text-amber-600" />
-              Badge Earned
-            </Link>
-          )}
-          <div className="flex items-center gap-3 bg-white px-3 py-1.5 border border-stone-100 rounded shadow-sm">
-            <div className="w-8 h-8 bg-amber-50 text-amber-600 rounded flex items-center justify-center font-semibold border border-amber-100">
-              {activeAsset ? getAssetIcon(activeAsset.asset_type) : <FileText className="w-4 h-4" />}
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[11px] uppercase font-semibold text-stone-400 tracking-wider mb-0.5 leading-none">
-                Progress
-              </span>
-              <div className="flex items-center gap-1.5">
-                <span className="text-sm font-semibold text-brand-700 leading-none">
-                  {displayPercent}%
-                </span>
-                {(isCompleted || displayPercent === 100) && (
-                  <CheckCircle className="w-3.5 h-3.5 text-brand-500" />
-                )}
-              </div>
-            </div>
-          </div>
+  return (
+    <div className="mx-auto flex h-[calc(100dvh-10.5rem)] min-h-[420px] w-full max-w-5xl flex-col gap-3 md:h-[calc(100dvh-5.5rem)]">
+      <div className="flex shrink-0 flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0">
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="flex items-center gap-1 text-[13px] text-stone-600 hover:text-brand-700"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back
+          </button>
+          <h1 className="break-words text-xl font-semibold leading-tight text-stone-900 sm:text-2xl">{sop.title}</h1>
+          <p className="text-sm text-stone-600">{sop.code}</p>
         </div>
+        {isCompleted ? (
+          <p className="flex items-center gap-1.5 text-sm font-medium text-brand-700">
+            <Check className="h-[18px] w-[18px]" aria-hidden /> You have read this
+            {badgeRef && (
+              <Link href={badgesPath} className="ml-2 underline underline-offset-2 hover:no-underline">
+                See your badge
+              </Link>
+            )}
+          </p>
+        ) : (
+          <p className="text-sm font-medium text-stone-900">{displayPercent}% done</p>
+        )}
       </div>
 
-      {/* Format Switcher Tabs */}
-      {activeAssets.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
-          {activeAssets.map((asset, idx) => {
+      {activeAssets.length > 1 && (
+        <div role="group" aria-label="Formats" className="flex shrink-0 gap-5 overflow-x-auto border-b border-stone-200">
+          {activeAssets.map((asset) => {
             const isSelected = asset.reference === selectedAssetRef;
-            const assetPct =
-              sop.progress?.asset_progress?.[asset.reference]?.percent ?? 0;
+            const sameType = activeAssets.filter((a) => a.asset_type === asset.asset_type);
+            const typeName = { pdf: "PDF", video: "Video", audio: "Audio" }[asset.asset_type] ?? asset.asset_type;
+            const assetPct = sop.progress?.asset_progress?.[asset.reference]?.percent ?? 0;
             return (
               <button
                 key={asset.reference}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => handleSelectAsset(asset)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded text-xs font-semibold border transition-all ${
+                className={`flex items-center gap-2 whitespace-nowrap border-b-2 py-2 text-sm ${
                   isSelected
-                    ? "bg-brand-700 text-white border-brand-700 shadow-sm"
-                    : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                    ? "border-brand-700 font-semibold text-brand-700"
+                    : "border-transparent font-medium text-stone-600 hover:text-stone-900"
                 }`}
               >
                 {getAssetIcon(asset.asset_type)}
-                <span>
-                  {asset.title ||
-                    `${asset.asset_type.toUpperCase()} ${
-                      activeAssets.filter((a) => a.asset_type === asset.asset_type)
-                        .length > 1
-                        ? idx + 1
-                        : ""
-                    }`.trim()}
-                </span>
-                {assetPct > 0 && (
-                  <span
-                    className={`text-[11px] px-1.5 py-0.2 rounded ${
-                      isSelected
-                        ? "bg-white/20 text-white"
-                        : "bg-brand-50 text-brand-700"
-                    }`}
-                  >
-                    {assetPct}%
-                  </span>
-                )}
+                {asset.title || (sameType.length > 1 ? `${typeName} ${sameType.indexOf(asset) + 1}` : typeName)}
+                {assetPct > 0 && <span className="font-normal">{assetPct}%</span>}
               </button>
             );
           })}
         </div>
       )}
 
-      {/* Main Content Container */}
-      <div className="bg-white rounded border border-stone-100 shadow-sm overflow-hidden flex flex-col flex-1 relative">
-        <div className="bg-stone-50/80 border-b border-stone-100 p-3 flex-shrink-0">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">
-              Completion Tracker
-            </span>
-            <span className="text-[11px] font-semibold text-brand-700">
-              {displayPercent}%
-            </span>
-          </div>
-          <div className="w-full bg-stone-200/50 rounded-full h-1.5 overflow-hidden">
-            <div
-              className="bg-amber-500 h-1.5 rounded-full transition-all duration-500 ease-out"
-              style={{ width: `${displayPercent}%` }}
-            />
-          </div>
-        </div>
+      {isPdf && numPages > 0 && <PageBar pages={numPages} read={isCompleted ? numPages : highestPageRead} current={pageNumber} />}
 
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-stone-200 bg-white">
         {activeAsset &&
         (activeAsset.asset_type === "video" || activeAsset.asset_type === "audio") ? (
           <MediaPlayer
@@ -456,7 +415,7 @@ export default function SOPViewerShell({
           />
         ) : (
           <div className="flex-1 flex items-center justify-center text-sm text-stone-500 p-5">
-            No media file is attached to this SOP yet.
+            No file is attached to this SOP yet.
           </div>
         )}
       </div>

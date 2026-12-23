@@ -29,6 +29,8 @@ export interface User extends Access {
     deleted_at: string;
     reference: string;
     departments: DepartmentMinified[]
+    /** Names of the departments they are in, such as "Gaming, GKC". */
+    member_of?: string[]
     departments_headed: DepartmentMinified[]
 }
 

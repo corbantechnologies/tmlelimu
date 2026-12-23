@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -31,9 +33,15 @@ export default function PDFViewer({
   onDocumentLoadSuccess,
   handlePageChange
 }: PDFViewerProps) {
+  const scroller = useRef<HTMLDivElement>(null);
+  // A new page starts at its top, not where the last one was scrolled to.
+  useEffect(() => {
+    scroller.current?.scrollTo(0, 0);
+  }, [pageNumber]);
+
   return (
-    <div className="flex-1 bg-stone-50 rounded-lg shadow-inner border border-stone-200 overflow-hidden flex flex-col relative">
-      <div className="flex-1 overflow-auto flex justify-center p-4">
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-stone-100">
+      <div ref={scroller} className="flex flex-1 justify-center overflow-auto p-2 sm:p-4">
         <Document
           file={
             file?.startsWith("http://localhost") ||
@@ -45,12 +53,12 @@ export default function PDFViewer({
           onLoadError={(err) => console.error("PDF load failed:", err)}
           loading={
             <div className="flex items-center justify-center h-full text-stone-400">
-              <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading Document...
+              <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading the document...
             </div>
           }
           error={
             <div className="text-red-500 p-4 bg-red-50 rounded-lg border border-red-100">
-              Couldn't load this PDF. Try again, or switch to another format above.
+              Couldn&apos;t load this PDF. Try again, or switch to another format above.
             </div>
           }
         >
@@ -66,32 +74,26 @@ export default function PDFViewer({
         </Document>
       </div>
 
-      {/* Pagination Controls */}
-      <div className="bg-white border-t border-stone-200 p-3 flex items-center justify-center z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
-        <div className="flex items-center gap-4 bg-stone-50 border border-stone-100 p-1.5 rounded shadow-sm">
-          <button
-            onClick={() => handlePageChange(pageNumber - 1)}
-            disabled={pageNumber <= 1}
-            className="flex items-center px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 rounded-lg disabled:opacity-50 disabled:hover:bg-white transition-colors shadow-sm text-sm font-semibold border border-stone-100"
-          >
-            <ChevronLeft className="w-4 h-4 mr-1" /> Prev
-          </button>
-          
-          <div className="flex items-center gap-2 px-2">
-            <span className="text-xs font-semibold text-stone-600 uppercase tracking-wide">
-              Page {pageNumber} of {numPages || '-'}
-            </span>
-            {isUpdatingProgress && <Loader2 className="w-3 h-3 animate-spin text-brand-700" />}
-          </div>
-
-          <button
-            onClick={() => handlePageChange(pageNumber + 1)}
-            disabled={pageNumber >= numPages || numPages === 0}
-            className="flex items-center px-3 py-1.5 bg-brand-700 hover:bg-brand-800 text-white rounded-lg disabled:opacity-50 disabled:hover:bg-brand-700 transition-colors shadow-sm text-sm font-semibold"
-          >
-            Next <ChevronRight className="w-4 h-4 ml-1" />
-          </button>
-        </div>
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-stone-200 bg-white p-2.5">
+        <Button
+          variant="outline"
+          className="h-11 rounded-md px-4 sm:h-10"
+          onClick={() => handlePageChange(pageNumber - 1)}
+          disabled={pageNumber <= 1}
+        >
+          <ChevronLeft aria-hidden /> Previous
+        </Button>
+        <span className="flex items-center gap-2 text-sm text-stone-600" aria-live="polite">
+          Page {pageNumber} of {numPages || "-"}
+          {isUpdatingProgress && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />}
+        </span>
+        <Button
+          className="h-11 rounded-md px-4 sm:h-10"
+          onClick={() => handlePageChange(pageNumber + 1)}
+          disabled={pageNumber >= numPages || numPages === 0}
+        >
+          Next <ChevronRight aria-hidden />
+        </Button>
       </div>
     </div>
   );

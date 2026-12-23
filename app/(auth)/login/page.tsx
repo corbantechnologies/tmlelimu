@@ -1,31 +1,15 @@
 "use client";
 
-import { portalRoleOf } from "@/components/private/PortalShell";
 import AuthBrandPanel from "@/components/public/AuthBrandPanel";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { getSession, signIn } from "next-auth/react";
 import Link from "next/link";
-import { Session, User } from "next-auth";
 import { Eye, EyeOff, Loader2, Lock, Mail, AlertCircle, ArrowRight } from "lucide-react";
 import { useFormik } from "formik";
 import { LoginSchema } from "@/validation";
 import Image from "next/image";
-
-interface CustomUser extends User {
-  is_employee?: boolean;
-  is_manager?: boolean;
-  is_trainer?: boolean;
-  is_hod?: boolean;
-  is_hr?: boolean;
-  is_superuser?: boolean;
-  workspace?: "hr" | "manager" | "employee";
-}
-
-interface CustomSession extends Session {
-  user?: CustomUser;
-}
 
 export default function Login() {
   const [loading, setLoading] = useState<boolean>(false);
@@ -48,7 +32,8 @@ export default function Login() {
         password: values.password,
       });
 
-      const session = (await getSession()) as CustomSession | null;
+      // Wait for the new session, so that the next page already sees it.
+      await getSession();
 
       setLoading(false);
 
@@ -57,7 +42,7 @@ export default function Login() {
       } else {
         toast.success("Login successful! Redirecting...");
 
-        router.push(`/${portalRoleOf(session?.user)}/dashboard`);
+        router.push("/home");
       }
     },
   });

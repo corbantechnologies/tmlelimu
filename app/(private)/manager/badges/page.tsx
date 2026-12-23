@@ -1,5 +1,5 @@
-import BadgesView from "@/components/badges/BadgesView";
+import MyBadges from "@/components/badges/MyBadges";
 
 export default function ManagerBadgesPage() {
-  return <BadgesView />;
+  return <MyBadges />;
 }
