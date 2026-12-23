@@ -47,6 +47,7 @@ import CreateCategory from "@/forms/categories/CreateCategory";
 import UpdateCategory from "@/forms/categories/UpdateCategory";
 import SOPSTable from "@/components/sops/SOPSTable";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
+import DepartmentSwitch from "@/components/private/DepartmentSwitch";
 import { useFetchAccount } from "@/hooks/accounts/actions";
 
 export default function TeamSopsPage() {
@@ -57,7 +58,9 @@ export default function TeamSopsPage() {
   const pageSize = 10;
 
   const { data: manager, isLoading, refetch: refetchAccount } = useFetchAccount();
-  const managedDept = manager?.departments_headed?.[0];
+  const managedDepts = manager?.departments_headed ?? [];
+  const [deptRef, setDeptRef] = useState("");
+  const managedDept = managedDepts.find((d) => d.reference === deptRef) ?? managedDepts[0];
   const sops = managedDept?.sops || [];
   const staff = managedDept?.staff || [];
 
@@ -143,6 +146,7 @@ export default function TeamSopsPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <DepartmentSwitch departments={managedDepts} value={managedDept?.reference} onChange={(ref) => { setDeptRef(ref); setPage(1); }} />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button>

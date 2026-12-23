@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import PersonSelect from "@/components/private/PersonSelect";
+import HeadSelect from "@/components/private/HeadSelect";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { createArea, updateArea } from "@/services/organisation";
 
@@ -39,7 +39,7 @@ export default function AreaForm({
       toast.success(area ? "Area updated" : "Area added");
       onSuccess();
     } catch (error: any) {
-      toast.error(error?.response?.data?.name?.[0] || error?.response?.data?.detail || "Couldn't save the area");
+      toast.error(error?.response?.data?.name?.[0] || error?.response?.data?.head?.[0] || error?.response?.data?.detail || "Couldn't save the area");
     } finally {
       setSaving(false);
     }
@@ -53,7 +53,7 @@ export default function AreaForm({
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="area-head">Head (optional)</Label>
-        <PersonSelect id="area-head" value={head} onChange={setHead} />
+        <HeadSelect id="area-head" level="area" value={head} onChange={setHead} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="area-description">Description</Label>

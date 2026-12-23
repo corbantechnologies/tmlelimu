@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import PersonSelect from "@/components/private/PersonSelect";
+import HeadSelect from "@/components/private/HeadSelect";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { useFetchAreas } from "@/hooks/organisation/actions";
 import { createUnit, updateUnit } from "@/services/organisation";
@@ -42,7 +42,7 @@ export default function UnitForm({
       onSuccess();
     } catch (error: any) {
       const d = error?.response?.data;
-      toast.error(d?.name?.[0] || d?.area?.[0] || d?.detail || "Couldn't save the unit");
+      toast.error(d?.name?.[0] || d?.area?.[0] || d?.head?.[0] || d?.detail || "Couldn't save the unit");
     } finally {
       setSaving(false);
     }
@@ -71,7 +71,7 @@ export default function UnitForm({
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="unit-head">Head (optional)</Label>
-        <PersonSelect id="unit-head" value={head} onChange={setHead} />
+        <HeadSelect id="unit-head" level="unit" value={head} onChange={setHead} />
       </div>
       <div className="flex justify-end gap-2 pt-1">
         <Button type="button" variant="outline" onClick={onCancel} disabled={saving}>Cancel</Button>

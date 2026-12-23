@@ -3,6 +3,7 @@
 import { useState, use, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { addHeadToDepartment, addStaffToDepartment, addSOPToDepartment } from "@/services/departments";
+import HeadSelect from "@/components/private/HeadSelect";
 import { useFetchEmployees } from "@/hooks/accounts/actions";
 import { useFetchAuthSops } from "@/hooks/sops/actions";
 import { Sops, SopsMinified, updateSops } from "@/services/sops";
@@ -38,13 +39,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -120,7 +114,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
       refetchDept();
       setSelectedHead("");
     } catch (error: any) {
-      toast.error(error.response?.data?.detail || "Failed to assign head");
+      toast.error(error.response?.data?.head?.[0] || error.response?.data?.detail || error.response?.data?.non_field_errors?.[0] || "Failed to assign head");
     } finally {
       setIsAddingHead(false);
     }
@@ -470,18 +464,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
               <div className="pt-4 border-t border-stone-100 space-y-3">
                 <label className="text-sm font-medium text-stone-700">Assign New Head</label>
                 <div className="flex flex-col gap-3">
-                  <Select value={selectedHead} onValueChange={setSelectedHead}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select an employee..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {employees?.filter(emp => emp.is_manager).map(emp => (
-                        <SelectItem key={emp.reference} value={emp.email}>
-                          {emp.first_name} {emp.last_name} ({emp.email})
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <HeadSelect level="department" value={selectedHead} onChange={setSelectedHead} placeholder="Choose a person" />
                   <Button
                     onClick={handleAssignHead}
                     disabled={!selectedHead || isAddingHead}

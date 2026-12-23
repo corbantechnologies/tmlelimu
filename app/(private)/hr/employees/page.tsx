@@ -3,9 +3,12 @@
 import { useRouter } from "next/navigation";
 
 import { useState } from "react";
-import { MoreHorizontal, ShieldAlert, ShieldCheck, PlusCircle, KeyRound } from "lucide-react";
+import { MoreHorizontal, ShieldCheck, PlusCircle, KeyRound } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import AssignRoles from "@/forms/roles/AssignRoles";
+import { useMyAccess } from "@/hooks/roles/actions";
 import { useFetchEmployees } from "@/hooks/accounts/actions";
-import { User, updateUserByHR, resetMemberPassword } from "@/services/accounts";
+import { User, resetMemberPassword } from "@/services/accounts";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import toast from "react-hot-toast";
 
@@ -19,16 +22,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import {
   Dialog,
   DialogContent,
@@ -56,7 +49,10 @@ export default function EmployeeManagementPage() {
   const { data: employeesData, isLoading, refetch } = useFetchEmployees();
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [togglingRole, setTogglingRole] = useState<{ user: User, role: keyof User, label: string } | null>(null);
+  const [rolesUser, setRolesUser] = useState<User | null>(null);
+  const queryClient = useQueryClient();
+  const { data: access } = useMyAccess();
+  const canManageRoles = access?.permissions.includes("roles.manage");
   const [isToggling, setIsToggling] = useState(false);
 
   const [resetPasswordUser, setResetPasswordUser] = useState<User | null>(null);
@@ -68,28 +64,6 @@ export default function EmployeeManagementPage() {
   const [isCreateBulkUploadOpen, setIsCreateBulkUploadOpen] = useState(false);
 
   const headers = useAxiosAuth();
-
-  const handleToggleRole = async () => {
-    if (!togglingRole) return;
-    setIsToggling(true);
-    try {
-      // Toggle the specific Boolean role
-      const newValue = !togglingRole.user[togglingRole.role];
-      const payload = {
-        [togglingRole.role]: newValue
-      };
-
-      await updateUserByHR(togglingRole.user.reference, payload, headers);
-
-      toast.success(`${togglingRole.user.first_name}'s ${togglingRole.label} role ${newValue ? 'granted' : 'revoked'}`);
-      refetch();
-    } catch (e: any) {
-      toast.error(e?.response?.data?.detail || "Failed to update employee role");
-    } finally {
-      setIsToggling(false);
-      setTogglingRole(null);
-    }
-  };
 
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -224,13 +198,10 @@ export default function EmployeeManagementPage() {
                       <TableCell>
                         <div className="flex flex-wrap gap-2">
                           {user.is_superuser && <Badge className="bg-purple-100 text-purple-700 hover:bg-purple-200 border-none">Superuser</Badge>}
-                          {user.is_hr && <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-200 border-none">HR</Badge>}
-                          {user.is_manager && <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-200 border-none">Manager</Badge>}
-                          {user.is_trainer && <Badge className="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 border-none">Trainer</Badge>}
-                          {user.is_hod && <Badge className="bg-rose-100 text-rose-700 hover:bg-rose-200 border-none">HOD</Badge>}
-                          {user.is_employee && <Badge className="bg-brand-100 text-brand-700 hover:bg-brand-200 border-none">Employee</Badge>}
-                          {/* Fallback if no roles */}
-                          {!user.is_superuser && !user.is_hr && !user.is_manager && !user.is_trainer && !user.is_hod && !user.is_employee && (
+                          {user.roles.map((r) => (
+                            <Badge key={r.reference} className="bg-brand-100 text-brand-700 hover:bg-brand-200 border-none">{r.name}</Badge>
+                          ))}
+                          {!user.is_superuser && user.roles.length === 0 && (
                             <span className="text-xs text-stone-400 italic">No roles assigned</span>
                           )}
                         </div>
@@ -244,44 +215,12 @@ export default function EmployeeManagementPage() {
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-48">
-                            <DropdownMenuLabel>Manage Roles</DropdownMenuLabel>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem
-                              onClick={() => setTogglingRole({ user, role: 'is_employee', label: 'Employee' })}
-                              className="cursor-pointer font-medium"
-                            >
-                              {user.is_employee ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
-                              {user.is_employee ? "Revoke Employee" : "Grant Employee"}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() => setTogglingRole({ user, role: 'is_manager', label: 'Manager' })}
-                              className="cursor-pointer font-medium"
-                            >
-                              {user.is_manager ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
-                              {user.is_manager ? "Revoke Manager" : "Grant Manager"}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() => setTogglingRole({ user, role: 'is_trainer', label: 'Trainer' })}
-                              className="cursor-pointer font-medium"
-                            >
-                              {user.is_trainer ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
-                              {user.is_trainer ? "Revoke Trainer" : "Grant Trainer"}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() => setTogglingRole({ user, role: 'is_hod', label: 'HOD' })}
-                              className="cursor-pointer font-medium"
-                            >
-                              {user.is_hod ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
-                              {user.is_hod ? "Revoke HOD" : "Grant HOD"}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() => setTogglingRole({ user, role: 'is_hr', label: 'HR Admin' })}
-                              className="cursor-pointer font-medium"
-                            >
-                              {user.is_hr ? <ShieldAlert className="mr-2 h-4 w-4 text-red-500" /> : <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />}
-                              {user.is_hr ? "Revoke HR Admin" : "Grant HR Admin"}
-                            </DropdownMenuItem>
-                            <DropdownMenuSeparator />
+                            {canManageRoles && (
+                              <DropdownMenuItem onClick={() => setRolesUser(user)} className="cursor-pointer font-medium">
+                                <ShieldCheck className="mr-2 h-4 w-4 text-brand-500" />
+                                Change roles
+                              </DropdownMenuItem>
+                            )}
                             <DropdownMenuItem
                               onClick={() => setResetPasswordUser(user)}
                               className="cursor-pointer font-medium text-amber-600"
@@ -307,34 +246,22 @@ export default function EmployeeManagementPage() {
         )}
       </div>
 
-      {/* Role Toggle Confirmation */}
-      <AlertDialog open={!!togglingRole} onOpenChange={(open) => {
-        if (!isToggling && !open) setTogglingRole(null);
-      }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {togglingRole?.user[togglingRole.role] ? `Revoke ${togglingRole?.label} Role?` : `Grant ${togglingRole?.label} Role?`}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {togglingRole?.user[togglingRole.role]
-                ? `Are you sure you want to remove the ${togglingRole?.label} privileges from ${togglingRole?.user.first_name}? They will lose access to associated features.`
-                : `Are you sure you want to promote ${togglingRole?.user.first_name} to ${togglingRole?.label}? They will gain new privileges.`
-              }
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isToggling}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleToggleRole}
-              disabled={isToggling}
-              className={togglingRole?.user[togglingRole?.role] ? "bg-red-600 hover:bg-red-700 text-white" : "bg-brand-600 hover:bg-brand-700 text-white"}
-            >
-              {isToggling ? "Updating..." : "Confirm"}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {/* Roles */}
+      <Dialog open={!!rolesUser} onOpenChange={(open) => !open && setRolesUser(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{rolesUser?.first_name} {rolesUser?.last_name}&apos;s roles</DialogTitle>
+            <DialogDescription>They can do everything their ticked roles allow.</DialogDescription>
+          </DialogHeader>
+          {rolesUser && (
+            <AssignRoles
+              user={rolesUser}
+              onSuccess={() => { setRolesUser(null); queryClient.invalidateQueries(); }}
+              onCancel={() => setRolesUser(null)}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Reset Password Dialog */}
       <Dialog open={!!resetPasswordUser} onOpenChange={(open) => {
