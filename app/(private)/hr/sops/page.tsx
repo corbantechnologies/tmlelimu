@@ -153,10 +153,10 @@ export default function HRSopsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 items-start lg:grid-cols-4 gap-4">
         {/* SOPs Section - 3/4 Width */}
-        <div className="lg:col-span-3 space-y-4">
-          <div className="flex items-center gap-2 mb-2">
+        <div className="lg:col-span-3 space-y-2">
+          <div className="flex items-center gap-2">
             <Files className="w-5 h-5 text-brand-700" />
             <h2 className="text-base font-semibold text-brand-700">All SOPs</h2>
           </div>
@@ -185,21 +185,21 @@ export default function HRSopsPage() {
         </div>
 
         {/* Categories Section - 1/4 Width */}
-        <div className="lg:col-span-1 space-y-4">
-          <div className="flex items-center gap-2 mb-2">
+        <div className="lg:col-span-1 space-y-2">
+          <div className="flex items-center gap-2">
             <PlusCircle className="w-5 h-5 text-amber-600" />
             <h2 className="text-base font-semibold text-brand-700">Categories</h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2">
             {isCategoriesLoading ? (
               [1, 2, 3].map((i) => (
                 <Skeleton key={i} className="h-16 w-full rounded" />
               ))
             ) : categoriesData && categoriesData.length > 0 ? (
               categoriesData.map((category: Category) => (
-                <Card key={category.id} className="border-stone-200 overflow-hidden transition-shadow">
-                  <div className="p-3">
+                <Card key={category.id} className="border-stone-200 overflow-hidden py-0 transition-shadow">
+                  <div className="px-3 py-2">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <div className="flex items-center gap-2 min-w-0">
                         <Link

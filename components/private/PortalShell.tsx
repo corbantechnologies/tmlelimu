@@ -59,6 +59,9 @@ export function portalRoleOf(user?: SessionUser | null): PortalRole {
   return "employee";
 }
 
+// Wider portals can open narrower ones, never the other way round.
+const RANK: Record<PortalRole, number> = { employee: 0, manager: 1, hr: 2 };
+
 const ROLE_LABEL: Record<PortalRole, string> = {
   hr: "HR",
   manager: "Manager",
@@ -264,8 +267,9 @@ function UserMenu({ user, role }: { user?: SessionUser | null; role: PortalRole 
 }
 
 export default function PortalShell({ children }: { children: React.ReactNode }) {
-  const { data: session } = useSession();
-  const { data: access } = useMyAccess();
+  const router = useRouter();
+  const { data: session, status } = useSession();
+  const { data: access, isLoading: accessLoading, error: accessError } = useMyAccess();
   // The session keeps the roles from sign-in; `access` has the current ones.
   const user = { ...(session?.user as SessionUser | undefined), ...access };
   const role = portalRoleOf(user);
@@ -274,6 +278,19 @@ export default function PortalShell({ children }: { children: React.ReactNode })
   const sidebarHidden = useSyncExternalStore(subscribeSidebar, readSidebarHidden, () => false);
 
   useEffect(() => setMenuOpen(false), [pathname]);
+
+  const area = pathname.split("/")[1];
+  const needed: PortalRole = area === "hr" || area === "manager" ? area : "employee";
+  const signedIn = status === "authenticated" && !!(session?.user as { token?: string } | undefined)?.token;
+  const allowed = RANK[role] >= RANK[needed];
+  // The API no longer accepts this sign-in, for example after the account was deactivated.
+  const rejected = (accessError as { response?: { status?: number } } | null)?.response?.status === 401;
+
+  useEffect(() => {
+    if (status === "loading") return;
+    if (!signedIn || rejected) signOutToLogin();
+    else if (!allowed && !accessLoading) router.replace(`/${role}/dashboard`);
+  }, [status, signedIn, rejected, allowed, accessLoading, role, router]);
 
   const permissions = user.permissions;
   const sections = useMemo(
@@ -292,6 +309,10 @@ export default function PortalShell({ children }: { children: React.ReactNode })
     .map((i) => i.href)
     .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
     .sort((a, b) => b.length - a.length)[0];
+
+  if (!signedIn || rejected || !allowed) {
+    return <div className="min-h-screen bg-background" aria-busy="true" />;
+  }
 
   const nav = (
     <nav className="space-y-4 p-3">

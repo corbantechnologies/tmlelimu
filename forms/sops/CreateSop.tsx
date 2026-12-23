@@ -34,6 +34,7 @@ export default function CreateSop({
 
   const initialValues = {
     title: "",
+    code: "",
     description: "",
     pdfFile: null as File | null,
     videoFile: null as File | null,
@@ -46,7 +47,7 @@ export default function CreateSop({
 
   const headers = useAxiosAuth();
 
-  const handleSubmit = async (values: typeof initialValues, { setSubmitting }: any) => {
+  const handleSubmit = async (values: typeof initialValues, { setSubmitting, setFieldError }: any) => {
     try {
       const filesToUpload: { type: AssetType; file: File; label: string }[] = [];
       if (values.pdfFile) {
@@ -74,6 +75,7 @@ export default function CreateSop({
       setUploadStatus("Creating SOP record...");
       const sopFormData = new FormData();
       sopFormData.append("title", values.title);
+      sopFormData.append("code", values.code.trim());
       sopFormData.append("description", values.description);
       sopFormData.append("is_active", String(values.is_active));
       appendAudience(sopFormData, values);
@@ -104,8 +106,11 @@ export default function CreateSop({
       toast.success("SOP and media assets created successfully");
       onSuccess();
     } catch (error: any) {
+      const codeError = error?.response?.data?.code?.[0];
+      if (codeError) setFieldError("code", codeError);
       toast.error(
-        error?.response?.data?.detail ||
+        codeError ||
+          error?.response?.data?.detail ||
           error?.response?.data?.title?.[0] ||
           error?.response?.data?.unit_refs?.[0] ||
           error?.response?.data?.department_refs?.[0] ||
@@ -154,6 +159,32 @@ export default function CreateSop({
             />
             {errors.title && touched.title && (
               <p className="text-sm text-red-500">{errors.title}</p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="code" className="text-stone-700">
+              SOP code
+            </Label>
+            <Input
+              id="code"
+              name="code"
+              type="text"
+              maxLength={50}
+              placeholder="e.g. TML-GKC-001"
+              onChange={handleChange}
+              onBlur={handleBlur}
+              value={values.code}
+              className={
+                errors.code && touched.code
+                  ? "border-red-500 focus-visible:ring-red-500"
+                  : "border-stone-200 focus-visible:ring-brand-700"
+              }
+            />
+            {errors.code && touched.code ? (
+              <p className="text-sm text-red-500">{errors.code}</p>
+            ) : (
+              <p className="text-xs text-stone-500">Leave blank to have one generated.</p>
             )}
           </div>
 
