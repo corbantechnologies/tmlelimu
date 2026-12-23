@@ -60,7 +60,7 @@ export default function CreateHR({ onSuccess, onCancel }: CreateHRProps) {
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
         <div className="space-y-2">
@@ -72,7 +72,7 @@ export default function CreateHR({ onSuccess, onCancel }: CreateHRProps) {
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function CreateHR({ onSuccess, onCancel }: CreateHRProps) {
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
         <div className="space-y-2">
@@ -100,7 +100,7 @@ export default function CreateHR({ onSuccess, onCancel }: CreateHRProps) {
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
         <div className="space-y-2">
@@ -113,7 +113,7 @@ export default function CreateHR({ onSuccess, onCancel }: CreateHRProps) {
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
         <div className="space-y-2">
@@ -126,7 +126,7 @@ export default function CreateHR({ onSuccess, onCancel }: CreateHRProps) {
             onChange={formik.handleChange}
             required
             disabled={isPending}
-            className="w-full p-2"
+            className="w-full"
           />
         </div>
       </div>

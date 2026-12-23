@@ -53,7 +53,7 @@ export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartme
           required
           disabled={isPending}
           placeholder="e.g. Human Resources"
-          className="w-full p-2"
+          className="w-full"
         />
       </div>
 
@@ -67,7 +67,7 @@ export default function CreateDepartment({ onSuccess, onCancel }: CreateDepartme
           value={formik.values.email}
           disabled={isPending}
           placeholder="hr@tamarind.co.ke"
-          className="w-full p-2"
+          className="w-full"
         />
       </div>
 

@@ -54,7 +54,7 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
           value={formik.values.name}
           required
           disabled={isPending}
-          className="w-full p-2"
+          className="w-full"
         />
       </div>
 
@@ -67,7 +67,7 @@ export default function UpdateDepartment({ department, onSuccess, onCancel }: Up
           onChange={formik.handleChange}
           value={formik.values.email}
           disabled={isPending}
-          className="w-full p-2"
+          className="w-full"
         />
       </div>
 
