@@ -50,6 +50,7 @@ export interface Unit {
 
 export interface OrgTreeDepartment {
   name: string;
+  is_active: boolean;
   reference: string;
   head: string | null;
   staff_count: number;
@@ -57,6 +58,7 @@ export interface OrgTreeDepartment {
 
 export interface OrgTreeUnit {
   name: string;
+  is_active: boolean;
   reference: string;
   head: string | null;
   departments: OrgTreeDepartment[];
@@ -64,26 +66,30 @@ export interface OrgTreeUnit {
 
 export interface OrgTreeArea {
   name: string;
+  is_active: boolean;
   reference: string;
   head: string | null;
   units: OrgTreeUnit[];
 }
 
 export interface AreaInput {
+  is_active?: boolean;
   name?: string;
   description?: string;
   head?: string | null;
 }
 
 export interface UnitInput {
+  is_active?: boolean;
   name?: string;
   area?: string;
   description?: string;
   head?: string | null;
 }
 
+/** Every area, unit and department, inactive ones included. */
 export const getOrganisationTree = async (headers: Headers): Promise<OrgTreeArea[]> => {
-  const response: AxiosResponse<OrgTreeArea[]> = await apiActions.get(`/api/v1/areas/tree/`, headers);
+  const response: AxiosResponse<OrgTreeArea[]> = await apiActions.get(`/api/v1/areas/tree/?include_inactive=true`, headers);
   return response.data;
 };
 
@@ -100,10 +106,6 @@ export const createArea = async (data: AreaInput, headers: Headers): Promise<Are
 export const updateArea = async (reference: string, data: AreaInput, headers: Headers): Promise<Area> => {
   const response: AxiosResponse<Area> = await apiActions.patch(`/api/v1/areas/${reference}/`, data, headers);
   return response.data;
-};
-
-export const deleteArea = async (reference: string, headers: Headers): Promise<void> => {
-  await apiActions.delete(`/api/v1/areas/${reference}/`, headers);
 };
 
 export const getUnits = async (headers: Headers, area?: string): Promise<Unit[]> => {
@@ -127,6 +129,3 @@ export const updateUnit = async (reference: string, data: UnitInput, headers: He
   return response.data;
 };
 
-export const deleteUnit = async (reference: string, headers: Headers): Promise<void> => {
-  await apiActions.delete(`/api/v1/units/${reference}/`, headers);
-};

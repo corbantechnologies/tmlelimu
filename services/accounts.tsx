@@ -88,6 +88,7 @@ interface createBulkEmployeeByHRCSV {
 export interface UpdateUserByHRPayload {
     /** The person's roles become exactly this list. */
     role_references?: string[];
+    is_active?: boolean;
 }
 
 export interface resetMemberPassword {

@@ -4,11 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Building2, FileText, Pencil, Plus, Users } from "lucide-react";
+import { ArrowLeft, Building2, Eye, EyeOff, FileText, Pencil, Plus, Users } from "lucide-react";
 import { PageHeader, StatCard } from "@/components/private/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ConfirmActive, { type ActiveTarget } from "@/components/private/ConfirmActive";
+import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
+import { updateUnit } from "@/services/organisation";
 import UnitForm from "@/forms/organisation/UnitForm";
 import { useFetchUnit } from "@/hooks/organisation/actions";
 
@@ -18,6 +21,8 @@ export default function UnitDetailPage() {
   const { data: unit, isLoading } = useFetchUnit(ref);
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
+  const headers = useAxiosAuth();
+  const [toggling, setToggling] = useState<ActiveTarget | null>(null);
 
   if (isLoading || !unit) {
     return (
@@ -34,12 +39,29 @@ export default function UnitDetailPage() {
         <ArrowLeft className="h-3.5 w-3.5" /> Organisation
       </Link>
       <PageHeader
-        title={unit.name}
+        title={unit.is_active ? unit.name : `${unit.name} (inactive)`}
         description={`${unit.area_name}${unit.head ? ` · Head: ${unit.head}` : ""}`}
         actions={
           <>
             <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
               <Pencil className="h-3.5 w-3.5" /> Edit
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() =>
+                setToggling({
+                  name: unit.name,
+                  isActive: unit.is_active,
+                  description: unit.is_active
+                    ? "It's hidden from the Organisation page and its unit SOPs stop reaching people. Its departments must be inactive or moved first. You can reactivate it later."
+                    : "It shows on the Organisation page again. Reactivate its departments separately.",
+                  save: (is_active) => updateUnit(unit.reference, { is_active }, headers),
+                })
+              }
+            >
+              {unit.is_active ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              {unit.is_active ? "Deactivate" : "Reactivate"}
             </Button>
             <Button asChild size="sm" className="bg-brand-700 text-white hover:bg-brand-800">
               <Link href={`/hr/sops/new?unit=${unit.reference}`}>
@@ -103,6 +125,8 @@ export default function UnitDetailPage() {
           )}
         </section>
       </div>
+
+      <ConfirmActive target={toggling} onClose={() => setToggling(null)} />
 
       <Dialog open={editing} onOpenChange={setEditing}>
         <DialogContent className="sm:max-w-md">

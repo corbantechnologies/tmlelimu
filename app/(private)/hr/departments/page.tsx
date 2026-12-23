@@ -3,9 +3,10 @@
 import { useRouter } from "next/navigation";
 
 import { useState } from "react";
-import { PlusCircle, Search, Building2, ChevronRight, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { PlusCircle, Search, Building2, ChevronRight, MoreHorizontal, Pencil, Eye, EyeOff } from "lucide-react";
+import ConfirmActive, { type ActiveTarget } from "@/components/private/ConfirmActive";
 import { useFetchDepartments } from "@/hooks/departments/actions";
-import { Department, deleteDepartment } from "@/services/departments";
+import { Department, updateDepartment } from "@/services/departments";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import toast from "react-hot-toast";
 import Link from "next/link";
@@ -21,16 +22,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import {
   Table,
   TableBody,
@@ -49,23 +40,7 @@ export default function DepartmentsPage() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [departmentToUpdate, setDepartmentToUpdate] = useState<Department | null>(null);
-  const [departmentToDelete, setDepartmentToDelete] = useState<Department | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const handleDelete = async () => {
-    if (!departmentToDelete) return;
-    setIsDeleting(true);
-    try {
-      await deleteDepartment(departmentToDelete.reference, token);
-      toast.success("Department deleted successfully");
-      setDepartmentToDelete(null);
-      refetch();
-    } catch (error: any) {
-      toast.error(error.response?.data?.detail || "Failed to delete department");
-    } finally {
-      setIsDeleting(false);
-    }
-  };
+  const [toggling, setToggling] = useState<ActiveTarget | null>(null);
 
   const filteredDepartments = departments?.filter(dept =>
     dept.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -186,10 +161,20 @@ export default function DepartmentsPage() {
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
-                                onSelect={() => setDepartmentToDelete(dept)}
-                                className="text-red-600 focus:text-red-700 focus:bg-red-50 cursor-pointer"
+                                onSelect={() =>
+                                  setToggling({
+                                    name: dept.name,
+                                    isActive: dept.is_active,
+                                    description: dept.is_active
+                                      ? "Its SOPs stop reaching its staff, but the staff keep their accounts. You can reactivate it later."
+                                      : "Its SOPs reach its staff again.",
+                                    save: (is_active) => updateDepartment(dept.reference, { is_active }, token),
+                                  })
+                                }
+                                className={dept.is_active ? "text-red-600 focus:text-red-700 focus:bg-red-50 cursor-pointer" : "cursor-pointer"}
                               >
-                                <Trash2 className="mr-2 h-4 w-4" /> Delete Department
+                                {dept.is_active ? <EyeOff className="mr-2 h-4 w-4" /> : <Eye className="mr-2 h-4 w-4" />}
+                                {dept.is_active ? "Deactivate" : "Reactivate"}
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -214,28 +199,7 @@ export default function DepartmentsPage() {
       </div>
 
 
-      {/* Delete Confirmation Dialog */}
-      <AlertDialog open={!!departmentToDelete} onOpenChange={(open) => !isDeleting && !open && setDepartmentToDelete(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This will permanently delete the <strong>{departmentToDelete?.name}</strong> department.
-              Any staff or operations associated with this department may be affected.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDelete}
-              disabled={isDeleting}
-              className="bg-red-600 hover:bg-red-700 focus:ring-red-600"
-            >
-              {isDeleting ? "Deleting..." : "Delete Department"}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmActive target={toggling} onClose={() => setToggling(null)} />
     </div>
   );
 }
