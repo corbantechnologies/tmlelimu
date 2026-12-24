@@ -7,7 +7,9 @@ import { Check, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import PersonDialog from "@/components/places/PersonDialog";
-import PlacesFrame, { flattenPlaces } from "@/components/places/PlacesFrame";
+import PlaceTop from "@/components/places/PlaceTop";
+import PlaceTree, { type TreePlace } from "@/components/places/PlaceTree";
+import { flattenPlaces, placeHref } from "@/lib/places";
 import {
   DownloadButton,
   PlaceHeader,
@@ -24,43 +26,24 @@ import { usePortal } from "@/hooks/roles/usePortal";
 import { newSopHref, sopHref } from "@/lib/portal";
 import type { PlaceDetail, PlaceNode } from "@/services/reports";
 
-const placeHref = (key: string) => `/places?at=${encodeURIComponent(key)}`;
 const linkClass = "font-medium text-brand-700 hover:underline";
 
 // With more SOPs than this, a column each would be too wide to read.
 const MATRIX_MAX = 8;
 
+const toTree = (node: PlaceNode): TreePlace => ({
+  ...node,
+  level: node.level as TreePlace["level"],
+  href: placeHref(node.key),
+  head: node.head?.name ?? null,
+  children: node.children.map(toTree),
+});
+
 function ChildPlaces({ node }: { node: PlaceNode }) {
-  const isUnit = node.level === "unit";
-  // The whole group lists units straight away, with their area beside them.
-  const isGroup = node.level === "group";
-  const rows = isGroup
-    ? node.children.flatMap((area) => area.children.map((unit) => ({ child: unit, area })))
-    : node.children.map((child) => ({ child, area: null }));
-  const columns: Column[] = [
-    { label: isUnit ? "Department" : "Unit" },
-    ...(isGroup ? [{ label: "Area" }] : []),
-    { label: "Head" },
-    { label: "Staff", align: "right" as const },
-    { label: "Readings done" },
-  ];
+  const title = { group: "Areas, units and departments", area: "Units and departments", unit: "Departments", department: "" }[node.level];
   return (
-    <Section title={isUnit ? "Departments" : "Units"}>
-      <PlainTable
-        label={`${isUnit ? "Departments" : "Units"} in ${node.name}`}
-        columns={columns}
-        empty={isUnit ? "No departments here yet." : "No units here yet."}
-        rows={rows.map(({ child, area }) => ({
-          key: child.key,
-          cells: [
-            <Link key="n" href={placeHref(child.key)} className={linkClass}>{child.name}</Link>,
-            ...(area ? [area.name] : []),
-            child.head?.name ?? <span className="text-stone-600">No head yet</span>,
-            child.staff,
-            <ReadBar key="b" done={child.done} total={child.total} />,
-          ],
-        }))}
-      />
+    <Section title={title}>
+      <PlaceTree label={title} places={node.children.map(toTree)} empty="Nothing here yet." />
     </Section>
   );
 }
@@ -189,15 +172,8 @@ function PlacesPage() {
     );
   }
 
-  const { node, path } = row;
+  const { node } = row;
   const isDepartment = node.level === "department";
-  const managesOrganisation = role === "hr" && can("organisation.manage");
-  const editHref = {
-    group: "/hr/organisation",
-    area: "/hr/organisation",
-    unit: `/hr/organisation/units/${node.reference}`,
-    department: `/hr/departments/${node.reference}`,
-  }[node.level];
   const waiting = place?.can_remind.length ?? 0;
   const headline = isDepartment ? (place?.people.filter((p) => p.left.length > 0).length ?? 0) : 0;
   const inside =
@@ -210,18 +186,13 @@ function PlacesPage() {
           : "";
 
   return (
-    <PlacesFrame rows={rows} current={node.key} hrefFor={placeHref} addHref={managesOrganisation ? "/hr/organisation" : undefined}>
+    <div className="space-y-5">
+      {node.level !== "group" && <PlaceTop level={node.level} reference={node.reference!} name={node.name} tab="progress" />}
       <PlaceHeader
-        crumb={path.map((p, i) => (
-          <Fragment key={p.key}>
-            {i > 0 && " / "}
-            <Link href={placeHref(p.key)} className="hover:text-brand-700 hover:underline">{p.name}</Link>
-          </Fragment>
-        ))}
-        title={node.name}
+        title={node.level === "group" ? "Overview" : node.name}
         facts={
           <>
-            {node.level !== "group" && (node.head ? `Head: ${node.head.name}. ` : "No head yet. ")}
+            {node.level === "group" ? `${node.name}. ` : node.head ? `Head: ${node.head.name}. ` : "No head yet. "}
             {plural(node.staff, "person", "people")}
             {inside}, {node.done} of {node.total} readings done.
             {isDepartment && headline > 0 && ` ${headline} still ${headline === 1 ? "has" : "have"} SOPs to read.`}
@@ -229,11 +200,6 @@ function PlacesPage() {
         }
         actions={
           <>
-            {managesOrganisation && (
-              <Button asChild variant="outline" className="h-9 rounded-md px-3.5">
-                <Link href={editHref}>{node.level === "group" || node.level === "area" ? "Edit places" : `Edit ${node.level}`}</Link>
-              </Button>
-            )}
             {role !== "employee" && can("content.manage") && (
               <Button asChild variant={isDepartment && waiting ? "outline" : "default"} className="h-9 rounded-md px-3.5">
                 <Link href={newSopHref(role, node)}>
@@ -260,7 +226,7 @@ function PlacesPage() {
         </>
       )}
       {person && place && <PersonDialog place={place} reference={person} onClose={() => setPerson(null)} />}
-    </PlacesFrame>
+    </div>
   );
 }
 

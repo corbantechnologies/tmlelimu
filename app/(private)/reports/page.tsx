@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import PlacesFrame, { flattenPlaces, percent } from "@/components/places/PlacesFrame";
+import { PlaceSelect } from "@/components/places/PlaceTop";
+import { flattenPlaces, percent } from "@/lib/places";
 import {
   DownloadButton,
   PlaceHeader,
@@ -67,7 +68,6 @@ function ByPlace({ node }: ReportProps) {
   return (
     <>
       <PlaceHeader
-        crumb="Reports"
         title={done === null ? "Nothing to read here yet" : `${done}% of readings are done`}
         facts={`${node.name}. ${node.done} of ${node.total} readings, ${plural(node.staff, "person", "people")}.`}
         actions={<DownloadButton path="places" params={{ place: node.key }} filename={`By place ${node.name}`} main />}
@@ -104,7 +104,6 @@ function BySop({ node }: ReportProps) {
   return (
     <>
       <PlaceHeader
-        crumb="Reports"
         title={
           !data
             ? "By SOP"
@@ -161,7 +160,6 @@ function StillToRead({ node }: ReportProps) {
   return (
     <>
       <PlaceHeader
-        crumb="Reports"
         title={
           place && !sop
             ? "No SOPs here yet"
@@ -232,7 +230,6 @@ function NewStaff({ node }: ReportProps) {
   return (
     <>
       <PlaceHeader
-        crumb="Reports"
         title={data ? `${data.length === 0 ? "Nobody was" : data.length === 1 ? "1 person was" : `${data.length} people were`} added in the last 30 days` : "New staff"}
         facts={`${node.name}.`}
         actions={<DownloadButton path="joiners" params={{ place: node.key }} filename={`New staff ${node.name}`} main />}
@@ -260,7 +257,6 @@ function SopsToFix({ node }: ReportProps) {
   return (
     <>
       <PlaceHeader
-        crumb="Reports"
         title={data ? (count ? `${plural(count, "SOP needs", "SOPs need")} attention` : "No SOPs need attention") : "SOPs to fix"}
         facts={`${node.name}.`}
         actions={<DownloadButton path="problems" params={{ place: node.key }} filename={`SOPs to fix ${node.name}`} main />}
@@ -313,9 +309,10 @@ function ReportsPage() {
 
   const View = VIEWS[report];
   return (
-    <PlacesFrame rows={rows} current={row.node.key} hrefFor={(place) => reportHref(report, place)}>
+    <div className="space-y-5">
+      <PlaceSelect label="Report on" current={row.node.key} hrefFor={(node) => reportHref(report, node.key)} />
       <View node={row.node} />
-    </PlacesFrame>
+    </div>
   );
 }
 
