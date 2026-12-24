@@ -2,7 +2,7 @@
 
 import { apiActions, apiMultipartActions } from "@/tools/axios"
 import { AxiosResponse } from "axios";
-import { PaginatedResponse } from "./general";
+import { getAllPages } from "./general";
 import { DepartmentMinified } from "./departments";
 import type { Access, HeadLevel } from "./roles";
 
@@ -31,6 +31,8 @@ export interface User extends Access {
     departments: DepartmentMinified[]
     /** Names of the departments they are in, such as "Gaming, GKC". */
     member_of?: string[]
+    /** In the people list: false until they choose a password. */
+    is_activated?: boolean
     departments_headed: DepartmentMinified[]
 }
 
@@ -83,10 +85,6 @@ export interface CreateBulkEmployeeByHRPayload {
     employees: CreateEmployeeByHRPayload[];
 }
 
-interface createBulkEmployeeByHRCSV {
-    file: File;
-}
-
 export interface UpdateUserByHRPayload {
     /** The person's roles become exactly this list. */
     role_references?: string[];
@@ -134,33 +132,18 @@ export const createEmployeeByHR = async (data: CreateEmployeeByHRPayload, header
     return response.data
 }
 
-export const downloadTemplate = async (headers: { headers: { Authorization: string } }): Promise<Blob> => {
-    const response = await apiActions.get(`/api/v1/auth/signup/employees/bulk/create/csv/template/`, {
-        ...headers,
-        responseType: 'blob'
-    });
-    return response.data;
-}
-
 export const createBulkEmployeeByHR = async (data: CreateBulkEmployeeByHRPayload, headers: { headers: { Authorization: string } }): Promise<User> => {
     const response: AxiosResponse<User> = await apiMultipartActions.post(`/api/v1/auth/signup/employees/bulk/create/`, data, headers)
     return response.data
 }
 
-export const createBulkEmployeeByHRCSV = async (data: createBulkEmployeeByHRCSV, headers: { headers: { Authorization: string } }): Promise<User> => {
-    const response: AxiosResponse<User> = await apiMultipartActions.post(`/api/v1/auth/signup/employees/bulk/create/csv/`, data, headers)
-    return response.data
-}
-
 export const getEmployees = async (headers: { headers: { Authorization: string } }): Promise<User[]> => {
-    const response: AxiosResponse<PaginatedResponse<User>> = await apiActions.get(`/api/v1/auth/`, headers)
-    return response.data.results ?? [];
+    return getAllPages<User>("/api/v1/auth/", headers);
 }
 
 /** Active people whose role lets them head an area, unit or department. */
 export const getPossibleHeads = async (level: HeadLevel, headers: { headers: { Authorization: string } }): Promise<User[]> => {
-    const response: AxiosResponse<PaginatedResponse<User>> = await apiActions.get(`/api/v1/auth/?can_head=${level}`, headers)
-    return response.data.results ?? [];
+    return getAllPages<User>("/api/v1/auth/", headers, { can_head: level });
 }
 
 export const getEmployee = async (reference: string, headers: { headers: { Authorization: string } }): Promise<User> => {

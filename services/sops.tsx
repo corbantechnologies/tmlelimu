@@ -2,7 +2,7 @@
 
 import { apiActions, apiMultipartActions } from "@/tools/axios";
 import { AxiosResponse } from "axios";
-import { PaginatedResponse } from "./general";
+import { getAllPages, type PaginatedResponse } from "./general";
 import { Department } from "./departments";
 import { Category } from "./categories";
 import { StaffMinified } from "./accounts";
@@ -101,9 +101,7 @@ interface updateSops {
 export const getSops = async (
   headers: { headers: { Authorization: string } }
 ): Promise<Sops[]> => {
-  const response: AxiosResponse<PaginatedResponse<Sops>> =
-    await apiActions.get(`/api/v1/sops/`, headers);
-  return response.data.results ?? [];
+  return getAllPages<Sops>("/api/v1/sops/", headers);
 };
 
 export const getSop = async (
@@ -185,9 +183,5 @@ export const getAuthSop = async (
 export const getAssignedSops = async (
   headers: { headers: { Authorization: string } }
 ): Promise<Sops[]> => {
-  const response: AxiosResponse<PaginatedResponse<Sops>> = await apiActions.get(
-    `/api/v1/sops/assigned/`,
-    headers
-  );
-  return response.data.results ?? [];
+  return getAllPages<Sops>("/api/v1/sops/assigned/", headers);
 };

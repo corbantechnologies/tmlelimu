@@ -2,7 +2,7 @@
 
 import { apiActions } from "@/tools/axios";
 import { AxiosResponse } from "axios";
-import { PaginatedResponse } from "./general";
+import { getAllPages } from "./general";
 
 type Headers = { headers: { Authorization: string } };
 
@@ -94,8 +94,7 @@ export const getOrganisationTree = async (headers: Headers): Promise<OrgTreeArea
 };
 
 export const getAreas = async (headers: Headers): Promise<Area[]> => {
-  const response: AxiosResponse<PaginatedResponse<Area>> = await apiActions.get(`/api/v1/areas/`, headers);
-  return response.data.results ?? [];
+  return getAllPages<Area>("/api/v1/areas/", headers);
 };
 
 export const createArea = async (data: AreaInput, headers: Headers): Promise<Area> => {
@@ -109,9 +108,7 @@ export const updateArea = async (reference: string, data: AreaInput, headers: He
 };
 
 export const getUnits = async (headers: Headers, area?: string): Promise<Unit[]> => {
-  const query = area ? `?area=${encodeURIComponent(area)}` : "";
-  const response: AxiosResponse<PaginatedResponse<Unit>> = await apiActions.get(`/api/v1/units/${query}`, headers);
-  return response.data.results ?? [];
+  return getAllPages<Unit>("/api/v1/units/", headers, area ? { area } : {});
 };
 
 export const getUnit = async (reference: string, headers: Headers): Promise<Unit> => {

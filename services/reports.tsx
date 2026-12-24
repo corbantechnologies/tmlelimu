@@ -93,6 +93,15 @@ export const getUnread = (headers: Headers, place: PlaceKey, sop: string) =>
 export const getJoiners = (headers: Headers, place: PlaceKey) => get<JoinerRow[]>("joiners", headers, { place });
 export const getProblems = (headers: Headers, place: PlaceKey) => get<ProblemRow[]>("problems", headers, { place });
 
+export const saveFile = (data: Blob, filename: string) => {
+  const url = URL.createObjectURL(data);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
 /** Saves a report to the person's device as an Excel file. */
 export const downloadReport = async (path: ReportPath, filename: string, headers: Headers, params?: ReportParams) => {
   const { data } = await apiActions.get<Blob>(`/api/v1/reports/${path}/`, {
@@ -100,12 +109,7 @@ export const downloadReport = async (path: ReportPath, filename: string, headers
     params: { ...params, download: 1 },
     responseType: "blob",
   });
-  const url = URL.createObjectURL(data);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `${filename}.xlsx`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveFile(data, `${filename}.xlsx`);
 };
 
 /** Emails people the SOPs they have left. Leave out `sop` and `person` to remind everyone in the place. */

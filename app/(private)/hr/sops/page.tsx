@@ -143,6 +143,10 @@ export default function HRSopsPage() {
                 <Plus className="mr-2 h-4 w-4" />
                 Upload New SOP
               </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => router.push("/hr/sops/upload")} className="cursor-pointer">
+                <Files className="mr-2 h-4 w-4" />
+                Upload Many SOPs
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setIsCreateCategoryOpen(true)} className="cursor-pointer">
                 <FolderPlus className="mr-2 h-4 w-4" />
