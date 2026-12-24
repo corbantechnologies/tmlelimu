@@ -62,9 +62,14 @@ export default function UnitDetailPage() {
               {unit.is_active ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               {unit.is_active ? "Deactivate" : "Reactivate"}
             </Button>
-            <Button asChild size="sm" className="bg-brand-700 text-white hover:bg-brand-800">
+            <Button asChild variant="outline" size="sm">
               <Link href={`/hr/sops/new?unit=${unit.reference}`}>
                 <Plus className="h-4 w-4" /> Unit SOP
+              </Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link href={`/hr/departments/new?unit=${unit.reference}`}>
+                <Plus className="h-4 w-4" /> Add department
               </Link>
             </Button>
           </>
@@ -81,12 +86,9 @@ export default function UnitDetailPage() {
         <section className="rounded-lg border border-stone-200 bg-white shadow-xs">
           <header className="flex items-center justify-between border-b border-stone-100 px-4 py-2.5">
             <h2 className="text-sm font-semibold text-stone-900">Departments</h2>
-            <Link href={`/hr/departments/new?unit=${unit.reference}`} className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:underline">
-              <Plus className="h-3 w-3" /> Department
-            </Link>
           </header>
           {unit.departments.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-stone-500">No departments yet.</p>
+            <p className="px-4 py-3 text-sm text-stone-500">No departments yet. Add the first one with the button above.</p>
           ) : (
             <ul className="divide-y divide-stone-100">
               {[...unit.departments].sort((a, b) => a.name.localeCompare(b.name)).map((d) => (

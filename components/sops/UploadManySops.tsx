@@ -3,65 +3,66 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, Loader2, X } from "lucide-react";
+import { CheckCircle2, ChevronRight, Loader2, Plus, Trash2 } from "lucide-react";
 import { plural } from "@/components/places/parts";
-import AudiencePicker, { appendAudience, audienceError, type AudienceValue } from "@/components/sops/AudiencePicker";
+import UploadBar from "@/components/sops/UploadBar";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { DropZone } from "@/components/ui/drop-zone";
-import { Input } from "@/components/ui/input";
+import SopFields from "@/forms/sops/SopFields";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
+import { useFetchDepartments } from "@/hooks/departments/actions";
+import { useFetchUnits } from "@/hooks/organisation/actions";
 import { errorMessage } from "@/lib/errors";
-import { readFileName, SOP_FILE_TYPES, sopFileType } from "@/lib/sop-files";
-import { createSOPAsset, type AssetType } from "@/services/sopassets";
-import { createSops } from "@/services/sops";
+import {
+  checkSop,
+  emptySop,
+  errorsAfter,
+  sendSop,
+  sopErrorsFrom,
+  sopFiles,
+  type SopDraft,
+  type SopErrors,
+  type SopProgress,
+} from "@/lib/sop-draft";
+import { cn } from "@/lib/utils";
 
-const LABELS: Record<AssetType, string> = { pdf: "PDF Document", video: "Video Walkthrough", audio: "Audio Version" };
-
-interface SopFile {
-  type: AssetType;
-  file: File;
-  uploaded?: boolean;
-}
-
-interface Row {
+interface Item {
   id: number;
-  title: string;
-  code: string;
-  files: SopFile[];
-  /** Set once the SOP exists, so that trying again only sends its missing files. */
-  reference?: string;
+  draft: SopDraft;
+  errors: SopErrors;
+  /** Passed its checks and collapsed. */
+  added: boolean;
   done?: boolean;
-  error?: string;
+  /** Why the upload failed, when it isn't about one field. */
+  failure?: string;
+  progress: SopProgress;
 }
 
-const megabytes = (bytes: number) => `${Math.max(0.1, bytes / 1024 / 1024).toFixed(1)} MB`;
-const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const same = (a: string, b: string) => a.trim() !== "" && a.trim().toLowerCase() === b.trim().toLowerCase();
+const isBlank = ({ draft }: Item) =>
+  !draft.title.trim() && !draft.code.trim() && !draft.description.trim() && sopFiles(draft).length === 0;
 
-/** What must be fixed before a row can be sent. */
-function rowProblem(row: Row, rows: Row[]): string | null {
-  if (row.reference) return null;
-  if (!row.title.trim()) return "Add a title.";
-  if (row.title.trim().length > 255) return "The title is too long.";
-  const others = rows.filter((r) => r.id !== row.id);
-  if (others.some((r) => same(r.title, row.title))) return "Another SOP in this list has the same title.";
-  if (row.code.trim() && others.some((r) => same(r.code, row.code))) return "Another SOP in this list has the same code.";
-  return null;
+/** The form's own checks, plus titles and codes repeated in this list. */
+function check(item: Item, items: Item[]): SopErrors {
+  if (item.progress.reference) return {};
+  const errors = checkSop(item.draft);
+  const others = items.filter((i) => i.id !== item.id && !isBlank(i));
+  if (others.some((i) => same(i.draft.title, item.draft.title))) errors.title = "Another SOP in this list has this title.";
+  if (others.some((i) => same(i.draft.code, item.draft.code))) errors.code = "Another SOP in this list has this code.";
+  return errors;
 }
 
-export default function UploadManySops({ listHref, defaultAudience }: { listHref: string; defaultAudience: AudienceValue }) {
+/** Fill in one SOP after another with the usual form, then upload them all. */
+export default function UploadManySops({ listHref }: { listHref: string }) {
   const headers = useAxiosAuth();
   const queryClient = useQueryClient();
-  const nextId = useRef(1);
-  const [rows, setRows] = useState<Row[]>([]);
-  const [ignored, setIgnored] = useState<string[]>([]);
-  const [audience, setAudience] = useState<AudienceValue>(defaultAudience);
-  const [audienceProblem, setAudienceProblem] = useState<string | null>(null);
-  const [active, setActive] = useState(true);
-  const [sending, setSending] = useState<{ id: number; percent: number } | null>(null);
-
-  const waiting = rows.filter((r) => !r.done);
-  const done = rows.length - waiting.length;
+  const { data: units } = useFetchUnits();
+  const { data: departments } = useFetchDepartments();
+  const nextId = useRef(2);
+  const [items, setItems] = useState<Item[]>([
+    { id: 1, draft: emptySop(), errors: {}, added: false, progress: { sent: [] } },
+  ]);
+  const [openId, setOpenId] = useState<number | null>(1);
+  const [sending, setSending] = useState<{ id: number; text: string; percent: number } | null>(null);
 
   useEffect(() => {
     if (!sending) return;
@@ -70,70 +71,71 @@ export default function UploadManySops({ listHref, defaultAudience }: { listHref
     return () => window.removeEventListener("beforeunload", warn);
   }, [sending]);
 
-  const patch = (id: number, change: Partial<Row>) =>
-    setRows((now) => now.map((r) => (r.id === id ? { ...r, ...change } : r)));
+  const patch = (id: number, change: Partial<Item>) =>
+    setItems((now) => now.map((i) => (i.id === id ? { ...i, ...change } : i)));
 
-  const addFiles = (files: File[]) => {
-    const next = [...rows];
-    const refused: string[] = [];
-    for (const file of files) {
-      const type = sopFileType(file.name);
-      if (!type) {
-        refused.push(file.name);
-        continue;
-      }
-      const { title, code } = readFileName(file.name);
-      // "Cash handling.pdf" and "Cash handling.mp4" are one SOP in two formats.
-      const match = next.findIndex(
-        (r) => !r.done && !r.reference && same(r.title, title) && same(r.code, code) && !r.files.some((f) => f.type === type),
-      );
-      if (match >= 0) next[match] = { ...next[match], files: [...next[match].files, { type, file }] };
-      else next.push({ id: nextId.current++, title, code, files: [{ type, file }] });
-    }
-    setRows(next);
-    setIgnored(refused);
+  const waiting = items.filter((i) => !i.done);
+  const filled = waiting.filter((i) => !isBlank(i));
+  const done = items.length - waiting.length;
+
+  const audienceText = ({ audience, unit_refs, department_refs }: SopDraft) => {
+    if (audience === "group") return "Whole group";
+    const chosen =
+      audience === "units"
+        ? (units ?? []).filter((u) => unit_refs.includes(u.reference)).map((u) => u.name)
+        : (departments ?? [])
+            .filter((d) => department_refs.includes(d.reference))
+            .map((d) => (d.unit_detail ? `${d.name}, ${d.unit_detail.name}` : d.name));
+    if (chosen.length === 0) return "Nobody chosen yet";
+    return chosen.length > 2 ? `${chosen.slice(0, 2).join("; ")} and ${chosen.length - 2} more` : chosen.join("; ");
   };
 
-  const sendRow = async (row: Row) => {
-    let reference = row.reference;
-    if (!reference) {
-      const form = new FormData();
-      form.append("title", row.title.trim());
-      form.append("code", row.code.trim());
-      form.append("is_active", String(active));
-      appendAudience(form, audience);
-      reference = (await createSops(form, headers)).reference;
-      patch(row.id, { reference });
-    }
-    const files = row.files.map((f) => ({ ...f }));
-    for (const item of files.filter((f) => !f.uploaded)) {
-      const form = new FormData();
-      form.append("sop", reference);
-      form.append("asset_type", item.type);
-      form.append("title", LABELS[item.type]);
-      form.append("file", item.file);
-      await createSOPAsset(form, headers, (percent) => setSending({ id: row.id, percent }));
-      item.uploaded = true;
-      patch(row.id, { files: files.map((f) => ({ ...f })) });
-    }
+  /** Collapses the SOP when it is complete. Otherwise shows what is missing. */
+  const add = (item: Item) => {
+    const errors = check(item, items);
+    const good = Object.keys(errors).length === 0;
+    patch(item.id, { errors, added: good, failure: undefined });
+    if (good) setOpenId(null);
   };
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const problem = audienceError(audience);
-    setAudienceProblem(problem);
-    if (problem) return;
-    const checked = rows.map((r) => (r.done ? r : { ...r, error: rowProblem(r, rows) ?? undefined }));
-    setRows(checked);
-    if (checked.some((r) => r.error)) return;
+  const addAnother = () => {
+    const id = nextId.current++;
+    // Most lists are for the same people, so start from the last choice.
+    const last = items.at(-1)?.draft;
+    const draft = emptySop(
+      last && { audience: last.audience, unit_refs: last.unit_refs, department_refs: last.department_refs },
+    );
+    setItems([...items, { id, draft, errors: {}, added: false, progress: { sent: [] } }]);
+    setOpenId(id);
+  };
+
+  const uploadAll = async () => {
+    const checked = items
+      .filter((i) => i.done || !isBlank(i))
+      .map((i, _, all) => {
+        if (i.done) return i;
+        const errors = check(i, all);
+        return { ...i, errors, added: Object.keys(errors).length === 0, failure: undefined };
+      });
+    setItems(checked);
+    const bad = checked.find((i) => !i.done && !i.added);
+    setOpenId(bad?.id ?? null);
+    if (bad) return;
     // One at a time: a slow connection finishes some instead of failing all.
-    for (const row of checked.filter((r) => !r.done)) {
-      setSending({ id: row.id, percent: 0 });
+    for (const item of checked.filter((i) => !i.done)) {
+      const progress = { ...item.progress, sent: [...item.progress.sent] };
+      setSending({ id: item.id, text: "Creating the SOP", percent: 0 });
       try {
-        await sendRow(row);
-        patch(row.id, { done: true });
+        await sendSop(item.draft, headers, progress, (text, percent) => setSending({ id: item.id, text, percent }));
+        patch(item.id, { done: true, progress });
       } catch (error) {
-        patch(row.id, { error: errorMessage(error, "This one couldn't be uploaded. Try again.") });
+        const errors = progress.reference ? {} : sopErrorsFrom(error);
+        const message = errorMessage(error, "This SOP couldn't be uploaded. Try again.");
+        patch(item.id, {
+          progress,
+          errors,
+          failure: progress.reference ? `The SOP was created, but not all its files arrived. ${message}` : message,
+        });
       }
     }
     setSending(null);
@@ -141,126 +143,128 @@ export default function UploadManySops({ listHref, defaultAudience }: { listHref
   };
 
   return (
-    <form onSubmit={submit} className="space-y-5">
-      <DropZone
-        label={rows.length ? "Add more files" : "Choose the SOP files"}
-        hint="PDF, video or audio. Titles and codes are read from the file names, and you can change them below."
-        accept={SOP_FILE_TYPES}
-        multiple
-        disabled={!!sending}
-        onFiles={addFiles}
-      />
-      {ignored.length > 0 && (
-        <p role="alert" className="text-sm text-red-700">
-          Left out because they aren&apos;t a PDF, video or audio file: {ignored.join(", ")}.
-        </p>
-      )}
-
-      {rows.length > 0 && (
-        <>
-          <ul aria-label="SOPs to upload" className="divide-y divide-stone-200 border-y border-stone-200">
-            {rows.map((row) => {
-              const now = sending?.id === row.id;
-              const fixed = !!sending || row.done || !!row.reference;
-              return (
-                <li key={row.id} className="py-2.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Input
-                      aria-label="Title"
-                      placeholder="Title"
-                      className="min-w-0 basis-full sm:flex-1 sm:basis-0"
-                      value={row.title}
-                      disabled={fixed}
-                      onChange={(e) => patch(row.id, { title: e.target.value, error: undefined })}
-                    />
-                    <Input
-                      aria-label={`Code for ${row.title}`}
-                      placeholder="Code (optional)"
-                      className="w-0 flex-1 sm:w-44 sm:flex-none"
-                      maxLength={50}
-                      value={row.code}
-                      disabled={fixed}
-                      onChange={(e) => patch(row.id, { code: e.target.value, error: undefined })}
-                    />
-                    <span className="flex w-9 shrink-0 justify-center">
-                      {row.done ? (
-                        <CheckCircle2 className="h-5 w-5 text-green-700" aria-label="Uploaded" />
-                      ) : now ? (
-                        <Loader2 className="h-5 w-5 animate-spin text-brand-700" aria-label="Uploading" />
-                      ) : (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label={`Leave out ${row.title}`}
-                          disabled={!!sending}
-                          onClick={() => setRows(rows.filter((r) => r.id !== row.id))}
-                        >
-                          <X />
-                        </Button>
-                      )}
+    <div className="space-y-4">
+      <ul aria-label="SOPs to upload" className="space-y-3">
+        {items.map((item, index) => {
+          const { draft } = item;
+          const open = openId === item.id;
+          const now = sending?.id === item.id;
+          const locked = !!item.done || !!item.progress.reference;
+          const files = sopFiles(draft);
+          return (
+            <li key={item.id} className={cn("rounded-lg border bg-white", open ? "border-brand-700" : "border-stone-200")}>
+              <div className="flex items-center gap-2 pr-2">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`sop-${item.id}-form`}
+                  disabled={locked || !!sending}
+                  onClick={() => setOpenId(open ? null : item.id)}
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-3 py-2.5 text-left enabled:hover:bg-stone-50"
+                >
+                  <ChevronRight
+                    aria-hidden
+                    className={cn("h-4 w-4 shrink-0 text-stone-500", open && "rotate-90", locked && "invisible")}
+                  />
+                  <span className="min-w-0">
+                    <span className="block break-words text-sm font-semibold text-stone-900">
+                      {index + 1}. {draft.title.trim() || "New SOP"}
+                      {draft.code.trim() && <span className="ml-2 font-normal text-stone-600">{draft.code.trim()}</span>}
                     </span>
-                  </div>
-                  <p className="mt-1 break-all text-[13px] text-stone-600">
-                    {row.files.map((f) => `${f.file.name} (${megabytes(f.file.size)})`).join(", ")}
-                    {now && `. Uploading, ${sending.percent}%`}
-                  </p>
-                  {row.error && (
-                    <p role="alert" className="mt-0.5 text-[13px] text-red-700">
-                      {row.error}
-                      {row.reference && " The SOP was created, but not all its files arrived."}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                    {!open && (
+                      <span className="block break-words text-[13px] text-stone-600">
+                        {files.length ? files.map((f) => f.file.name).join(", ") : "No files yet"}. For{" "}
+                        {audienceText(draft)}.
+                      </span>
+                    )}
+                  </span>
+                </button>
+                {item.done ? (
+                  <span className="flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-green-800">
+                    <CheckCircle2 className="h-4 w-4" aria-hidden /> Uploaded
+                  </span>
+                ) : now ? (
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin text-brand-700" aria-hidden />
+                ) : (
+                  <>
+                    {!open && !item.added && <span className="shrink-0 text-[13px] text-orange-800">Not finished</span>}
+                    {items.length > 1 && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Remove ${draft.title.trim() || "this SOP"}`}
+                        disabled={!!sending}
+                        onClick={() => {
+                          setItems(items.filter((i) => i.id !== item.id));
+                          if (open) setOpenId(null);
+                        }}
+                      >
+                        <Trash2 />
+                      </Button>
+                    )}
+                  </>
+                )}
+              </div>
+              {item.failure && !now && (
+                <p role="alert" className="px-3 pb-2.5 text-[13px] text-red-700">{item.failure}</p>
+              )}
+              {now && (
+                <div className="px-3 pb-3">
+                  <UploadBar text={sending.text} percent={sending.percent} />
+                </div>
+              )}
+              {open && (
+                <form
+                  id={`sop-${item.id}-form`}
+                  noValidate
+                  className="space-y-5 border-t border-stone-200 p-4"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    add(item);
+                  }}
+                >
+                  <SopFields
+                    idPrefix={`sop-${item.id}`}
+                    value={draft}
+                    errors={item.errors}
+                    onChange={(change) =>
+                      patch(item.id, { draft: { ...draft, ...change }, errors: errorsAfter(item.errors, change), added: false })
+                    }
+                  />
+                  <Button type="submit">Add to the list</Button>
+                </form>
+              )}
+            </li>
+          );
+        })}
+      </ul>
 
-          {waiting.length > 0 && (
-            <fieldset disabled={!!sending} className="space-y-4">
-              <AudiencePicker
-                value={audience}
-                onChange={(value) => {
-                  setAudience(value);
-                  setAudienceProblem(null);
-                }}
-                error={audienceProblem}
-              />
-              <p className="text-[13px] text-stone-600">
-                Every SOP in this list goes to the same people. For a different department, upload those separately.
-              </p>
-              <label className="flex cursor-pointer items-start gap-2.5 text-sm">
-                <Checkbox className="mt-0.5" checked={active} onCheckedChange={(on) => setActive(on === true)} />
-                <span>
-                  Show them to staff straight away
-                  <span className="block text-[13px] text-stone-600">Untick to keep them hidden until you activate them.</span>
-                </span>
-              </label>
-            </fieldset>
-          )}
-
-          <div className="flex flex-wrap items-center gap-3">
-            {waiting.length > 0 ? (
-              <Button type="submit" disabled={!!sending}>
-                {sending && <Loader2 className="animate-spin" />}
-                {sending ? `Uploading ${done + 1} of ${rows.length}` : `Upload ${plural(waiting.length, "SOP")}`}
-              </Button>
-            ) : (
-              <>
-                <Button asChild>
-                  <Link href={listHref}>See the SOPs</Link>
-                </Button>
-                <Button type="button" variant="outline" onClick={() => setRows([])}>Upload more</Button>
-              </>
-            )}
-            <p role="status" className="text-sm text-stone-600">
-              {sending
-                ? "Keep this page open until it finishes."
-                : done > 0 && `${done} of ${rows.length} uploaded.${waiting.length ? " Fix the rest and try again." : ""}`}
-            </p>
-          </div>
-        </>
+      {openId === null && !sending && (
+        <Button type="button" variant="outline" onClick={addAnother}>
+          <Plus aria-hidden /> Add another SOP
+        </Button>
       )}
-    </form>
+
+      <div className="flex flex-wrap items-center gap-3 border-t border-stone-200 pt-4">
+        {waiting.length === 0 ? (
+          <Button asChild>
+            <Link href={listHref}>See the SOPs</Link>
+          </Button>
+        ) : (
+          <Button type="button" onClick={uploadAll} disabled={!!sending || filled.length === 0}>
+            {sending && <Loader2 className="animate-spin" />}
+            {sending ? "Uploading..." : filled.length ? `Upload ${plural(filled.length, "SOP")}` : "Upload"}
+          </Button>
+        )}
+        <p role="status" className="text-sm text-stone-600">
+          {sending
+            ? "Keep this page open until it finishes."
+            : done > 0
+              ? `${done} of ${items.length} uploaded.${filled.length ? " Upload again to send the rest." : ""}`
+              : "Nothing is uploaded until you press Upload."}
+        </p>
+      </div>
+    </div>
   );
 }
