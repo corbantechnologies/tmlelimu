@@ -326,7 +326,7 @@ export default function SOPViewerShell({
   const isPdf = !activeAsset || activeAsset.asset_type === "pdf";
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-10.5rem)] min-h-[420px] w-full max-w-5xl flex-col gap-3 md:h-[calc(100dvh-5.5rem)]">
+    <div className="mx-auto flex -mb-20 h-[calc(100dvh-6rem)] min-h-[420px] w-full max-w-5xl flex-col gap-3 md:h-[calc(100dvh-5.5rem)]">
       <div className="flex shrink-0 flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
           <button

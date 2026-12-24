@@ -3,6 +3,7 @@
 import { useState, use, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { addHeadToDepartment, addStaffToDepartment, addSOPToDepartment } from "@/services/departments";
+import PlaceTop from "@/components/places/PlaceTop";
 import Panel from "@/components/private/Panel";
 import HeadSelect from "@/components/private/HeadSelect";
 import { useFetchEmployees } from "@/hooks/accounts/actions";
@@ -15,7 +16,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  ArrowLeft,
   Building2,
   Users,
   Pencil,
@@ -282,11 +282,8 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
 
   return (
     <div className="w-full space-y-4">
-      {/* Header */}
+      <PlaceTop level="department" reference={department.reference} name={department.name} tab="manage" />
       <div className="flex items-start gap-2">
-        <Button variant="ghost" size="icon-sm" onClick={() => router.back()} className="rounded">
-          <ArrowLeft className="h-4 w-4" />
-        </Button>
         <div className="flex-1">
           <div className="flex items-center gap-3">
             <h1 className="text-xl font-semibold text-stone-900">{department.name}</h1>
@@ -329,7 +326,7 @@ export default function DepartmentDetailsPage({ params }: { params: Promise<{ re
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Panel
-          title="SOPs"
+          title={`SOPs added to ${department.name}`}
           count={(department.sops_detail || []).length}
           action={
             <Button onClick={() => setIsAddSopOpen(true)} size="sm" className="h-7 gap-1 px-2 text-xs">

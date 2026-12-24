@@ -14,7 +14,7 @@ export function usePlaces() {
     queryKey: ["reports", "places", headers?.headers?.Authorization],
     queryFn: () => getPlaces(headers),
     enabled: !!headers,
-    staleTime: 60_000,
+    staleTime: 10_000,
   });
 }
 

@@ -89,7 +89,7 @@ export const ChatWidget = () => {
     };
 
     return (
-        <div className={`fixed right-4 z-40 flex flex-col items-end md:right-6 print:hidden ${isReading ? "bottom-44 md:bottom-24" : "bottom-20 md:bottom-6"}`}>
+        <div className={`fixed right-4 z-40 flex flex-col items-end md:right-6 print:hidden ${isReading ? "bottom-24" : "bottom-6"}`}>
             {isOpen && (
                 <div className={`bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg shadow-sm flex flex-col overflow-hidden mb-4 transition-all duration-300 ease-in-out ${isExpanded ? "w-[90vw] h-[85vh] sm:w-[600px] sm:h-[700px]" : "w-[calc(100vw-2rem)] h-[60dvh] sm:w-[380px] sm:h-[550px]"}`}>
                     {/* Header */}
