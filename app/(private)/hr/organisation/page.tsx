@@ -2,8 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Plus, Search } from "lucide-react";
+import PlaceDialogs, { type PlaceDialogState } from "@/components/places/PlaceDialogs";
 import PlaceTree, { type TreePlace } from "@/components/places/PlaceTree";
 import { PlaceHeader, plural } from "@/components/places/parts";
 import { usePlaces } from "@/hooks/reports/actions";
@@ -17,20 +17,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import ConfirmActive, { type ActiveTarget } from "@/components/private/ConfirmActive";
 import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
 import { updateArea } from "@/services/organisation";
-import AreaForm from "@/forms/organisation/AreaForm";
-import UnitForm from "@/forms/organisation/UnitForm";
 import { useFetchOrganisationTree } from "@/hooks/organisation/actions";
 import type { OrgTreeArea } from "@/services/organisation";
-
-type DialogState =
-  | { kind: "area"; area?: OrgTreeArea }
-  | { kind: "unit"; areaRef?: string }
-  | null;
 
 /** The "Actions" menu at the end of a row. */
 function RowActions({ name, children }: { name: string; children: ReactNode }) {
@@ -50,8 +42,7 @@ export default function OrganisationPage() {
   const router = useRouter();
   const { data: tree, isLoading, isError } = useFetchOrganisationTree();
   const { data: places } = usePlaces();
-  const queryClient = useQueryClient();
-  const [dialog, setDialog] = useState<DialogState>(null);
+  const [dialog, setDialog] = useState<PlaceDialogState>(null);
   const [search, setSearch] = useState("");
 
   const headers = useAxiosAuth();
@@ -99,14 +90,6 @@ export default function OrganisationPage() {
   const activeUnits = activeAreas.flatMap((a) => a.units.filter((u) => u.is_active));
   const deptCount = activeUnits.reduce((n, u) => n + u.departments.filter((d) => d.is_active).length, 0);
 
-  const done = () => {
-    setDialog(null);
-    queryClient.invalidateQueries({ queryKey: ["organisation-tree"] });
-    queryClient.invalidateQueries({ queryKey: ["areas"] });
-    queryClient.invalidateQueries({ queryKey: ["units"] });
-    queryClient.invalidateQueries({ queryKey: ["reports"] });
-  };
-
   const figures = new Map(flattenPlaces(places ?? []).map(({ node }) => [node.key, node]));
   const toRow = (
     level: TreePlace["level"],
@@ -137,7 +120,7 @@ export default function OrganisationPage() {
       area,
       0,
       <>
-        <DropdownMenuItem onSelect={() => setDialog({ kind: "unit", areaRef: area.reference })}>Add a unit</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setDialog({ kind: "unit", area })}>Add a unit</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => setDialog({ kind: "area", area })}>Edit name or head</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => toggleArea(area)}>{area.is_active ? "Deactivate" : "Reactivate"}</DropdownMenuItem>
       </>,
@@ -229,32 +212,7 @@ export default function OrganisationPage() {
 
       <ConfirmActive target={toggling} onClose={() => setToggling(null)} />
 
-      <Dialog open={dialog !== null} onOpenChange={(open) => !open && setDialog(null)}>
-        <DialogContent className="sm:max-w-md">
-          {dialog?.kind === "area" && (
-            <>
-              <DialogHeader>
-                <DialogTitle>{dialog.area ? `Edit ${dialog.area.name}` : "Add area"}</DialogTitle>
-                <DialogDescription>An area groups units, for example Mombasa.</DialogDescription>
-              </DialogHeader>
-              <AreaForm
-                area={dialog.area && { reference: dialog.area.reference, name: dialog.area.name, head: dialog.area.head, description: null }}
-                onSuccess={done}
-                onCancel={() => setDialog(null)}
-              />
-            </>
-          )}
-          {dialog?.kind === "unit" && (
-            <>
-              <DialogHeader>
-                <DialogTitle>Add unit</DialogTitle>
-                <DialogDescription>A unit is a business inside an area, for example GKC.</DialogDescription>
-              </DialogHeader>
-              <UnitForm defaultArea={dialog.areaRef} onSuccess={done} onCancel={() => setDialog(null)} />
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <PlaceDialogs dialog={dialog} onClose={() => setDialog(null)} />
     </div>
   );
 }

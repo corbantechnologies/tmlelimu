@@ -2,11 +2,19 @@
 
 import { Fragment, Suspense, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Check, Plus } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Check, ChevronDown, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import ConfirmActive, { type ActiveTarget } from "@/components/private/ConfirmActive";
 import PersonDialog from "@/components/places/PersonDialog";
+import PlaceDialogs, { type PlaceDialogState } from "@/components/places/PlaceDialogs";
 import PlaceTop from "@/components/places/PlaceTop";
 import PlaceTree, { type TreePlace } from "@/components/places/PlaceTree";
 import { flattenPlaces, placeHref } from "@/lib/places";
@@ -23,6 +31,8 @@ import {
 } from "@/components/places/parts";
 import { usePlace, usePlaces } from "@/hooks/reports/actions";
 import { usePortal } from "@/hooks/roles/usePortal";
+import useAxiosAuth from "@/hooks/authentication/useAxiosAuth";
+import { updateArea } from "@/services/organisation";
 import { newSopHref, sopHref } from "@/lib/portal";
 import type { PlaceDetail, PlaceNode } from "@/services/reports";
 
@@ -31,19 +41,35 @@ const linkClass = "font-medium text-brand-700 hover:underline";
 // With more SOPs than this, a column each would be too wide to read.
 const MATRIX_MAX = 8;
 
-const toTree = (node: PlaceNode): TreePlace => ({
+const newDepartmentHref = (unit: PlaceNode) => `/hr/departments/new?unit=${unit.reference}`;
+
+/** With canAdd, each unit's row has a button to add a department to it. */
+const toTree = (node: PlaceNode, canAdd: boolean): TreePlace => ({
   ...node,
   level: node.level as TreePlace["level"],
   href: placeHref(node.key),
   head: node.head?.name ?? null,
-  children: node.children.map(toTree),
+  children: node.children.map((child) => toTree(child, canAdd)),
+  actions: canAdd && node.level === "unit" && (
+    <Button asChild variant="ghost" className="h-8 px-2 text-sm text-brand-700">
+      <Link href={newDepartmentHref(node)} aria-label={`Add a department to ${node.name}`}>
+        <Plus aria-hidden /> Department
+      </Link>
+    </Button>
+  ),
 });
 
-function ChildPlaces({ node }: { node: PlaceNode }) {
+function ChildPlaces({ node, canAdd }: { node: PlaceNode; canAdd: boolean }) {
   const title = { group: "Areas, units and departments", area: "Units and departments", unit: "Departments", department: "" }[node.level];
+  const empty = {
+    group: "No areas yet.",
+    area: `No units in ${node.name} yet.${canAdd ? " Add the first one with the Add unit button above." : ""}`,
+    unit: `No departments in ${node.name} yet.${canAdd ? " Add the first one with the Add department button above." : ""}`,
+    department: "",
+  }[node.level];
   return (
     <Section title={title}>
-      <PlaceTree label={title} places={node.children.map(toTree)} empty="Nothing here yet." />
+      <PlaceTree label={title} places={node.children.map((child) => toTree(child, canAdd))} empty={empty} />
     </Section>
   );
 }
@@ -155,6 +181,46 @@ function PlaceSops({ place }: { place: PlaceDetail }) {
   );
 }
 
+/** Rename the area, change its head or deactivate it. Areas have no other page for this. */
+function AreaActions({ area, onEdit }: { area: PlaceNode; onEdit: () => void }) {
+  const router = useRouter();
+  const headers = useAxiosAuth();
+  const [toggling, setToggling] = useState<ActiveTarget | null>(null);
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline" className="h-9 rounded-md px-3.5">
+            Actions <ChevronDown aria-hidden />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onSelect={onEdit}>Edit name or head</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => router.push("/hr/import")}>Add many from Excel</DropdownMenuItem>
+          <DropdownMenuItem
+            className="text-red-700"
+            onSelect={() =>
+              setToggling({
+                name: area.name,
+                isActive: true,
+                description:
+                  "It's hidden from the Organisation page. Its units must be inactive or moved first. You can reactivate it later.",
+                save: async (is_active) => {
+                  await updateArea(area.reference!, { is_active }, headers);
+                  router.push("/hr/organisation");
+                },
+              })
+            }
+          >
+            Deactivate
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <ConfirmActive target={toggling} onClose={() => setToggling(null)} />
+    </>
+  );
+}
+
 function PlacesPage() {
   const { role, can } = usePortal();
   const { data: roots, isLoading, isError } = usePlaces();
@@ -163,6 +229,7 @@ function PlacesPage() {
   const row = rows.find((r) => r.node.key === asked) ?? rows[0];
   const { data: place, isError: placeError } = usePlace(row?.node.key);
   const [person, setPerson] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<PlaceDialogState>(null);
 
   if (isLoading) return <Skeleton className="h-64 w-full rounded-lg" />;
   if (isError) return <p className="text-sm text-stone-600">Your places couldn&apos;t be loaded. Refresh the page to try again.</p>;
@@ -174,6 +241,9 @@ function PlacesPage() {
 
   const { node } = row;
   const isDepartment = node.level === "department";
+  const canOrganise = role === "hr" && can("organisation.manage");
+  // The main button is the thing this level is built from.
+  const canAddHere = canOrganise && (node.level === "area" || node.level === "unit");
   const waiting = place?.can_remind.length ?? 0;
   const headline = isDepartment ? (place?.people.filter((p) => p.left.length > 0).length ?? 0) : 0;
   const inside =
@@ -200,11 +270,34 @@ function PlacesPage() {
         }
         actions={
           <>
+            {canOrganise && node.level === "area" && (
+              <AreaActions
+                area={node}
+                onEdit={() =>
+                  setDialog({ kind: "area", area: { name: node.name, reference: node.reference!, head: node.head?.email ?? null } })
+                }
+              />
+            )}
             {role !== "employee" && can("content.manage") && (
-              <Button asChild variant={isDepartment && waiting ? "outline" : "default"} className="h-9 rounded-md px-3.5">
+              <Button asChild variant={canAddHere || (isDepartment && waiting) ? "outline" : "default"} className="h-9 rounded-md px-3.5">
                 <Link href={newSopHref(role, node)}>
                   <Plus aria-hidden />
                   {node.level === "unit" || isDepartment ? `New SOP for ${node.name}` : "New SOP"}
+                </Link>
+              </Button>
+            )}
+            {canOrganise && node.level === "area" && (
+              <Button
+                className="h-9 rounded-md px-3.5"
+                onClick={() => setDialog({ kind: "unit", area: { name: node.name, reference: node.reference! } })}
+              >
+                <Plus aria-hidden /> Add unit
+              </Button>
+            )}
+            {canOrganise && node.level === "unit" && (
+              <Button asChild className="h-9 rounded-md px-3.5">
+                <Link href={newDepartmentHref(node)}>
+                  <Plus aria-hidden /> Add department
                 </Link>
               </Button>
             )}
@@ -214,7 +307,7 @@ function PlacesPage() {
           </>
         }
       />
-      {!isDepartment && <ChildPlaces node={node} />}
+      {!isDepartment && <ChildPlaces node={node} canAdd={canOrganise} />}
       {placeError ? (
         <p className="text-sm text-stone-600">The SOPs couldn&apos;t be loaded. Refresh the page to try again.</p>
       ) : !place ? (
@@ -225,6 +318,7 @@ function PlacesPage() {
           <PlaceSops place={place} />
         </>
       )}
+      <PlaceDialogs dialog={dialog} onClose={() => setDialog(null)} />
       {person && place && <PersonDialog place={place} reference={person} onClose={() => setPerson(null)} />}
     </div>
   );

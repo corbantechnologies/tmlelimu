@@ -198,7 +198,7 @@ export default function ImportPage() {
               hint="Excel (.xlsx) or CSV, up to 2,000 rows. Nothing is saved until you have checked it."
               accept=".xlsx,.csv"
               disabled={!!busy}
-              onFiles={([chosen]) => check(chosen)}
+              onFile={check}
             />
           </div>
         )}

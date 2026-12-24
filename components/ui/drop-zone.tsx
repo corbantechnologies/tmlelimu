@@ -4,21 +4,19 @@ import { useRef, useState } from "react";
 import { Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Click or drop to choose files. */
+/** Click or drop to choose a file. */
 export function DropZone({
   label,
   hint,
   accept,
-  multiple = false,
   disabled = false,
-  onFiles,
+  onFile,
 }: {
   label: string;
   hint: string;
   accept: string;
-  multiple?: boolean;
   disabled?: boolean;
-  onFiles: (files: File[]) => void;
+  onFile: (file: File) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -28,13 +26,12 @@ export function DropZone({
         ref={input}
         type="file"
         accept={accept}
-        multiple={multiple}
         className="hidden"
         aria-label={label}
         onChange={(e) => {
           const files = Array.from(e.target.files ?? []);
           e.target.value = ""; // So the same file can be chosen again after a fix.
-          if (files.length) onFiles(files);
+          if (files.length) onFile(files[0]);
         }}
       />
       <button
@@ -50,7 +47,7 @@ export function DropZone({
           e.preventDefault();
           setOver(false);
           const files = Array.from(e.dataTransfer.files);
-          if (files.length && !disabled) onFiles(multiple ? files : files.slice(0, 1));
+          if (files.length && !disabled) onFile(files[0]);
         }}
         className={cn(
           "flex w-full items-center gap-3 rounded-md border border-dashed border-stone-300 bg-stone-50 px-4 py-3 text-left transition-colors hover:border-brand-700 hover:bg-brand-50 disabled:opacity-60",

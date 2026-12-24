@@ -50,14 +50,6 @@ const ResetPasswordSchema = Yup.object().shape({
         .oneOf([Yup.ref("password")], "Passwords do not match"),
 });
 
-const CreateSopSchema = Yup.object().shape({
-    title: Yup.string().required("Title is required"),
-    description: Yup.string().required("Description is required"),
-    file: Yup.mixed().nullable(),
-    is_all_departments: Yup.boolean(),
-    department_names: Yup.array().of(Yup.string())
-});
-
 const UpdateSopSchema = Yup.object().shape({
     title: Yup.string().required("Title is required"),
     description: Yup.string().required("Description is required"),
@@ -72,6 +64,5 @@ export {
     LoginSchema, 
     ForgotPasswordSchema, 
     ResetPasswordSchema, 
-    CreateSopSchema, 
     UpdateSopSchema
 };

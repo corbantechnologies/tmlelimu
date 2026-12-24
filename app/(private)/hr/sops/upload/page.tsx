@@ -7,12 +7,11 @@ export default function UploadSopsPage() {
   return (
     <FormPage
       title="Upload many SOPs"
-      description="Choose all the files at once. Each file becomes an SOP."
+      description="Fill in one SOP, add it to the list, then add the next. Upload them together at the end."
       backHref="/hr/sops"
       backLabel="SOPs"
-      wide
     >
-      <UploadManySops listHref="/hr/sops" defaultAudience={{ audience: "departments", unit_refs: [], department_refs: [] }} />
+      <UploadManySops listHref="/hr/sops" />
     </FormPage>
   );
 }
