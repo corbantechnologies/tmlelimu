@@ -2,7 +2,7 @@
 
 import { apiActions } from "@/tools/axios";
 import { AxiosResponse } from "axios";
-import { PaginatedResponse } from "./general";
+import { getAllPages } from "./general";
 import { SopsMinified } from "./sops";
 import { StaffMinified } from "./accounts";
 import { UnitSummary } from "./organisation";
@@ -73,9 +73,7 @@ interface addSOPToDepartment {
 export const getDepartments = async (
   headers: { headers: { Authorization: string } }
 ): Promise<Department[]> => {
-  const response: AxiosResponse<PaginatedResponse<Department>> =
-    await apiActions.get(`/api/v1/departments/`, headers);
-  return response.data.results ?? [];
+  return getAllPages<Department>("/api/v1/departments/", headers);
 };
 
 export const getDepartment = async (
@@ -153,9 +151,7 @@ export const updateDepartment = async (
 };
 
 export const getAuthDepartments = async (headers: { headers: { Authorization: string } }): Promise<Department[]> => {
-  const response: AxiosResponse<PaginatedResponse<Department>> =
-    await apiActions.get(`/api/v1/departments/`, headers);
-  return response.data.results ?? [];
+  return getAllPages<Department>("/api/v1/departments/", headers);
 };
 
 export const getAuthDepartment = async (reference: string, headers: { headers: { Authorization: string } }): Promise<Department> => {

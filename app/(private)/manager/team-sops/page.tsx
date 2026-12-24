@@ -159,6 +159,10 @@ export default function TeamSopsPage() {
                 <Plus className="mr-2 h-4 w-4 text-brand-600" />
                 Upload New SOP
               </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => router.push("/manager/team-sops/upload")} className="cursor-pointer font-medium py-2">
+                <Files className="mr-2 h-4 w-4 text-brand-600" />
+                Upload Many SOPs
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => setIsCreateCategoryOpen(true)} className="cursor-pointer font-medium py-2">
                 <FolderPlus className="mr-2 h-4 w-4 text-amber-600" />

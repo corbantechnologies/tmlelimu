@@ -189,6 +189,7 @@ export default function OrganisationPage() {
               <DropdownMenuItem onSelect={() => setDialog({ kind: "area" })}>Area, such as Mombasa</DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setDialog({ kind: "unit" })}>Unit, such as GKC</DropdownMenuItem>
               <DropdownMenuItem onSelect={() => router.push("/hr/departments/new")}>Department, such as Kitchen</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => router.push("/hr/import")}>Many at once, from Excel</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         }
